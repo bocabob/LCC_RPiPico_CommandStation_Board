@@ -56,8 +56,8 @@ the numbers.
     (below).
   - IC601, a 74LVC1G32: RX (GP27) = RC_DATA OR GP21. MAIN_ENABLE is low only in the cutout, so RX
     idles high while the track is driven.
-- **Firmware:** RX stays on GP27, so nothing changes until RC_DIR has a pin. The false byte at each
-  brake's start may remain. The firmware already drops it.
+- **Firmware:** RX stays on GP27. The false byte at each brake's start may remain. The firmware
+  already drops it. RC_DIR's reading is written (below).
 - **Checked:**
   - Netlist: every new pin on its intended net, and the 24 removed parts gone.
   - Every other pin keeps exactly its connections. The net once named GND_ANALOG is now KIN.
@@ -89,8 +89,11 @@ the numbers.
   - **Keep JP334 2-3 and JP335 open** (both ship open): they would put the backlight or the touch
     interrupt on gp15.
   - Pressing Gold while the station runs only disturbs RC_DIR for that moment.
-  - **Firmware:** after the boot-time Blue+Gold check, gp15 is a plain input with no pull, read
-    during the RailCom windows. `_orientation_of_sighting()` in `callbacks_presence.cpp` is the hook.
+  - **Firmware (written 2026-11-13, not tried on hardware):** build with `CS_BOARD_INT_V2` in the CS
+    repo's `BoardSettings.h`. After the boot-time Blue+Gold check gp15 has no pull, and PWM slice 7
+    counts its falling edges in each RailCom window. A window with bytes reads KIN→KOUT with at least
+    one edge per byte, KOUT→KIN with none. The LCC presence events carry it as West or East; which is
+    which is set on the bench (`callbacks_presence.cpp`). Console: `rcstats`, `presence`.
   - **Checked:**
     - Netlist: GP15 now joins the Pico's pin 20, JP305, JP334, JP335, U601.7, R608, D603 and TP601.
     - The four parts are gone, the button nodes are JP305–R310 and JP310–R312, and every other pin
