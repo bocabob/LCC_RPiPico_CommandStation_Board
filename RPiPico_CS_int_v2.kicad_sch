@@ -9532,6 +9532,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C17414"
+			(at 168.91 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a4a9d14e-798b-427a-8095-2706be3d7406")
 		)
@@ -9783,7 +9794,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 128.27 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -9816,17 +9827,6 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RT1206FRE079K1L"
-			(at 128.27 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Manufacturer_Name" "YAGEO"
 			(at 128.27 185.42 0)
 			(hide yes)
@@ -9838,7 +9838,18 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RT1206FRE079K1L"
+		(property "Manufacturer_Part_Number" "RT0805FRE079K1L"
+			(at 128.27 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RT0805FRE079K1L"
 			(at 128.27 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -9929,7 +9940,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C1525"
+		(property "LCSC Part #" "C49678"
 			(at 196.85 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -10051,7 +10062,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C163440"
+		(property "LCSC Part #" "C17414"
 			(at 187.96 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -10250,7 +10261,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C1525"
+		(property "LCSC Part #" "C49678"
 			(at 124.46 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -10561,7 +10572,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C163440"
+		(property "LCSC Part #" "C17414"
 			(at 223.52 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -10951,6 +10962,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C17414"
+			(at 85.09 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3f9bff07-d385-4747-a96b-20eeefe14ec1")
 		)
@@ -11198,7 +11220,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C1525"
+		(property "LCSC Part #" "C49678"
 			(at 111.76 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -12529,7 +12551,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 118.11 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -12562,17 +12584,6 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RT1206DRD07100KL"
-			(at 118.11 185.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Manufacturer_Name" "YAGEO"
 			(at 118.11 185.42 0)
 			(hide yes)
@@ -12584,7 +12595,18 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RT1206DRD07100KL"
+		(property "Manufacturer_Part_Number" "RT0805DRD07100KL"
+			(at 118.11 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RT0805DRD07100KL"
 			(at 118.11 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -12923,7 +12945,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C307331"
+		(property "LCSC Part #" "C49678"
 			(at 229.87 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -13563,6 +13585,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C17414"
+			(at 261.62 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d9117349-fb60-4e87-a841-9a5793297a87")
 		)
@@ -13842,7 +13875,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C1525"
+		(property "LCSC Part #" "C49678"
 			(at 209.55 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -14100,6 +14133,17 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "RT0805FRE1310KL"
+			(at 168.91 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C17414"
 			(at 168.91 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -15072,7 +15116,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C163440"
+		(property "LCSC Part #" ""
 			(at 135.89 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -15466,6 +15510,17 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "RT0805FRE1310KL"
+			(at 168.91 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C17414"
 			(at 168.91 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -16070,7 +16125,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C163440"
+		(property "LCSC Part #" ""
 			(at 158.75 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -16626,6 +16681,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C17414"
+			(at 85.09 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "228ae43c-19b2-4434-857e-3c0d6312fc07")
 		)
@@ -16830,7 +16896,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 148.59 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -16863,7 +16929,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "791-SH31B104K160CT"
+		(property "Manufacturer_Name" "Wurth Elektronik"
 			(at 148.59 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -16874,7 +16940,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Walsin"
+		(property "Manufacturer_Part_Number" "885012207045"
 			(at 148.59 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -16885,7 +16951,18 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "SH31B104K160CT"
+		(property "Mouser Part Number" "710-885012207045"
+			(at 148.59 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C49678"
 			(at 148.59 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -17969,7 +18046,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 138.43 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -18002,7 +18079,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "791-SH31B104K160CT"
+		(property "Manufacturer_Name" "Wurth Elektronik"
 			(at 138.43 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -18013,7 +18090,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Walsin"
+		(property "Manufacturer_Part_Number" "885012207045"
 			(at 138.43 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -18024,7 +18101,18 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "SH31B104K160CT"
+		(property "Mouser Part Number" "710-885012207045"
+			(at 138.43 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C49678"
 			(at 138.43 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -18238,7 +18326,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C163440"
+		(property "LCSC Part #" "C17414"
 			(at 246.38 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -18384,6 +18472,17 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "RT0805FRE1310KL"
+			(at 85.09 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C17414"
 			(at 85.09 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -18986,7 +19085,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C307331"
+		(property "LCSC Part #" "C49678"
 			(at 144.78 31.75 0)
 			(hide yes)
 			(show_name no)

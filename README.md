@@ -23,16 +23,149 @@ The reasoning and the dated history behind every part of this design are in thre
 README in its own repo, and the command station repo's `command_station_design.md` and
 `work_plan.md`.
 
+## Done for v2
+
+**The RailCom detector, read at ground level in the cutout (2026-11-13, by script, schematic only;
+git is the backup).** Sheet 2, RailCom Detector. The design and its reasoning are in
+`command_station_design.md`, "Next spin: read R4 at ground level in the cutout". The sheet's note has
+the numbers.
+- **Why it works:** in the cutout the DRV8701E brakes, with both low-side FETs on. So KIN sits at GND
+  and R4 carries the RailCom current at ground level.
+- **Kept:** R4 and D5/D6, the KIN and KOUT labels, and the wires between them. The main-track loss in
+  D5/D6 stays.
+- **Removed:**
+  - the floating supply: D7–D10, C13–C18, U4 and U5;
+  - the old LM393 (U6) and its reference network: R9, R10, R23 and R24;
+  - R5, R21 and R22;
+  - IC1 (the AND gate), U7 (the ISO6720) with C19 and C20;
+  - the four PWR_FLAGs.
+  The GND_ANALOG labels went with them, so that net is now named KIN everywhere. No floating ground
+  is left on the board.
+- **Added (6xx references):**
+  - U601, an LM393BIDR (the old U6's part) on 3.3 V and GND, with its bypass C603.
+  - R601/R604 (22k) take KOUT and KIN to it.
+  - R603/R606 (680k to 3.3 V) bias both inputs about 103 mV up.
+  - R602/R605 (2.2k) put each reference side 10.3 mV higher, so it trips at about ±10.6 mV across R4,
+    5.9 mA. Change R602 and R605 together to move it, about 2.7 mA per kΩ.
+  - C601/C602 (22 pF) filter; D601/D602 (BAT54WS) hold the inputs above −0.3 V.
+  - There is no clamp to 3.3 V: the LM393B's inputs may go to 36 V whatever its supply. A Schottky's
+    leakage through 22k would shift the threshold by millivolts.
+- **Outputs:**
+  - RC_DATA (R607 pull-up) goes low on current either way, through D603, as MRC's D12 does it.
+  - RC_DIR (R608 pull-up) goes low on current from KIN to KOUT only. It reaches TP601 and nothing
+    else, until a GPIO is chosen (below).
+  - IC601, a 74LVC1G32: RX (GP27) = RC_DATA OR GP21. MAIN_ENABLE is low only in the cutout, so RX
+    idles high while the track is driven.
+- **Firmware:** RX stays on GP27, so nothing changes until RC_DIR has a pin. The false byte at each
+  brake's start may remain. The firmware already drops it.
+- **Checked:**
+  - Netlist: every new pin on its intended net, and the 24 removed parts gone.
+  - Every other pin keeps exactly its connections. The net once named GND_ANALOG is now KIN.
+  - ERC: the same as before, but for one `multiple_net_names` fewer (KIN/GND_ANALOG).
+- **Part fields** (0805 since the change below):
+  - Copied from the parts already on this board: the LM393BIDR and the 100 nF part.
+  - R601–R608 are YAGEO RC0805FR/RT0805FRE parts, with Mouser numbers in YAGEO's pattern; check
+    them.
+  - C601/C602: Samsung CL21C220JBANNNC, LCSC C1804; C603/C604 and R607/R608 have LCSC numbers
+    too (below).
+  - Manufacturer numbers only, Mouser and LCSC to fill: D601–D603 (BAT54WS-7-F) and IC601
+    (74LVC1G32GV,125).
+- **To do in KiCad:**
+  - Update PCB from Schematic: the removed parts' footprints go and the new ones come in unplaced.
+  - Place U601 with R601–R606, C601/C602 and D601/D602 close together, the 22k resistors' far ends
+    toward R4.
+  - Take KIN and KOUT for R604/R601 from R4's own pads.
+  - The floating supply's area and U7's isolation gap are free now.
+  - Tidy the sheet as you like: the connections are what was checked.
+- **Still to decide:** a GPIO for RC_DIR. None is spare on the Pico 2 W (gp23–25 and gp29 are the
+  radio's). gp15 is the candidate, but it carries the Gold button (R310 to GND) and its yellow LED
+  (R318/D301, which would load a 4.7k pull-up to about 2 V), and JP334/JP335 can give it to the
+  backlight or the touch interrupt. Using it means a series resistor, and moving or dropping D301.
+- **Before the layout is settled:** the scope check in `int_v1_bringup.md` B6 confirms the idea.
+  Alt v2 can run it now, with the same R4 and D5/D6.
+
+**0805 as the standard SMD size (the user, 2026-11-13; by script, schematic only).** Every 1206
+resistor, capacitor and LED went to 0805 (62 parts), unless a larger part is needed to meet a
+specification. The netlist is unchanged but for footprints and part fields, values included, and so
+is ERC.
+- **Larger on purpose:**
+
+  | Parts | Size | Why |
+  |---|---|---|
+  | C3, C10, C105, C202, C208, C209 | 1206, 10 µF 50 V | On VM, up to 24 V. DC bias leaves an 0805 much less of its capacitance |
+  | C401, C407 | 1206, 10 µF 50 V | U401's and U402's inputs, on VM, for the same reason |
+  | C405, C406, C411, C412, C413 | 1206 | The regulators' output capacitance, at 5 V and 12–15 V, which their stability was worked out on |
+  | FB401 | 1206 ferrite | Rated 3 A |
+  | L301, L401 | 1210 | Power inductors, about 3 A |
+  | R7, R8 | 2512, 1 W | The repeater's series resistors (Phase 8) |
+  | R201 | 2512, 3 W | The main track's current sense |
+  | R4 | through-hole, 2 W | The RailCom sense resistor |
+  | F301, F302 | 1812 PTC | 30 V and 0.5 A are not made in 0805 |
+
+- **Fields updated where the old ones named a 1206 part:**
+  - YAGEO resistors: RC1206/RT1206 to the RC0805/RT0805 part of the same value, with Mouser
+    numbers in YAGEO's pattern; R210/R211 to RC0805FR-072R2L.
+  - 100 nF bypass parts: the board's Würth 885012207045 (16 V) where the voltage is 3.3–5 V, and
+    Samsung CL21B104KBCNFNC (50 V) on VM (C402, C408).
+  - C403/C409: the board's Murata 1 µF 25 V part.
+  - The node sheet's LEDs: the board's Lite-On 0805 LEDs (green LTST-C171GKT, yellow LTST-C171YKT,
+    blue LTST-C171TBKT with no LCSC number yet). Their old LCSC number, C2297, was the same for
+    every colour.
+- **Footprint only:** the node sheet's other resistors and capacitors, and the Power Supplies
+  sheet's, which had no part numbers.
+- **In KiCad:** Update PCB from Schematic, with footprints updated: the 0805 footprints replace
+  the 1206 ones in place, and the spacing around them can shrink.
+
+**LCSC numbers for JLC (2026-11-13; by script, schematic only).**
+- **Where they come from:**
+  - the 0805 node board that JLCPCB built: `KiCad/LCC-Pico-Node_v3`,
+    `jlcpcb/production_files/BOM-LCC-Pico-Node_v3_0D - 0805.csv`;
+  - LCSC's own product pages, read the same day for package, value and rating.
+- **Rule:** a number goes in only where the field was empty or provably wrong; existing numbers that
+  could not be shown wrong were left. The Mouser part and the LCSC part can differ: both meet the
+  value and rating.
+- **The numbers used, all 0805:**
+
+  | Value | LCSC | Part |
+  |---|---|---|
+  | 100 nF | C49678 | YAGEO CC0805KRX7R9BB104, 50 V X7R |
+  | 1 µF | C28323 | Samsung CL21B105KBFNNNE, 50 V X7R |
+  | 10 nF | C1710 | Samsung CL21B103KBANNNC, 50 V X7R |
+  | 22 pF | C1804 | Samsung CL21C220JBANNNC, 50 V C0G (now C601/C602's part number too) |
+  | 4.7 µF / 22 µF | C1779 / C45783 | Samsung, 25 V X5R: only on the 3.3–5 V parts |
+  | 10k / 1k / 4.7k | C17414 / C17513 / C17673 | UNI-ROYAL 0805W8F, 1 % |
+  | 73.2k | C422816 | UNI-ROYAL, 0.5 %, as the JLC build (was C2849334, a 0.1 % part) |
+  | 3.3 µH, L301 | C337905 | Murata 1277AS-H-3R3M=P2, the same part |
+
+- **Wrong numbers fixed:**
+  - C1525 (an 0402 100 nF) on C104, C108, C8 and C9.
+  - C307331 (an 0402 100 nF) on C106, C12, C402 and C408.
+  - C163440 (an 0402 47k, 5 %) on R2, R107 and R108 (10k) and on R1 and R110 (47k, now empty).
+  - C28636 (560 Ω) on R307, R310, R312, R318 and R319 (1k) and on R316 and R317 (4.7k).
+  - C17837 (820 Ω) on R306 (1k).
+  These came from the node board, where those parts once had other values, or from 0402 parts.
+- **Still to check:**
+  - C226851 is on both R112 (24k3) and R113 (15k4): one of them is wrong.
+  - Not verified: C113/C114's C575473, C11/C110's C1729, and the Lite-On LEDs' C72043/C72038.
+  - Y301 keeps C1985542, the Abracon ABM3 its part number names (18 pF load, as C313/C314 suit).
+    The JLC build used C1986264, which LCSC lists as an NDK NX5032GA with an 8 pF load.
+  - IC305 (24LC256) has no LCSC number. The JLC build used a ROHM BR24G256F, C90485.
+  - C4–C7's part number is the 16 V CL21A226MOQNNNE, while their LCSC part, C45783, is the 25 V one.
+- **Still without an LCSC number (values not on the JLC-built board):**
+  - R120, R401, R403 (100k);
+  - R121 (9.1k), R202 (3.74k), R204 (33K), R209 (2.2K), R212/R213 (10R);
+  - R1, R110, R207 (47K);
+  - R402 (24.9k), R404 (9.09k), R405 (40.2k);
+  - R601–R606 (22k, 2.2k, 680k);
+  - C211 (22 nF);
+  - D201 (red) and D312 (blue);
+  - the larger parts: C202, C208, C209, C401, C407, C405, C406, C411, C412, C413, L401, FB401, R7
+    and R8;
+  - the DNP snubbers and C214.
+  The JLCPCB plugin can assign them when the order is built.
+
 ## Planned for v2
 
-- **The RailCom detector, read at ground level in the cutout**
-  (`command_station_design.md`, "Next spin: read R4 at ground level in the cutout", 2026-11-12).
-  - The DRV8701E's brake already holds KIN at ground in the cutout. So comparators on GND and
-    3.3 V can read R4 differentially, and R4 and D5/D6 stay.
-  - Removed: D7–D10, C13–C16, U4, U5, U7 (the ISO6720) and IC1.
-  - Added: a DIR output for the locomotive's direction. It needs a GPIO, and none is spare on the
-    Pico 2 W. gp15 after the boot-time Gold check is the candidate, if JP334 does not take it for
-    the backlight.
 - **The repeater's short protection** (`work_plan.md` Phase 8; `command_station_design.md`,
   "Output protection").
   - A held short at the jack puts about a quarter of VM, in watts, into each of R7/R8.
@@ -42,7 +175,6 @@ README in its own repo, and the command station repo's `command_station_design.m
 - **R11's Description field** still describes the part it was copied from ("taps KOUT into the
   comparator pair's shared sense node").
 - Whatever int_v1's bring-up finds.
-- To decide: whether this is the 0805 spin for JLC assembly.
 
 Kept on purpose: F301/F302, the LCC injection PTCs, stay 0ZCG0050AF2C (500 mA hold, the user,
 2026-11-12).

@@ -14543,7 +14543,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 191.77 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -14641,7 +14641,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_1206_3216Metric"
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
 			(at 148.59 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -14674,8 +14674,30 @@
 				)
 			)
 		)
-		(property "LCSC" "C2297"
-			(at 146.304 53.34 0)
+		(property "Manufacturer_Name" "LITEON"
+			(at 148.59 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "LTST-C171TBKT"
+			(at 148.59 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "859-LTST-C171TBKT"
+			(at 148.59 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14739,7 +14761,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 139.7 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -14772,7 +14794,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C28636"
+		(property "LCSC" "C17513"
 			(at 135.89 65.8114 0)
 			(hide yes)
 			(show_name no)
@@ -14837,7 +14859,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 186.69 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -15703,7 +15725,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 171.45 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -16075,7 +16097,7 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C337905"
 			(at 80.518 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -16401,7 +16423,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 143.51 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -16434,7 +16456,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C28636"
+		(property "LCSC" "C17513"
 			(at 147.32 52.2986 0)
 			(hide yes)
 			(show_name no)
@@ -16499,7 +16521,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 109.22 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -17914,7 +17936,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_1206_3216Metric"
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
 			(at 189.23 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -17947,8 +17969,41 @@
 				)
 			)
 		)
-		(property "LCSC" "C2297"
-			(at 190.2206 71.5772 0)
+		(property "Manufacturer_Name" "LITEON"
+			(at 189.23 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "LTST-C171GKT"
+			(at 189.23 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "859-LTST-C171GKT"
+			(at 189.23 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C72043"
+			(at 189.23 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18096,7 +18151,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 111.76 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -18278,7 +18333,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 167.64 127 0)
 			(hide yes)
 			(show_name no)
@@ -18717,7 +18772,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 139.7 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -18750,7 +18805,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C28636"
+		(property "LCSC" "C17513"
 			(at 135.89 54.3814 0)
 			(hide yes)
 			(show_name no)
@@ -18984,7 +19039,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_1206_3216Metric"
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
 			(at 189.23 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -19017,8 +19072,41 @@
 				)
 			)
 		)
-		(property "LCSC" "C2297"
-			(at 190.2206 60.1472 0)
+		(property "Manufacturer_Name" "LITEON"
+			(at 189.23 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "LTST-C171GKT"
+			(at 189.23 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "859-LTST-C171GKT"
+			(at 189.23 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C72043"
+			(at 189.23 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19423,7 +19511,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 198.12 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -19456,7 +19544,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C28636"
+		(property "LCSC" "C17513"
 			(at 201.93 70.0786 0)
 			(hide yes)
 			(show_name no)
@@ -20065,7 +20153,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 143.51 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -20098,7 +20186,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C28636"
+		(property "LCSC" "C17513"
 			(at 147.32 63.7286 0)
 			(hide yes)
 			(show_name no)
@@ -20415,7 +20503,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 198.12 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -20448,7 +20536,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17837"
+		(property "LCSC" "C17513"
 			(at 201.93 58.6486 0)
 			(hide yes)
 			(show_name no)
@@ -21053,7 +21141,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 17.78 186.69 0)
 			(hide yes)
 			(show_name no)
@@ -21086,7 +21174,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2849334"
+		(property "LCSC" "C422816"
 			(at 15.748 186.69 0)
 			(hide yes)
 			(show_name no)
@@ -21685,7 +21773,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 198.12 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -21867,7 +21955,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 34.29 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -22304,7 +22392,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 26.67 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -22486,7 +22574,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 35.56 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -23002,7 +23090,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 71.12 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -23541,7 +23629,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 109.22 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -24228,7 +24316,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_1206_3216Metric"
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
 			(at 189.23 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -24261,8 +24349,41 @@
 				)
 			)
 		)
-		(property "LCSC" "C2297"
-			(at 190.2206 48.7172 0)
+		(property "Manufacturer_Name" "LITEON"
+			(at 189.23 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "LTST-C171GKT"
+			(at 189.23 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "859-LTST-C171GKT"
+			(at 189.23 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C72043"
+			(at 189.23 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24326,7 +24447,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 186.69 127 0)
 			(hide yes)
 			(show_name no)
@@ -24626,7 +24747,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 204.47 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -24896,7 +25017,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 73.66 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -24994,7 +25115,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 76.2 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -25027,7 +25148,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C28636"
+		(property "LCSC" "C17673"
 			(at 72.39 83.5914 0)
 			(hide yes)
 			(show_name no)
@@ -25191,7 +25312,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 66.04 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -25967,7 +26088,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 77.47 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -26153,7 +26274,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 40.64 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -26251,7 +26372,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_1206_3216Metric"
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
 			(at 148.59 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -26284,8 +26405,41 @@
 				)
 			)
 		)
-		(property "LCSC" "C2297"
-			(at 147.066 64.77 0)
+		(property "Manufacturer_Name" "LITEON"
+			(at 148.59 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "LTST-C171YKT"
+			(at 148.59 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "859-LTST-C171YKT"
+			(at 148.59 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C72038"
+			(at 148.59 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26567,7 +26721,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 83.82 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -26665,7 +26819,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 76.2 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -26698,7 +26852,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C28636"
+		(property "LCSC" "C17673"
 			(at 72.39 74.7014 0)
 			(hide yes)
 			(show_name no)

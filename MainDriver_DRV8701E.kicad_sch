@@ -5154,6 +5154,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C17513"
+			(at 44.45 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c33d950d-e858-5f56-a6d2-9b5f2a8ab7a6")
 		)
@@ -5891,6 +5902,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C28323"
+			(at 99.06 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7583add4-3217-56ec-96cf-c5f270a5bdc9")
 		)
@@ -6595,7 +6617,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 248.92 26.67 0)
 			(hide yes)
 			(show_name no)
@@ -6628,17 +6650,6 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RT1206FRE072R2L"
-			(at 248.92 26.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Manufacturer_Name" "YAGEO"
 			(at 248.92 26.67 0)
 			(hide yes)
@@ -6650,7 +6661,18 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RT1206FRE072R2L"
+		(property "Manufacturer_Part_Number" "RC0805FR-072R2L"
+			(at 248.92 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RC0805FR-072R2L"
 			(at 248.92 26.67 0)
 			(hide yes)
 			(show_name no)
@@ -6765,6 +6787,17 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "CL21B104KBCNFNC"
+			(at 118.11 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C49678"
 			(at 118.11 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -7606,6 +7639,17 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "RT0805FRE1310KL"
+			(at 27.94 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C17414"
 			(at 27.94 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -8671,6 +8715,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C49678"
+			(at 106.68 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "21641b31-9439-5e58-81eb-6ef82a0d1eae")
 		)
@@ -9110,6 +9165,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C28323"
+			(at 66.04 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "33b82967-2135-5bf7-b982-730d1faea587")
 		)
@@ -9312,7 +9378,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 231.14 26.67 0)
 			(hide yes)
 			(show_name no)
@@ -9345,17 +9411,6 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RT1206FRE072R2L"
-			(at 231.14 26.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Manufacturer_Name" "YAGEO"
 			(at 231.14 26.67 0)
 			(hide yes)
@@ -9367,7 +9422,18 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RT1206FRE072R2L"
+		(property "Manufacturer_Part_Number" "RC0805FR-072R2L"
+			(at 231.14 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RC0805FR-072R2L"
 			(at 231.14 26.67 0)
 			(hide yes)
 			(show_name no)
@@ -9971,6 +10037,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C28323"
+			(at 78.74 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4c38849a-f8d7-520c-82b9-8fed160b6ce1")
 		)
@@ -10459,6 +10536,17 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "885012207045"
+			(at 40.64 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C49678"
 			(at 40.64 123.19 0)
 			(hide yes)
 			(show_name no)
