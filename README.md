@@ -164,14 +164,43 @@ is ERC.
   - the DNP snubbers and C214.
   The JLCPCB plugin can assign them when the order is built.
 
+**The repeater's PTCs (2026-11-13, by script, schematic only; git is the backup).** Root sheet:
+R7 → **F1** → ALT_L and R8 → **F2** → ALT_H.
+- **Why:** a held short at the LCC jack put about a quarter of VM, in watts, into each of R7/R8
+  (`command_station_design.md`, "Output protection"; `work_plan.md` Phase 8).
+- **The part:** Bel **0ZCG0020AF2C**, 1812, on the FUSC4632X70N footprint that F301/F302 use. It
+  holds 200 mA and trips at 400 mA, rated 60 V and 40 A. It is 0.8 Ω new and up to 5 Ω after a trip.
+- **R7/R8 stay at 2.2 Ω.** With the PTCs the loop is about 6.2 Ω, so a short's peak is VM/6.2:
+  3.9 A at 24 V, under U1's 6 A overcurrent minimum.
+- **In a short:**
+  - U1's chopping still holds the average near 0.5 A. The PTCs see about √(peak × 0.5) RMS: 0.85 A
+    at 9 V (2.1 × their trip) and 1.4 A at 24 V (3.5 ×).
+  - So they should trip in seconds at 9 V and well under a second at 24 V; the bench confirms it.
+    Meanwhile R7/R8 take 1.6–4.3 W each.
+  - Once tripped, a PTC passes only about its own 0.8 W dissipation over VM, about 30 mA at 24 V.
+    The pair's DCC stops until the short is removed and the PTC cools.
+- **The cost:**
+  - The repeater's capacity drops from U1's 476 mA to about 200 mA, less when warm. That is about
+    7–9 of our Boosters (22 mA each) at 24 V, and 11–14 at 15 V.
+  - ±8.5 V into 100 Ω now needs VM ≥ 9.0 V with the PTCs cold, and 9.7 V after a trip (it was
+    9 V).
+  - The S-9.1.2 §5 label's current becomes about 200 mA.
+- **Why not a larger PTC:** 0ZCG0030 and 0ZCG0035 (300/350 mA hold) would trip at only 1.3–2.2
+  times their rating, which can take tens of seconds. R7/R8 would take 2.5–5 W all that time.
+- **Not done:** U1's nFAULT or IPROPI to the Pico. No GPIO is spare.
+- **Checked:**
+  - Netlist: R7.2–F1.1 and R8.2–F2.1 on nets of their own; F1.2 on ALT_L and F2.2 on ALT_H, with
+    exactly ALT_L's and ALT_H's other pins; every other pin as before.
+  - ERC: unchanged.
+- **Part fields:** Mouser 530-0ZCG0020AF2C, in the pattern of F301's 530-0ZCG0050AF2C (check
+  it). LCSC to fill.
+- **In KiCad:** Update PCB from Schematic. Put F1/F2 beside R7/R8: their heat helps the PTCs trip.
+- **On the bench (int_v2):** a short at the jack at 12 V, then 24 V. Expect U1 chopping, then
+  F1/F2 tripping within seconds. Take R7/R8's temperature, then check that DCC returns once the
+  short is gone.
+
 ## Planned for v2
 
-- **The repeater's short protection** (`work_plan.md` Phase 8; `command_station_design.md`,
-  "Output protection").
-  - A held short at the jack puts about a quarter of VM, in watts, into each of R7/R8.
-  - Keep R7/R8 at 2.2 Ω: they hold the peak current under U1's 6 A overcurrent minimum.
-  - Add a PTC in series, sized so R7/R8 survive until it trips. Perhaps also bring U1's nFAULT
-    or IPROPI to the Pico.
 - **R11's Description field** still describes the part it was copied from ("taps KOUT into the
   comparator pair's shared sense node").
 - Whatever int_v1's bring-up finds.
