@@ -52,8 +52,8 @@ the numbers.
     leakage through 22k would shift the threshold by millivolts.
 - **Outputs:**
   - RC_DATA (R607 pull-up) goes low on current either way, through D603, as MRC's D12 does it.
-  - RC_DIR (R608 pull-up) goes low on current from KIN to KOUT only. It reaches TP601 and nothing
-    else, until a GPIO is chosen (below).
+  - RC_DIR (R608 pull-up) goes low on current from KIN to KOUT only. It goes to **gp15** and TP601
+    (below).
   - IC601, a 74LVC1G32: RX (GP27) = RC_DATA OR GP21. MAIN_ENABLE is low only in the cutout, so RX
     idles high while the track is driven.
 - **Firmware:** RX stays on GP27, so nothing changes until RC_DIR has a pin. The false byte at each
@@ -77,10 +77,27 @@ the numbers.
   - Take KIN and KOUT for R604/R601 from R4's own pads.
   - The floating supply's area and U7's isolation gap are free now.
   - Tidy the sheet as you like: the connections are what was checked.
-- **Still to decide:** a GPIO for RC_DIR. None is spare on the Pico 2 W (gp23–25 and gp29 are the
-  radio's). gp15 is the candidate, but it carries the Gold button (R310 to GND) and its yellow LED
-  (R318/D301, which would load a 4.7k pull-up to about 2 V), and JP334/JP335 can give it to the
-  backlight or the touch interrupt. Using it means a series resistor, and moving or dropping D301.
+- **RC_DIR on gp15 (the user, 2026-11-13; by script, schematic only).**
+  - **Why gp15:** no GPIO is spare on the Pico 2 W (gp23–25 and gp29 are the radio's), and gp14 drives
+    the display's reset once the board is up. gp15's Gold button is read only at boot.
+  - **The LEDs:** the Gold LED (D301, R318) would have held a pull-up near 2 V, so it is removed. The
+    Blue one (D312, R319) goes too, for consistency. The buttons, R310/R312, JP305/JP310 and their GND
+    stay.
+  - **R608 is 10k** (was 4.7k). A pressed Gold button (R310, 1k to GND) then reads about 0.35 V at
+    boot, against the RP2350's 0.8 V low limit. At boot the track is off, so the comparator output
+    is idle high.
+  - **Keep JP334 2-3 and JP335 open** (both ship open): they would put the backlight or the touch
+    interrupt on gp15.
+  - Pressing Gold while the station runs only disturbs RC_DIR for that moment.
+  - **Firmware:** after the boot-time Blue+Gold check, gp15 is a plain input with no pull, read
+    during the RailCom windows. `_orientation_of_sighting()` in `callbacks_presence.cpp` is the hook.
+  - **Checked:**
+    - Netlist: GP15 now joins the Pico's pin 20, JP305, JP334, JP335, U601.7, R608, D603 and TP601.
+    - The four parts are gone, the button nodes are JP305–R310 and JP310–R312, and every other pin
+      is as before.
+    - ERC: one more `multiple_net_names` (GP15/RC_DIR, expected).
+  - **In KiCad:** Update PCB from Schematic. D301/R318/D312/R319 go, and gp15 needs a track to
+    RC_DIR.
 - **Before the layout is settled:** the scope check in `int_v1_bringup.md` B6 confirms the idea.
   Alt v2 can run it now, with the same R4 and D5/D6.
 
@@ -108,9 +125,9 @@ is ERC.
   - 100 nF bypass parts: the board's Würth 885012207045 (16 V) where the voltage is 3.3–5 V, and
     Samsung CL21B104KBCNFNC (50 V) on VM (C402, C408).
   - C403/C409: the board's Murata 1 µF 25 V part.
-  - The node sheet's LEDs: the board's Lite-On 0805 LEDs (green LTST-C171GKT, yellow LTST-C171YKT,
-    blue LTST-C171TBKT with no LCSC number yet). Their old LCSC number, C2297, was the same for
-    every colour.
+  - The node sheet's LEDs: the board's Lite-On 0805 LEDs (green LTST-C171GKT). Their old LCSC
+    number, C2297, was the same for every colour. The yellow and blue ones (D301, D312) were
+    removed later for RC_DIR.
 - **Footprint only:** the node sheet's other resistors and capacitors, and the Power Supplies
   sheet's, which had no part numbers.
 - **In KiCad:** Update PCB from Schematic, with footprints updated: the 0805 footprints replace
@@ -158,7 +175,7 @@ is ERC.
   - R402 (24.9k), R404 (9.09k), R405 (40.2k);
   - R601–R606 (22k, 2.2k, 680k);
   - C211 (22 nF);
-  - D201 (red) and D312 (blue);
+  - D201 (red);
   - the larger parts: C202, C208, C209, C401, C407, C405, C406, C411, C412, C413, L401, FB401, R7
     and R8;
   - the DNP snubbers and C214.

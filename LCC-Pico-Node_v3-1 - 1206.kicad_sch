@@ -8029,12 +8029,6 @@
 		(uuid "087275bb-5550-4a31-881c-7d911a59d858")
 	)
 	(junction
-		(at 152.4 67.31)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0e672543-dbe2-4291-bb14-e977473bcfd9")
-	)
-	(junction
 		(at 177.8 105.41)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8185,12 +8179,6 @@
 		(uuid "6dee7885-b691-4835-9d74-4b9731ee0831")
 	)
 	(junction
-		(at 134.62 62.23)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "74ed4046-566e-493f-98b0-80fff207013d")
-	)
-	(junction
 		(at 74.93 97.79)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8207,12 +8195,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "815e1e7a-9a3b-406f-ad80-0633bcb36138")
-	)
-	(junction
-		(at 152.4 55.88)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "82a4c226-1218-42ef-aa00-26ef6790b3fe")
 	)
 	(junction
 		(at 66.04 190.5)
@@ -8351,12 +8333,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "eb2788ca-3a63-4a61-b390-a37431dc7139")
-	)
-	(junction
-		(at 134.62 50.8)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f5005af1-0178-4e0f-b4ba-482d701a3b9e")
 	)
 	(junction
 		(at 186.69 129.54)
@@ -9084,16 +9060,6 @@
 	)
 	(wire
 		(pts
-			(xy 134.62 50.8) (xy 134.62 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "536c5a63-b216-4277-b2d7-6b5159cd7e6e")
-	)
-	(wire
-		(pts
 			(xy 157.48 115.57) (xy 186.69 115.57)
 		)
 		(stroke
@@ -9201,16 +9167,6 @@
 			(type default)
 		)
 		(uuid "640f428e-9d49-4264-8f9c-b64490ba7fe2")
-	)
-	(wire
-		(pts
-			(xy 134.62 62.23) (xy 134.62 67.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "64e530a9-d9b1-45e5-ac50-07b7aba27b58")
 	)
 	(wire
 		(pts
@@ -14609,224 +14565,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:LED")
-		(at 148.59 55.88 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "02184f33-bb8b-4eca-b63b-34330c8718fb")
-		(property "Reference" "D312"
-			(at 146.304 53.34 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "LED_Blue"
-			(at 146.304 58.42 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 148.59 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 148.59 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 148.59 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" "LITEON"
-			(at 148.59 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" "LTST-C171TBKT"
-			(at 148.59 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser Part Number" "859-LTST-C171TBKT"
-			(at 148.59 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3249bcaf-9112-4e9f-b878-15adc109861b")
-		)
-		(pin "2"
-			(uuid "16bd6d85-e8c3-4232-a5dd-1e972db6385e")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/b76f6de3-8fd2-489b-94bf-12cbfc39c713"
-					(reference "D312")
-					(unit 1)
-				)
-			)
-			(project "LCC-Pico-Node_v3-1 - 1206"
-				(path "/e3a6af99-7545-47ae-86bc-5ee23a6e5e7d"
-					(reference "D312")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "LocoShield-eagle-import:R0603-RES")
-		(at 139.7 67.31 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "035b6111-b825-4fdf-9d57-7bff4714560b")
-		(property "Reference" "R318"
-			(at 135.89 65.8114 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.4986 1.4986)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Value" "1K"
-			(at 141.478 70.358 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.4986 1.4986)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 139.7 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 139.7 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 139.7 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C17513"
-			(at 135.89 65.8114 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a444d1b2-4d62-4660-9f60-6f655a072b2f")
-		)
-		(pin "2"
-			(uuid "2931f859-d87b-4519-8575-9726c0fa9156")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/b76f6de3-8fd2-489b-94bf-12cbfc39c713"
-					(reference "R318")
-					(unit 1)
-				)
-			)
-			(project "LCC-Pico-Node_v3-1 - 1206"
-				(path "/e3a6af99-7545-47ae-86bc-5ee23a6e5e7d"
-					(reference "R318")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C_Small")
 		(at 186.69 85.09 0)
 		(unit 1)
@@ -18734,104 +18472,6 @@
 			(project "LCC-Pico-Node_v3-1 - 1206"
 				(path "/e3a6af99-7545-47ae-86bc-5ee23a6e5e7d"
 					(reference "RPiPico301")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "LocoShield-eagle-import:R0603-RES")
-		(at 139.7 55.88 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4c3497ef-3554-41d7-af15-79a95c8f9b49")
-		(property "Reference" "R319"
-			(at 135.89 54.3814 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.4986 1.4986)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Value" "1K"
-			(at 141.732 58.674 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.4986 1.4986)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 139.7 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 139.7 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 139.7 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C17513"
-			(at 135.89 54.3814 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "65b01c5c-e0db-44a1-ad5d-f4aab7455af7")
-		)
-		(pin "2"
-			(uuid "670a0f67-303b-4939-884e-50284c1da84c")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/b76f6de3-8fd2-489b-94bf-12cbfc39c713"
-					(reference "R319")
-					(unit 1)
-				)
-			)
-			(project "LCC-Pico-Node_v3-1 - 1206"
-				(path "/e3a6af99-7545-47ae-86bc-5ee23a6e5e7d"
-					(reference "R319")
 					(unit 1)
 				)
 			)
@@ -26334,137 +25974,6 @@
 			(project "LCC-Pico-Node_v3-1 - 1206"
 				(path "/e3a6af99-7545-47ae-86bc-5ee23a6e5e7d"
 					(reference "C322")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 148.59 67.31 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e9d45488-0896-485f-86b9-d2219994b377")
-		(property "Reference" "D301"
-			(at 146.304 64.77 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "LED_Yellow"
-			(at 146.304 70.104 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 148.59 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 148.59 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 148.59 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" "LITEON"
-			(at 148.59 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" "LTST-C171YKT"
-			(at 148.59 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser Part Number" "859-LTST-C171YKT"
-			(at 148.59 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part #" "C72038"
-			(at 148.59 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2a4277c3-85a1-4969-baf6-d49edc3cd55e")
-		)
-		(pin "2"
-			(uuid "74b95526-d194-440c-abd4-143897a946cb")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/b76f6de3-8fd2-489b-94bf-12cbfc39c713"
-					(reference "D301")
-					(unit 1)
-				)
-			)
-			(project "LCC-Pico-Node_v3-1 - 1206"
-				(path "/e3a6af99-7545-47ae-86bc-5ee23a6e5e7d"
-					(reference "D301")
 					(unit 1)
 				)
 			)
