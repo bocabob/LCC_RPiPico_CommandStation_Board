@@ -9401,7 +9401,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u 50V"
+		(property "Value" "10uF"
 			(at 133.35 33.0262 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9434,7 +9434,7 @@
 				)
 			)
 		)
-		(property "Description" "VM local bulk, X7R"
+		(property "Description" "50 V X5R, 1206. VM local bulk"
 			(at 131.064 26.416 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9633,7 +9633,7 @@
 				)
 			)
 		)
-		(property "Description" "taps KOUT into the comparator pair's shared sense node"
+		(property "Description" "Pull-down on GP18 (SVC_nSLEEP): the programming track stays asleep while the Pico boots or resets"
 			(at 168.91 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -9644,7 +9644,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RT0805FRE1310KL"
+		(property "Mouser Part Number" "603-RT0805FRE0710KL"
 			(at 168.91 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -9666,7 +9666,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RT0805FRE1310KL"
+		(property "Manufacturer_Part_Number" "RT0805FRE0710KL"
 			(at 168.91 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -9768,7 +9768,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C72038"
+		(property "LCSC Part #" ""
 			(at 242.57 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -9961,7 +9961,7 @@
 				)
 			)
 		)
-		(property "Description" "VM divider bottom, 1 %: VM_SENSE = VM x 9.1/109.1 (39.6 V full scale)"
+		(property "Description" "VM divider bottom: VM_SENSE = VM x 9.1/109.1 (39.6 V full scale)"
 			(at 128.27 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -10042,7 +10042,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n 16V"
+		(property "Value" "100nF"
 			(at 199.39 33.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10075,7 +10075,7 @@
 				)
 			)
 		)
-		(property "Description" "3V3 decoupling"
+		(property "Description" "50 V X7R. +3V3 decoupling"
 			(at 196.342 26.416 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10096,7 +10096,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "710-885012207045"
+		(property "Mouser Part Number" "187-CL21B104KBCNFNC"
 			(at 196.85 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -10107,7 +10107,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Wurth Elektronik"
+		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
 			(at 196.85 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -10118,7 +10118,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "885012207045"
+		(property "Manufacturer_Part_Number" "CL21B104KBCNFNC"
 			(at 196.85 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -10218,7 +10218,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RT0805FRE1310KL"
+		(property "Mouser Part Number" "603-RT0805FRE0710KL"
 			(at 187.96 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -10240,7 +10240,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RT0805FRE1310KL"
+		(property "Manufacturer_Part_Number" "RT0805FRE0710KL"
 			(at 187.96 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -10364,7 +10364,7 @@
 				)
 			)
 		)
-		(property "Value" "100n 16V"
+		(property "Value" "100nF"
 			(at 124.4663 39.37 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10396,7 +10396,7 @@
 				)
 			)
 		)
-		(property "Description" "charge pump VCP-VM (datasheet: 100nF 16V)"
+		(property "Description" "50 V X7R. Charge pump VCP-VM (datasheet: 100 nF 16 V)"
 			(at 125.984 46.482 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10417,7 +10417,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "80-C0805C104K4RAC"
+		(property "Mouser Part Number" "187-CL21B104KBCNFNC"
 			(at 124.46 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -10428,7 +10428,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "KEMET"
+		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
 			(at 124.46 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -10439,7 +10439,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "C0805C104K4RAC"
+		(property "Manufacturer_Part_Number" "CL21B104KBCNFNC"
 			(at 124.46 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -10518,7 +10518,7 @@
 				)
 			)
 		)
-		(property "Description" "series, OUT1->ALT_L"
+		(property "Description" "1 W 2512. Repeater series resistor: U1 OUT1 to ALT_L, through F1"
 			(at 234.95 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -10529,7 +10529,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" ""
+		(property "Mouser Part Number" "603-RC2512FK-072R2L"
 			(at 234.95 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -10540,7 +10540,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" ""
+		(property "Manufacturer_Name" "YAGEO"
 			(at 234.95 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -10551,7 +10551,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "YAGEO RC2512FK-072R2L"
+		(property "Manufacturer_Part_Number" "RC2512FK-072R2L"
 			(at 234.95 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -10728,7 +10728,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RT0805FRE1310KL"
+		(property "Mouser Part Number" "603-RT0805FRE0710KL"
 			(at 223.52 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -10750,7 +10750,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RT0805FRE1310KL"
+		(property "Manufacturer_Part_Number" "RT0805FRE0710KL"
 			(at 223.52 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -10875,7 +10875,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MSTBA_2,5_2-G-5,08"
+		(property "Value" "MSTBA 2,5/ 2-G-5,08"
 			(at 41.91 181.6099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11063,7 +11063,7 @@
 				)
 			)
 		)
-		(property "Description" "taps KOUT into the comparator pair's shared sense node"
+		(property "Description" "Pull-down on GP20 (MAIN_PHASE) while the Pico boots or resets"
 			(at 85.09 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -11074,7 +11074,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RT0805FRE1310KL"
+		(property "Mouser Part Number" "603-RT0805FRE0710KL"
 			(at 85.09 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -11096,7 +11096,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RT0805FRE1310KL"
+		(property "Manufacturer_Part_Number" "RT0805FRE0710KL"
 			(at 85.09 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -11322,7 +11322,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n 16V"
+		(property "Value" "100nF"
 			(at 114.3 33.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11355,7 +11355,7 @@
 				)
 			)
 		)
-		(property "Description" "3V3 decoupling"
+		(property "Description" "50 V X7R. +3V3 decoupling"
 			(at 111.76 26.416 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11376,7 +11376,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "710-885012207045"
+		(property "Mouser Part Number" "187-CL21B104KBCNFNC"
 			(at 111.76 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -11387,7 +11387,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Wurth Elektronik"
+		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
 			(at 111.76 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -11398,7 +11398,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "885012207045"
+		(property "Manufacturer_Part_Number" "CL21B104KBCNFNC"
 			(at 111.76 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -11446,7 +11446,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22n 50V"
+		(property "Value" "22nF"
 			(at 143.51 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11479,7 +11479,7 @@
 				)
 			)
 		)
-		(property "Description" "charge pump flying cap CPH-CPL (VM-rated)"
+		(property "Description" "50 V X7R. Charge pump flying cap CPH-CPL (sees VM)"
 			(at 166.116 52.324 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11500,7 +11500,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "187-CL21B223KBANNNC"
+		(property "Mouser Part Number" "187-CL21B223JBANNNC"
 			(at 142.24 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -11522,7 +11522,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "CL21B223KBANNNC"
+		(property "Manufacturer_Part_Number" "CL21B223JBANNNC"
 			(at 142.24 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -11614,7 +11614,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C72043 "
+		(property "LCSC Part #" ""
 			(at 187.96 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -11926,7 +11926,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100u 35V"
+		(property "Value" "100uF"
 			(at 163.83 159.4738 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11959,7 +11959,7 @@
 				)
 			)
 		)
-		(property "Description" "VM bulk"
+		(property "Description" "35 V, 8 x 10.5 mm SMD. VM bulk"
 			(at 167.64 162.052 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11969,7 +11969,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C2972719 "
+		(property "LCSC Part #" "C2972719"
 			(at 161.29 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -12515,7 +12515,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "DRV8874PWPR"
+		(property "Value" "DRV8874"
 			(at 212.8394 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12685,7 +12685,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "100K"
 			(at 120.65 189.23 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12718,7 +12718,7 @@
 				)
 			)
 		)
-		(property "Description" "VM divider top, 1 %"
+		(property "Description" "VM divider top"
 			(at 118.11 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -12740,7 +12740,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RT0805DRD07100KL"
+		(property "Manufacturer_Part_Number" "RT0805FRE07100KL"
 			(at 118.11 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -12751,7 +12751,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RT0805DRD07100KL"
+		(property "Mouser Part Number" "603-RT0805FRE07100KL"
 			(at 118.11 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -12799,7 +12799,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "15k4"
+		(property "Value" "15.4K"
 			(at 234.95 81.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12842,7 +12842,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C226851"
+		(property "LCSC Part #" ""
 			(at 232.41 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -12923,7 +12923,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100u 35V"
+		(property "Value" "100uF"
 			(at 177.8 159.4738 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12956,7 +12956,7 @@
 				)
 			)
 		)
-		(property "Description" "VM bulk"
+		(property "Description" "35 V, 8 x 10.5 mm SMD. VM bulk"
 			(at 179.578 162.052 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12966,7 +12966,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C2972719 "
+		(property "LCSC Part #" "C2972719"
 			(at 175.26 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -13047,7 +13047,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n 50V"
+		(property "Value" "100nF"
 			(at 232.41 33.6613 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13080,7 +13080,7 @@
 				)
 			)
 		)
-		(property "Description" "VM bypass, close to driver"
+		(property "Description" "50 V X7R. VM bypass, close to driver"
 			(at 240.792 25.908 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13334,7 +13334,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "16 V X5R. +3V3 bulk"
 			(at 218.44 158.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13686,7 +13686,7 @@
 				)
 			)
 		)
-		(property "Description" "taps KOUT into the comparator pair's shared sense node"
+		(property "Description" "Bleed across ALT_L/ALT_H (S-9.1.2): about 0.06 W at 24 V"
 			(at 261.62 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -13697,7 +13697,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RT0805FRE1310KL"
+		(property "Mouser Part Number" "603-RT0805FRE0710KL"
 			(at 261.62 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -13719,7 +13719,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RT0805FRE1310KL"
+		(property "Manufacturer_Part_Number" "RT0805FRE0710KL"
 			(at 261.62 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -13811,7 +13811,7 @@
 				)
 			)
 		)
-		(property "Description" "IPROPI transient filter (datasheet 10nF)"
+		(property "Description" "16 V, X7R or C0G. IPROPI transient filter (datasheet 10 nF)"
 			(at 247.65 87.376 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13821,7 +13821,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C575473"
+		(property "LCSC Part #" "C1710"
 			(at 240.03 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -13978,7 +13978,7 @@
 				)
 			)
 		)
-		(property "Value" "100n 16V"
+		(property "Value" "100nF"
 			(at 209.5563 39.37 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14010,7 +14010,7 @@
 				)
 			)
 		)
-		(property "Description" "charge pump VCP-VM (datasheet: 100nF 16V)"
+		(property "Description" "50 V X7R. Charge pump VCP-VM (datasheet: 100 nF 16 V)"
 			(at 215.138 46.482 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14031,7 +14031,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "80-C0805C104K4RAC"
+		(property "Mouser Part Number" "187-CL21B104KBCNFNC"
 			(at 209.55 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -14042,7 +14042,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "KEMET"
+		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
 			(at 209.55 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -14053,7 +14053,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "C0805C104K4RAC"
+		(property "Manufacturer_Part_Number" "CL21B104KBCNFNC"
 			(at 209.55 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -14132,7 +14132,7 @@
 				)
 			)
 		)
-		(property "Description" "series, OUT2->ALT_H"
+		(property "Description" "1 W 2512. Repeater series resistor: U1 OUT2 to ALT_H, through F2"
 			(at 234.95 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -14143,7 +14143,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" ""
+		(property "Mouser Part Number" "603-RC2512FK-072R2L"
 			(at 234.95 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -14154,7 +14154,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" ""
+		(property "Manufacturer_Name" "YAGEO"
 			(at 234.95 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -14165,7 +14165,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "YAGEO RC2512FK-072R2L"
+		(property "Manufacturer_Part_Number" "RC2512FK-072R2L"
 			(at 234.95 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -14244,7 +14244,7 @@
 				)
 			)
 		)
-		(property "Description" "taps KOUT into the comparator pair's shared sense node"
+		(property "Description" "Pull-down on GP16 (SVC_PHASE) while the Pico boots or resets"
 			(at 168.91 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -14255,7 +14255,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RT0805FRE1310KL"
+		(property "Mouser Part Number" "603-RT0805FRE0710KL"
 			(at 168.91 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -14277,7 +14277,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RT0805FRE1310KL"
+		(property "Manufacturer_Part_Number" "RT0805FRE0710KL"
 			(at 168.91 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -14491,7 +14491,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "24k3"
+		(property "Value" "24.3K"
 			(at 154.94 81.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14534,7 +14534,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C226851"
+		(property "LCSC Part #" ""
 			(at 152.4 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -14658,7 +14658,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C72038"
+		(property "LCSC Part #" ""
 			(at 246.38 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -15048,7 +15048,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "DRV8874PWPR"
+		(property "Value" "DRV8874"
 			(at 127.7494 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15218,7 +15218,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47K"
+		(property "Value" "10K"
 			(at 138.43 139.6999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15251,7 +15251,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Q1 gate pull-down; D1 holds the gate within 10 V of VM"
 			(at 135.89 138.43 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15261,7 +15261,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" ""
+		(property "LCSC Part #" "C17414"
 			(at 135.89 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -15272,7 +15272,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RT0805FRE0747KL"
+		(property "Mouser Part Number" "603-RT0805FRE0710KL"
 			(at 135.89 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -15294,7 +15294,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RT0805FRE0747KL"
+		(property "Manufacturer_Part_Number" "RT0805FRE0710KL"
 			(at 135.89 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -15342,7 +15342,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u 50V"
+		(property "Value" "10uF"
 			(at 218.44 33.0262 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15375,7 +15375,7 @@
 				)
 			)
 		)
-		(property "Description" "VM local bulk, X7R"
+		(property "Description" "50 V X5R, 1206. VM local bulk"
 			(at 215.9 26.162 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15466,7 +15466,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22n 50V"
+		(property "Value" "22nF"
 			(at 228.854 54.864 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15499,7 +15499,7 @@
 				)
 			)
 		)
-		(property "Description" "charge pump flying cap CPH-CPL (VM-rated)"
+		(property "Description" "50 V X7R. Charge pump flying cap CPH-CPL (sees VM)"
 			(at 242.824 49.784 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15520,7 +15520,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "187-CL21B223KBANNNC"
+		(property "Mouser Part Number" "187-CL21B223JBANNNC"
 			(at 227.33 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -15542,7 +15542,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "CL21B223KBANNNC"
+		(property "Manufacturer_Part_Number" "CL21B223JBANNNC"
 			(at 227.33 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -15621,7 +15621,7 @@
 				)
 			)
 		)
-		(property "Description" "taps KOUT into the comparator pair's shared sense node"
+		(property "Description" "Pull-down on GP17 (SVC_ENABLE) while the Pico boots or resets"
 			(at 168.91 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -15632,7 +15632,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RT0805FRE1310KL"
+		(property "Mouser Part Number" "603-RT0805FRE0710KL"
 			(at 168.91 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -15654,7 +15654,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RT0805FRE1310KL"
+		(property "Manufacturer_Part_Number" "RT0805FRE0710KL"
 			(at 168.91 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -15868,7 +15868,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C72038"
+		(property "LCSC Part #" ""
 			(at 223.52 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -16026,7 +16026,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u 50V"
+		(property "Value" "10uF"
 			(at 195.58 160.0262 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16059,7 +16059,7 @@
 				)
 			)
 		)
-		(property "Description" "VM bulk, X7R"
+		(property "Description" "50 V X5R, 1206. VM bulk"
 			(at 200.406 162.306 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16227,7 +16227,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47K"
+		(property "Value" "10K"
 			(at 157.226 73.152 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16260,7 +16260,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "GP19 (SVC_nFAULT) pull-up: U105's nFAULT is open drain"
 			(at 158.75 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16270,7 +16270,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" ""
+		(property "LCSC Part #" "C17414"
 			(at 158.75 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -16281,7 +16281,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RT0805FRE0747KL"
+		(property "Mouser Part Number" "603-RT0805FRE0710KL"
 			(at 158.75 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -16303,7 +16303,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RT0805FRE0747KL"
+		(property "Manufacturer_Part_Number" "RT0805FRE0710KL"
 			(at 158.75 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -16394,7 +16394,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C72038"
+		(property "LCSC Part #" ""
 			(at 219.71 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -16584,7 +16584,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "16 V X5R. +3V3 bulk"
 			(at 246.38 158.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16782,7 +16782,7 @@
 				)
 			)
 		)
-		(property "Description" "taps KOUT into the comparator pair's shared sense node"
+		(property "Description" "Pull-down on GP21 (MAIN_ENABLE) while the Pico boots or resets"
 			(at 85.09 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -16793,7 +16793,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RT0805FRE1310KL"
+		(property "Mouser Part Number" "603-RT0805FRE0710KL"
 			(at 85.09 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -16815,7 +16815,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RT0805FRE1310KL"
+		(property "Manufacturer_Part_Number" "RT0805FRE0710KL"
 			(at 85.09 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -17063,7 +17063,7 @@
 				)
 			)
 		)
-		(property "Description" "U120 bypass"
+		(property "Description" "50 V X7R. U120 bypass"
 			(at 148.59 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -17074,7 +17074,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Wurth Elektronik"
+		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
 			(at 148.59 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -17085,7 +17085,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "885012207045"
+		(property "Manufacturer_Part_Number" "CL21B104KBCNFNC"
 			(at 148.59 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -17096,7 +17096,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "710-885012207045"
+		(property "Mouser Part Number" "187-CL21B104KBCNFNC"
 			(at 148.59 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -17353,7 +17353,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C409115"
+		(property "LCSC Part #" ""
 			(at 163.83 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -17401,7 +17401,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10V Zener"
+		(property "Value" "MM3Z10B"
 			(at 149.86 132.0799 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17434,7 +17434,7 @@
 				)
 			)
 		)
-		(property "Description" "PDZ10B,115 Zener Diode"
+		(property "Description" "10 V Zener, SOD-323: holds Q1's gate within 10 V of VM"
 			(at 161.544 130.302 0)
 			(hide yes)
 			(show_name no)
@@ -17559,7 +17559,7 @@
 				)
 			)
 		)
-		(property "Description" "ACK filter 24.3k*10n = 0.24ms, as v1C built (2.49k*100n). 68n (1.65ms) stretched ACKs out of the 5-7ms window: alt v2 bench 2026-10-28"
+		(property "Description" "16 V, X7R or C0G. ACK filter 24.3K x 10 nF = 0.24 ms, as v1C built (2.49K x 100 nF). 68 nF (1.65 ms) stretched ACKs out of the 5-7 ms window: alt v2 bench 2026-10-28"
 			(at 169.164 94.996 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17569,7 +17569,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C575473"
+		(property "LCSC Part #" "C1710"
 			(at 168.91 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -17822,7 +17822,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SN74LVC1G3157DBVR"
+		(property "Value" "74LVC1G3157"
 			(at 73.66 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -18213,7 +18213,7 @@
 				)
 			)
 		)
-		(property "Description" "VM_SENSE filter (0.8 ms) and ADC sampling reservoir"
+		(property "Description" "50 V X7R. VM_SENSE filter (0.8 ms) and ADC sampling reservoir"
 			(at 138.43 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -18224,7 +18224,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Wurth Elektronik"
+		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
 			(at 138.43 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -18235,7 +18235,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "885012207045"
+		(property "Manufacturer_Part_Number" "CL21B104KBCNFNC"
 			(at 138.43 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -18246,7 +18246,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "710-885012207045"
+		(property "Mouser Part Number" "187-CL21B104KBCNFNC"
 			(at 138.43 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -18305,7 +18305,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SN74LVC1G3157DBVR"
+		(property "Value" "74LVC1G3157"
 			(at 106.68 168.91 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18482,7 +18482,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RT0805FRE1310KL"
+		(property "Mouser Part Number" "603-RT0805FRE0710KL"
 			(at 246.38 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -18504,7 +18504,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RT0805FRE1310KL"
+		(property "Manufacturer_Part_Number" "RT0805FRE0710KL"
 			(at 246.38 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -18583,7 +18583,7 @@
 				)
 			)
 		)
-		(property "Description" "taps KOUT into the comparator pair's shared sense node"
+		(property "Description" "Pull-down on GP22 (MAIN_nSLEEP): the bridges stay asleep while the Pico boots or resets"
 			(at 85.09 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -18594,7 +18594,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RT0805FRE1310KL"
+		(property "Mouser Part Number" "603-RT0805FRE0710KL"
 			(at 85.09 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -18616,7 +18616,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RT0805FRE1310KL"
+		(property "Manufacturer_Part_Number" "RT0805FRE0710KL"
 			(at 85.09 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -18820,7 +18820,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "16 V X5R. +3V3 bulk"
 			(at 232.41 158.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19096,7 +19096,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "16 V X5R. +3V3 bulk"
 			(at 260.35 158.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19187,7 +19187,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n 50V"
+		(property "Value" "100nF"
 			(at 147.32 33.6613 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19220,7 +19220,7 @@
 				)
 			)
 		)
-		(property "Description" "VM bypass, close to driver"
+		(property "Description" "50 V X7R. VM bypass, close to driver"
 			(at 155.702 26.162 0)
 			(show_name no)
 			(do_not_autoplace no)

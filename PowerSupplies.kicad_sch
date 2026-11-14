@@ -2783,7 +2783,7 @@
 				)
 			)
 		)
-		(property "Value" "40.2k 1%"
+		(property "Value" "40.2K"
 			(at 199.39 141.48 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2815,7 +2815,40 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Across R404 with J401 1-2: 15 V (14.48 V)"
+			(at 199.39 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 199.39 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RT0805FRE0740K2L"
+			(at 199.39 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RT0805FRE0740K2L"
 			(at 199.39 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -2948,7 +2981,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k 1%"
+		(property "Value" "100K"
 			(at 189.23 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2981,7 +3014,40 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "U402 feedback top"
+			(at 186.69 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 186.69 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RT0805FRE07100KL"
+			(at 186.69 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RT0805FRE07100KL"
 			(at 186.69 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -3029,7 +3095,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22uF 25V"
+		(property "Value" "22uF"
 			(at 139.7 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3062,7 +3128,51 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "25 V X5R, 1206. U402 output (12-15 V)"
+			(at 137.16 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 137.16 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "CC1206KKX5R8BB226"
+			(at 137.16 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-CC206KKX5R8BB226"
+			(at 137.16 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C12891"
 			(at 137.16 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -3187,7 +3297,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22uF 25V"
+		(property "Value" "22uF"
 			(at 166.37 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3220,7 +3330,51 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "25 V X5R, 1206. U401 5 V output"
+			(at 163.83 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 163.83 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "CC1206KKX5R8BB226"
+			(at 163.83 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-CC206KKX5R8BB226"
+			(at 163.83 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C12891"
 			(at 163.83 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -3267,7 +3421,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF 16V"
+		(property "Value" "100nF"
 			(at 118.11 52.58 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3299,7 +3453,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "50 V X7R. U401 boot capacitor"
 			(at 118.11 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -3310,7 +3464,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Wurth Elektronik"
+		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
 			(at 118.11 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -3321,7 +3475,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "885012207045"
+		(property "Manufacturer_Part_Number" "CL21B104KBCNFNC"
 			(at 118.11 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -3332,7 +3486,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "710-885012207045"
+		(property "Mouser Part Number" "187-CL21B104KBCNFNC"
 			(at 118.11 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -3544,7 +3698,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF 16V"
+		(property "Value" "100nF"
 			(at 118.11 118.62 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3576,7 +3730,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "50 V X7R. U402 boot capacitor"
 			(at 118.11 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -3587,7 +3741,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Wurth Elektronik"
+		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
 			(at 118.11 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -3598,7 +3752,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "885012207045"
+		(property "Manufacturer_Part_Number" "CL21B104KBCNFNC"
 			(at 118.11 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -3609,7 +3763,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "710-885012207045"
+		(property "Mouser Part Number" "187-CL21B104KBCNFNC"
 			(at 118.11 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -3668,7 +3822,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF 50V"
+		(property "Value" "100nF"
 			(at 68.58 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3701,7 +3855,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "50 V X7R. U402 input bypass"
 			(at 66.04 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -3792,7 +3946,7 @@
 				)
 			)
 		)
-		(property "Value" "Ferrite 3A"
+		(property "Value" "120R@100MHz"
 			(at 40.64 27.18 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3824,7 +3978,40 @@
 				)
 			)
 		)
-		(property "Description" "1206 ferrite bead rated 2 A or more, about 120-600 ohm at 100 MHz"
+		(property "Description" "1206 ferrite bead, 3 A or more, about 120-600 ohm at 100 MHz"
+			(at 40.64 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Murata"
+			(at 40.64 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "BLM31PG121SN1L"
+			(at 40.64 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "81-BLM31PG121SN1L"
 			(at 40.64 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -3872,7 +4059,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF 25V"
+		(property "Value" "10uF"
 			(at 176.53 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3905,7 +4092,51 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "50 V X5R, 1206. INJ_OUT bulk, after D401"
+			(at 173.99 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "TDK"
+			(at 173.99 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "C3216X5R1H106M160AB"
+			(at 173.99 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "810-C3216X5R1H106M"
+			(at 173.99 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C13585"
 			(at 173.99 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -4030,7 +4261,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF 50V"
+		(property "Value" "10uF"
 			(at 53.34 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4063,7 +4294,51 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "50 V X5R, 1206. U402 input, on VM"
+			(at 50.8 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "TDK"
+			(at 50.8 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "C3216X5R1H106M160AB"
+			(at 50.8 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "810-C3216X5R1H106M"
+			(at 50.8 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C13585"
 			(at 50.8 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -4111,7 +4386,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k 1%"
+		(property "Value" "100K"
 			(at 139.7 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4144,7 +4419,40 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "U401 feedback top: 5.02 V"
+			(at 137.16 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 137.16 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RT0805FRE07100KL"
+			(at 137.16 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RT0805FRE07100KL"
 			(at 137.16 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -4300,7 +4608,40 @@
 				)
 			)
 		)
-		(property "Description" "Bourns SRN6045TA-100M or similar: 10 uH, Isat >= 2 A (check)"
+		(property "Description" "Shielded, Isat 2 A or more, SRN6045TA footprint"
+			(at 129.54 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Bourns"
+			(at 129.54 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "SRN6045TA-100M"
+			(at 129.54 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "652-SRN6045TA-100M"
 			(at 129.54 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -4348,7 +4689,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF 16V"
+		(property "Value" "1uF"
 			(at 83.82 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4381,7 +4722,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "25 V X7R. U401 VCC"
 			(at 81.28 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -4549,7 +4890,7 @@
 				)
 			)
 		)
-		(property "Value" "SS34"
+		(property "Value" "SSA34"
 			(at 163.83 126.24 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4581,7 +4922,40 @@
 				)
 			)
 		)
-		(property "Description" "3 A 40 V Schottky: stops another bus supply back-feeding VM"
+		(property "Description" "40 V 3 A Schottky, SMA: stops another bus supply back-feeding VM"
+			(at 163.83 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Vishay"
+			(at 163.83 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "SSA34-E3/61T"
+			(at 163.83 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "625-SSA34-E3"
 			(at 163.83 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -4629,7 +5003,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22uF 25V"
+		(property "Value" "22uF"
 			(at 153.67 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4662,7 +5036,51 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "25 V X5R, 1206. U402 output (12-15 V)"
+			(at 151.13 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 151.13 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "CC1206KKX5R8BB226"
+			(at 151.13 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-CC206KKX5R8BB226"
+			(at 151.13 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C12891"
 			(at 151.13 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -4709,7 +5127,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7uH 3.1A"
+		(property "Value" "4.7uH"
 			(at 129.54 60.2 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4741,7 +5159,7 @@
 				)
 			)
 		)
-		(property "Description" "Shielded, Isat >= 3 A (the SRP3212A footprint carried over from L302)"
+		(property "Description" "Shielded 1210, Isat 3 A or more (the SRP3212A footprint carried over from L302)"
 			(at 129.54 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -4789,7 +5207,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "24.9k 1%"
+		(property "Value" "24.9K"
 			(at 139.7 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4822,7 +5240,40 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "U401 feedback bottom"
+			(at 137.16 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 137.16 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RT0805FRE0724K9L"
+			(at 137.16 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RT0805FRE0724K9L"
 			(at 137.16 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -5024,7 +5475,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22uF 25V"
+		(property "Value" "22uF"
 			(at 152.4 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5057,7 +5508,51 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "25 V X5R, 1206. U401 5 V output"
+			(at 149.86 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 149.86 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "CC1206KKX5R8BB226"
+			(at 149.86 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-CC206KKX5R8BB226"
+			(at 149.86 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C12891"
 			(at 149.86 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -5105,7 +5600,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF 50V"
+		(property "Value" "100nF"
 			(at 68.58 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5138,7 +5633,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "50 V X7R. U401 input bypass"
 			(at 66.04 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -5230,7 +5725,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF 50V"
+		(property "Value" "10uF"
 			(at 53.34 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5263,7 +5758,51 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "50 V X5R, 1206. U401 input, on VINPUT"
+			(at 50.8 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "TDK"
+			(at 50.8 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "C3216X5R1H106M160AB"
+			(at 50.8 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "810-C3216X5R1H106M"
+			(at 50.8 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C13585"
 			(at 50.8 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -5387,7 +5926,7 @@
 				)
 			)
 		)
-		(property "Value" "LMR33630BDDA"
+		(property "Value" "LMR33630B"
 			(at 101.6 57.15 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5420,6 +5959,39 @@
 			)
 		)
 		(property "Description" "Synchronous buck, 3.8-36 V in, 3 A, 1.4 MHz, adjustable (VFB 1.0 V), HSOIC-8"
+			(at 101.6 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Texas Instruments"
+			(at 101.6 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "LMR33630BDDA"
+			(at 101.6 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "595-LMR33630BDDA"
 			(at 101.6 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -5564,7 +6136,7 @@
 				)
 			)
 		)
-		(property "Value" "LMR33630BDDA"
+		(property "Value" "LMR33630B"
 			(at 101.6 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5597,6 +6169,39 @@
 			)
 		)
 		(property "Description" "Synchronous buck, 3.8-36 V in, 3 A, 1.4 MHz, adjustable (VFB 1.0 V), HSOIC-8"
+			(at 101.6 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Texas Instruments"
+			(at 101.6 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "LMR33630BDDA"
+			(at 101.6 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "595-LMR33630BDDA"
 			(at 101.6 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -5742,7 +6347,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF 16V"
+		(property "Value" "1uF"
 			(at 83.82 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5775,7 +6380,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "25 V X7R. U402 VCC"
 			(at 81.28 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -6021,7 +6626,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "9.09k 1%"
+		(property "Value" "9.1K"
 			(at 189.23 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6054,7 +6659,40 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "U402 feedback bottom: 12 V (11.99 V) with J401 open"
+			(at 186.69 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 186.69 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RT0805FRE079K1L"
+			(at 186.69 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RT0805FRE079K1L"
 			(at 186.69 148.59 0)
 			(hide yes)
 			(show_name no)

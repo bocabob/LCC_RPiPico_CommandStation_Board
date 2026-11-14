@@ -1659,7 +1659,7 @@
 				)
 			)
 		)
-		(property "Value" "SS10P4-M3/86A"
+		(property "Value" "SS10P4"
 			(at 97.79 80.518 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1789,7 +1789,7 @@
 				)
 			)
 		)
-		(property "Value" "1.8R, 2W"
+		(property "Value" "1.8R"
 			(at 83.566 79.502 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1821,7 +1821,7 @@
 				)
 			)
 		)
-		(property "Description" "1.5R, 3W wirewound/flame-proof sense resistor, size for continuous track current"
+		(property "Description" "Through-hole, 2 W or more, 5 %. RailCom sense, KIN to KOUT: D5/D6 clamp it near 0.45 V, so it takes about 0.1 W"
 			(at 86.36 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -1901,7 +1901,7 @@
 				)
 			)
 		)
-		(property "Value" "SS10P4-M3/86A"
+		(property "Value" "SS10P4"
 			(at 73.66 79.756 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2951,7 +2951,7 @@
 				)
 			)
 		)
-		(property "Value" "22K 1%"
+		(property "Value" "22K"
 			(at 40.64 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3005,7 +3005,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RC0805FR-0722KL"
+		(property "Manufacturer_Part_Number" "RT0805FRE0722KL"
 			(at 38.1 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -3016,7 +3016,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RC0805FR-0722KL"
+		(property "Mouser Part Number" "603-RT0805FRE0722KL"
 			(at 38.1 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -3063,7 +3063,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2K 1%"
+		(property "Value" "2.2K"
 			(at 53.34 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3117,7 +3117,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RC0805FR-072K2L"
+		(property "Manufacturer_Part_Number" "RT0805FRE072K2L"
 			(at 50.8 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -3128,7 +3128,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RC0805FR-072K2L"
+		(property "Mouser Part Number" "603-RT0805FRE072K2L"
 			(at 50.8 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -3175,7 +3175,7 @@
 				)
 			)
 		)
-		(property "Value" "680K 1%"
+		(property "Value" "680K"
 			(at 66.04 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3229,7 +3229,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RC0805FR-07680KL"
+		(property "Manufacturer_Part_Number" "RT0805FRE07680KL"
 			(at 63.5 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -3240,7 +3240,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RC0805FR-07680KL"
+		(property "Mouser Part Number" "603-RT0805FRE07680KL"
 			(at 63.5 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -3365,7 +3365,7 @@
 				)
 			)
 		)
-		(property "Value" "22pF C0G"
+		(property "Value" "22pF"
 			(at 78.74 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3397,7 +3397,7 @@
 				)
 			)
 		)
-		(property "Description" "Filter, 22k x 22 pF"
+		(property "Description" "50 V C0G. Filter, 22K x 22 pF"
 			(at 76.2 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -3598,7 +3598,7 @@
 				)
 			)
 		)
-		(property "Description" "Holds RC_OUT above about -0.25 V (LM393B inputs: -0.3 V min)"
+		(property "Description" "30 V 0.2 A Schottky, SOD-323. Holds RC_OUT above about -0.25 V (LM393B inputs: -0.3 V min)"
 			(at 109.22 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -3609,7 +3609,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Diodes Incorporated"
+		(property "Manufacturer_Name" "Panjit"
 			(at 109.22 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -3620,7 +3620,18 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "BAT54WS-7-F"
+		(property "Manufacturer_Part_Number" "BAT54WS_R1_00001"
+			(at 109.22 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "241-BAT54WS_R1_00001"
 			(at 109.22 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -3745,7 +3756,7 @@
 				)
 			)
 		)
-		(property "Value" "22K 1%"
+		(property "Value" "22K"
 			(at 40.64 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3799,7 +3810,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RC0805FR-0722KL"
+		(property "Manufacturer_Part_Number" "RT0805FRE0722KL"
 			(at 38.1 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -3810,7 +3821,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RC0805FR-0722KL"
+		(property "Mouser Part Number" "603-RT0805FRE0722KL"
 			(at 38.1 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -3857,7 +3868,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2K 1%"
+		(property "Value" "2.2K"
 			(at 53.34 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3911,7 +3922,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RC0805FR-072K2L"
+		(property "Manufacturer_Part_Number" "RT0805FRE072K2L"
 			(at 50.8 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -3922,7 +3933,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RC0805FR-072K2L"
+		(property "Mouser Part Number" "603-RT0805FRE072K2L"
 			(at 50.8 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -3969,7 +3980,7 @@
 				)
 			)
 		)
-		(property "Value" "680K 1%"
+		(property "Value" "680K"
 			(at 66.04 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4023,7 +4034,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RC0805FR-07680KL"
+		(property "Manufacturer_Part_Number" "RT0805FRE07680KL"
 			(at 63.5 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -4034,7 +4045,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RC0805FR-07680KL"
+		(property "Mouser Part Number" "603-RT0805FRE07680KL"
 			(at 63.5 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -4159,7 +4170,7 @@
 				)
 			)
 		)
-		(property "Value" "22pF C0G"
+		(property "Value" "22pF"
 			(at 78.74 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4191,7 +4202,7 @@
 				)
 			)
 		)
-		(property "Description" "Filter, 22k x 22 pF"
+		(property "Description" "50 V C0G. Filter, 22K x 22 pF"
 			(at 76.2 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -4392,7 +4403,7 @@
 				)
 			)
 		)
-		(property "Description" "Holds RC_IN above about -0.25 V (LM393B inputs: -0.3 V min)"
+		(property "Description" "30 V 0.2 A Schottky, SOD-323. Holds RC_IN above about -0.25 V (LM393B inputs: -0.3 V min)"
 			(at 109.22 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -4403,7 +4414,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Diodes Incorporated"
+		(property "Manufacturer_Name" "Panjit"
 			(at 109.22 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -4414,7 +4425,18 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "BAT54WS-7-F"
+		(property "Manufacturer_Part_Number" "BAT54WS_R1_00001"
+			(at 109.22 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "241-BAT54WS_R1_00001"
 			(at 109.22 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -4539,7 +4561,7 @@
 				)
 			)
 		)
-		(property "Value" "LM393BIDR"
+		(property "Value" "LM393B"
 			(at 140.97 146.05 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4868,7 +4890,7 @@
 				)
 			)
 		)
-		(property "Description" "U601 bypass"
+		(property "Description" "50 V X7R. U601 bypass"
 			(at 177.8 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -4879,7 +4901,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Wurth Elektronik"
+		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
 			(at 177.8 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -4890,7 +4912,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "885012207045"
+		(property "Manufacturer_Part_Number" "CL21B104KBCNFNC"
 			(at 177.8 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -4901,7 +4923,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "710-885012207045"
+		(property "Mouser Part Number" "187-CL21B104KBCNFNC"
 			(at 177.8 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -5115,7 +5137,7 @@
 				)
 			)
 		)
-		(property "Value" "4k7"
+		(property "Value" "4.7K"
 			(at 190.5 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5370,7 +5392,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RT0805FRE1310KL"
+		(property "Manufacturer_Part_Number" "RT0805FRE0710KL"
 			(at 200.66 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -5381,7 +5403,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RT0805FRE1310KL"
+		(property "Mouser Part Number" "603-RT0805FRE0710KL"
 			(at 200.66 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -5549,7 +5571,7 @@
 				)
 			)
 		)
-		(property "Description" "RC_DIR low pulls RC_DATA low too, so RC_DATA is low on current either way (as MRC's D12)"
+		(property "Description" "30 V 0.2 A Schottky, SOD-323. RC_DIR low pulls RC_DATA low too, so RC_DATA is low on current either way (as MRC's D12)"
 			(at 194.31 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -5560,7 +5582,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Diodes Incorporated"
+		(property "Manufacturer_Name" "Panjit"
 			(at 194.31 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -5571,7 +5593,18 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "BAT54WS-7-F"
+		(property "Manufacturer_Part_Number" "BAT54WS_R1_00001"
+			(at 194.31 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "241-BAT54WS_R1_00001"
 			(at 194.31 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -5650,7 +5683,7 @@
 				)
 			)
 		)
-		(property "Description" "RailCom direction; no GPIO yet"
+		(property "Description" "RailCom direction (RC_DIR), also on GP15"
 			(at 220.98 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -5694,7 +5727,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC1G32GV,125"
+		(property "Value" "74LVC1G32"
 			(at 200.66 167.64 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6003,7 +6036,7 @@
 				)
 			)
 		)
-		(property "Description" "IC601 bypass"
+		(property "Description" "50 V X7R. IC601 bypass"
 			(at 246.38 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -6014,7 +6047,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Wurth Elektronik"
+		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
 			(at 246.38 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -6025,7 +6058,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "885012207045"
+		(property "Manufacturer_Part_Number" "CL21B104KBCNFNC"
 			(at 246.38 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -6036,7 +6069,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "710-885012207045"
+		(property "Mouser Part Number" "187-CL21B104KBCNFNC"
 			(at 246.38 160.02 0)
 			(hide yes)
 			(show_name no)

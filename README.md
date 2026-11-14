@@ -219,10 +219,188 @@ R7 → **F1** → ALT_L and R8 → **F2** → ALT_H.
   F1/F2 tripping within seconds. Take R7/R8's temperature, then check that DCC returns once the
   short is gone.
 
+**Part consolidation and one value format (2026-11-14, both v2 boards, by script, schematic only;
+git is the backup).** The user's rules:
+- one format for values;
+- no tolerance in a resistor's value unless it is tighter than 1 %, since 1 % is the standard;
+- ratings and other selection specifications go in the Description.
+
+- **Value format.** It follows the JLC-built node board's BOM:
+
+  | Kind | Format |
+  |---|---|
+  | Resistors | `10mR`, `2.2R`, `10R`, `1K`, `4.7K`, `100K` |
+  | Capacitors | `22pF`, `100nF`, `4.7uF` |
+  | Inductors | `4.7uH` |
+  | LEDs | `LED_Green`, `LED_Red`, … |
+  | Semiconductors | The device name, without package or reel codes: `DRV8874`, `LM393B`, `LMR33630B`, `74LVC1G32`. Those codes stay in the part-number fields |
+
+  Y301 is `40MHz` and FB401 is `120R@100MHz`.
+- **The standard resistor** is 0805, 1 %, 1/8 W.
+  - Every one names YAGEO RT0805FRE07…L, the thin-film series you buy, with its Mouser number in
+    YAGEO's pattern.
+  - These parts you already have are the same resistors: the 13-inch-reel RT0805FRE13… (10K, 10R,
+    2.2K), RT0805FRD071KL (1K) and RT0805DRE0733KL (33K, 0.5 %).
+  - R120's 0.5 % part is now 1 %.
+  - Only R4, R7/R8, R201 and the DNP snubbers R210/R211 are different, and their descriptions say
+    how. The Booster adds R501.
+- **Capacitors.** Every description starts with the rating and dielectric its line needs, then
+  what the part does.
+  - Each line names one Mouser part and one LCSC part, and both meet the line. The Mouser part is
+    the one you already have, where one meets it.
+- **Merged (both boards):**
+  - **100 nF:** four parts become one, Samsung CL21B104KBCNFNC, 50 V X7R, which you have. The four
+    were Würth and KEMET 16 V, Samsung and YAGEO 50 V. Your 16 V Würth and KEMET stock still
+    suits any 100 nF that is not on VM.
+  - **1 µF 0805:** the 10 V Samsung and the 25 V Murata become the Murata, 25 V X7R.
+  - **22 nF:** C211's 16 V Würth and C11/C110's Samsung become Samsung CL21B223JBANNNC, 50 V X7R,
+    the one you bought.
+  - **10 nF:** C322 joins C113/C114's Walsin, which is C0G 16 V and in stock. All three take LCSC
+    C1710 (X7R 50 V).
+  - **10 µF 1206:** C413 (25 V, no part) and C401/C407 join the TDK 50 V of C3/C10/C105/C202/
+    C208/C209.
+  - **22 µF 1206:** C405/C406/C411/C412 are all YAGEO CC1206KKX5R8BB226 (bought for int_v1), LCSC
+    C12891.
+  - **22 µF 0805:** the line is 16 V X5R. Both the 16 V Samsung you have and LCSC's C45783 (25 V)
+    meet it, which settles the C4–C7 note above.
+  - **47K → 10K** (the user, 2026-11-14):
+    - R1, Q1's gate pull-down: D1's current at 24 V goes from 0.3 to 1.4 mA.
+    - R110, the SVC_nFAULT pull-up.
+    - R207, the nFAULT/SNSOUT pull-up: faster edges for the chop counter.
+
+    No 47K is left.
+- **Merged (this board only, the user, 2026-11-14):**
+  - R404 9.09K → 9.1K: the injection supply gives 11.99 V, and 14.48 V on the 15 V setting.
+  - R305 3K → 10K: the LCC power LED D304 runs at about 1.3 mA at 15 V, like the other LEDs on 15 V.
+- **Considered and left:**
+  - R315 6.8K and R304 22.1K: the node board's values.
+  - R112 24.3K: its trip current, and the firmware's scale for it.
+  - The Booster's R505 24K: 24.9K would put its watchdog's longest time past S-9.1.2's 30 ms.
+- **Fields corrected:**
+  - **One LCSC field.** The node sheet's `LCSC` is now `LCSC Part #`, as on the other sheets, so
+    a BOM has one column for it.
+  - **Wrong LCSC numbers, cleared** (checked on LCSC's pages, 2026-11-14):
+    - C226851, on R112 and R113, is an 0402 1.43K.
+    - C72043 and C72038, on the green and yellow LEDs, are 0603 Everlight LEDs.
+    - J2's C409115 is J1's connector.
+
+    The spaces after C1/C2's and D2's numbers are gone too.
+  - **LCSC numbers checked the same day and now on more parts:**
+
+    | LCSC | Part |
+    |---|---|
+    | C1729 | 22 nF 50 V X7R |
+    | C13585 | 10 µF 50 V X5R 1206 |
+    | C12891 | 22 µF 25 V X5R 1206 |
+    | C1779 | 4.7 µF 25 V X5R |
+    | C45783 | 22 µF 25 V X5R |
+
+  - **Descriptions that were wrong:**
+
+    | Parts | Said | Now |
+    |---|---|---|
+    | The 10 µF 1206s | X7R | X5R, which the part is |
+    | R4 | 1.5 Ω 3 W | 1.8 Ω, a 3 W, 5 % PNP300 |
+    | R203 | VREF = 2.34 V | 2.40 V |
+    | R3, R6, R11, R15–R18 | the RailCom divider's text ("taps KOUT…") | what each one does; R11 was the open item here |
+    | D1 | a PDZ10B | the MM3Z10B fitted |
+    | TP601 | no GPIO | RC_DIR, also on gp15 |
+    | RPiPico301 | a Robotdyn Mega Pro's SnapEDA fields | Raspberry Pi; those fields removed |
+
+  - **The parts bought for int_v1 replace the sheets' first picks:**
+    - D401: SSA34-E3/61T.
+    - D601–D603: Panjit BAT54WS_R1_00001.
+    - U401/U402: LMR33630BDDA, the tube.
+    - FB401: Murata BLM31PG121SN1L.
+    - L402: Bourns SRN6045TA-100M.
+    - C302: Nichicon UCV1V471MNL1GS.
+    - R7/R8: their maker had been in the part-number field.
+    - IC303 has its MCP2562FDT-E/SN fields again.
+- **Result.** Distinct passive parts, by part number (or by value where none was named):
+
+  | | Before | After |
+  |---|---|---|
+  | This board | 57 | 38 |
+  | Booster | 53 | 38 |
+  | Both together | 64 | 43 |
+
+  Every part with the same value and footprint now names the same part, Mouser number and LCSC
+  number.
+- **Checked:**
+  - Netlist: every net has the same pins as before (164 nets, 212 parts).
+  - ERC: the same 126 entries as the committed sheets.
+  - Every R, C and L value matches the format above.
+- **Not looked up:** the Mouser numbers in a maker's pattern for parts you haven't bought. These
+  are:
+  - the resistors other than 3.74K, 15.4K, 24K and 24.3K;
+  - CL21C220JBANNNC, CL21A475KAQNNNE and CL21A106KAYNNNE;
+  - MCP2562FDT-E/SN.
+
+  Mouser's BOM tool will flag a wrong one.
+- **Still without an LCSC number:**
+  - R112, R113, R120, R121, R202, R204, R209, R212/R213, R401–R405, R601–R606, R4, R7/R8;
+  - every LED, D401, D601–D603, IC601, U120, U401/U402, U601, FB401, L401, L402;
+  - the connectors, and IC305 (the JLC build's BR24G256F is C90485).
+
+  The JLCPCB plugin can assign them. Its `jlcpcb/project.db` is int_v1's (2026-11-02).
+- **In KiCad:** Update PCB from Schematic: values and fields only, no footprint changes. Then rerun
+  `silkscreenvalues.py`, since R and C values are on the silkscreen.
+
+The two boards' passives:
+
+| Value | Size | Spec | Part | Mouser | LCSC | CS | Booster |
+|---|---|---|---|---|---|---|---|
+| 22pF | 0805 | 50 V C0G | CL21C220JBANNNC | 187-CL21C220JBANNNC | C1804 | C313 C314 C601 C602 | C313 C314 C601 C602 |
+| 470pF | 0805 | 50 V C0G | CC0805JRNPO9BN471 | - | - | - | C505 |
+| 1nF | 0805 | 50 V C0G | GRM2165C2A102JA01D | 81-GRM2165C2A102JA1D | - | C214 (DNP) | C214 (DNP) |
+| 2.2nF | 0805 | 100 V X7R | 0805B222K101CT | 791-0805B222K101CT | - | C212 C213 (DNP) | C212 C213 (DNP) |
+| 10nF | 0805 | 16 V, X7R or C0G | 0805N103J160CT | 791-0805N103J160CT | C1710 | C113 C114 C322 | C322 |
+| 22nF | 0805 | 50 V X7R | CL21B223JBANNNC | 187-CL21B223JBANNNC | C1729 | C11 C110 C211 | C211 |
+| 100nF | 0805 | 50 V X7R | CL21B104KBCNFNC | 187-CL21B104KBCNFNC | C49678 | C8 C9 C12 C104 C106 C108 C120 C121 C201 C204 C207 C303 C306 C315 C319 C402 C404 C408 C410 C603 C604 | C120 C201 C204 C207 C303 C306 C309 C315 C319 C402 C404 C501–C504 C507–C509 C603 C604 |
+| 1uF | 0805 | 25 V X7R | GRM219R71E105MA88J | 81-GRM219R71E105MA8J | C28323 | C203 C205 C206 C318 C403 C409 | C203 C205 C206 C318 C403 |
+| 1uF | 1206 | 50 V X7R | CL31B105KBHNNNE | 187-CL31B105KBHNNNE | - | - | C506 |
+| 4.7uF | 0805 | 16 V X5R | CL21A475KAQNNNE | 187-CL21A475KAQNNNE | C1779 | C316 | C316 |
+| 10uF | 0805 | 25 V X5R | CL21A106KAYNNNE | 187-CL21A106KAYNNNE | C15850 | - | C307 C308 |
+| 10uF | 1206 | 50 V X5R | C3216X5R1H106M160AB | 810-C3216X5R1H106M | C13585 | C3 C10 C105 C202 C208 C209 C401 C407 C413 | C3 C202 C208 C209 C401 |
+| 22uF | 0805 | 16 V X5R | CL21A226MOQNNNE | 187-CL21A226MOQNNNE | C45783 | C4–C7 C304 C305 C311 C312 | C4–C7 C304 C305 C311 C312 |
+| 22uF | 1206 | 25 V X5R | CC1206KKX5R8BB226 | 603-CC206KKX5R8BB226 | C12891 | C405 C406 C411 C412 | C405 C406 |
+| 100uF | 8 x 10.5 | 35 V | A768KE107M1VLAE036 | 80-A768KE107M1VLAE36 | C2972719 | C1 C2 | C1 C2 |
+| 220uF | 10 x 10.5 | 50 V, low ESR | A786MW227M1HLAV011 | 80-A786MW227M1HLAV11 | C88818 | C210 | C210 |
+| 470uF | 8 x 10 | 35 V | UCV1V471MNL1GS | 647-UCV1V471MNL1GS | C48935389 | C302 | C302 |
+
+| Value | Size | Part | Mouser | LCSC | CS | Booster |
+|---|---|---|---|---|---|---|
+| 10mR | 2512, 3 W | CRA2512-FZ-R010ELF | 652-CRA2512FZR010ELF | C840621 | R201 | R201 |
+| 1.8R | TH, 3 W, 5 % | PNP300JR-73-1R8 | 603-PNP300JR-73-1R8 | - | R4 | R4 |
+| 2.2R | 0805 | RC0805FR-072R2L | 603-RC0805FR-072R2L | - | R210 R211 (DNP) | R210 R211 (DNP) |
+| 2.2R | 2512, 1 W | RC2512FK-072R2L | 603-RC2512FK-072R2L | - | R7 R8 | - |
+| 10R | 0805 | RT0805FRE0710RL | 603-RT0805FRE0710RL | - | R212 R213 | R212 R213 |
+| 1K | 0805 | RT0805FRE071KL | 603-RT0805FRE071KL | C17513 | R208 R306 R307 R310 R312 | R208 R306 R307 R310 R312 R318 R319 R502 R503 |
+| 1K | 2512, 1 W | AC2512FK-071KL | 603-AC2512FK-071KL | - | - | R501 |
+| 2.2K | 0805 | RT0805FRE072K2L | 603-RT0805FRE072K2L | - | R209 R602 R605 | R209 R602 R605 |
+| 3.74K | 0805 | RT0805FRE073K74L | 603-RT0805FRE073K74L | - | R202 | R202 |
+| 4.7K | 0805 | RT0805FRE074K7L | 603-RT0805FRE074K7L | C17673 | R316 R317 R607 | R316 R317 R504 R506 R607 R608 |
+| 6.8K | 0805 | RT0805FRE076K8L | 603-RT0805FRE076K8L | C17772 | R315 | R315 |
+| 9.1K | 0805 | RT0805FRE079K1L | 603-RT0805FRE079K1L | - | R121 R404 | R121 |
+| 10K | 0805 | RT0805FRE0710KL | 603-RT0805FRE0710KL | C17414 | R1 R2 R3 R6 R11 R15–R18 R107 R108 R110 R203 R207 R305 R309 R313 R314 R608 | R1 R2 R3 R6 R15 R107 R203 R207 R309 R313 R314 |
+| 15.4K | 0805 | RT0805FRE0715K4L | 603-RT0805FRE0715K4L | - | R113 | - |
+| 22K | 0805 | RT0805FRE0722KL | 603-RT0805FRE0722KL | - | R601 R604 | R601 R604 |
+| 22.1K | 0805 | RT0805FRE0722K1L | 603-RT0805FRE0722K1L | C865310 | R304 | R304 |
+| 24K | 0805 | RT0805FRE0724KL | 603-RT0805FRE0724KL | - | - | R505 |
+| 24.3K | 0805 | RT0805FRE0724K3L | 603-RT0805FRE0724K3L | - | R112 | - |
+| 24.9K | 0805 | RT0805FRE0724K9L | 603-RT0805FRE0724K9L | - | R402 | R402 |
+| 33K | 0805 | RT0805FRE0733KL | 603-RT0805FRE0733KL | - | R204 | R204 |
+| 40.2K | 0805 | RT0805FRE0740K2L | 603-RT0805FRE0740K2L | - | R405 | - |
+| 73.2K | 0805 | RT0805FRE0773K2L | 603-RT0805FRE0773K2L | C422816 (0.5 %) | R303 | R303 |
+| 100K | 0805 | RT0805FRE07100KL | 603-RT0805FRE07100KL | - | R120 R401 R403 | R120 R401 |
+| 680K | 0805 | RT0805FRE07680KL | 603-RT0805FRE07680KL | - | R603 R606 | R603 R606 |
+
+Inductors and the ferrite: L301 3.3uH (1277AS-H-3R3M=P2, C337905), L401 4.7uH (no part named
+yet: shielded 1210, Isat 3 A or more), L402 10uH (SRN6045TA-100M, CS only), FB401 120R@100MHz
+(BLM31PG121SN1L).
+
 ## Planned for v2
 
-- **R11's Description field** still describes the part it was copied from ("taps KOUT into the
-  comparator pair's shared sense node").
 - Whatever int_v1's bring-up finds.
 
 Kept on purpose: F301/F302, the LCC injection PTCs, stay 0ZCG0050AF2C (500 mA hold, the user,
