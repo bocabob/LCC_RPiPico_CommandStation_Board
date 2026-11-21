@@ -386,6 +386,38 @@ ACK out of the 4.93-6.96 ms window the firmware's library accepts.
 - `LCC_RPiPico_CommandStation/work_plan.md`, "To-do and findings, 2026-10-28", has the
   measurement.
 
+## The first build's BOM and ibom (2026-11-21)
+
+The tag `as-ordered-2026-11-02` is the board as ordered. The PCB file has not changed since: the
+boards in hand are that copper.
+
+On 2026-11-21 the schematic's fields, and nothing else, were brought to the parts bought for the
+first build (the nets, values and footprints exported the same before and after):
+- **Part numbers** as bought, where the Mouser orders name the reference. C15 and C16 are now the
+  50 V CL31B104KBCNFNC: they hold the detector's rectified supply, about VM - 0.7 V, 23 V at 24 V,
+  and the 16 V SH31B104K160CT they had is under that. C402 and C408 the same part (on VM). C405
+  and C406 the 16 V CL31A226MOCLNNC from stock (on +5V), C411 and C412 the 25 V CC1206KKX5R8BB226.
+  D401 SSA34-E3/61T (its value still reads SS34). Y301's Mouser number was another crystal's
+  (815-ABL-40-B2F); it is 815-ABM3-40-B2-T.
+- **A "Build Note" field** where the part number does not say enough: the voltages above, J316
+  bridged 2-3, a header and shunt on J327, and each solder jumper open or bridged.
+
+`bom/ibom.html` takes the parts and placement from the PCB and the fields from
+`bom/RPiPico_CS_int_v1.net`, a netlist of the schematic. After any field change, export it again,
+then run ibom:
+
+```
+kicad-cli sch export netlist -o bom/RPiPico_CS_int_v1.net RPiPico_CS_int_v1.kicad_sch
+```
+
+`ibom.config.ini` holds the settings, and KiCad's ibom button reads it from this folder:
+- DNP field `kicad_dnp`, so R210, R211 and C212-C214, marked DNP, are left out;
+- grouped by value, footprint and part number, so parts of one value but different parts get their
+  own rows;
+- virtual parts shown, so J316, J324, J327 and the solder jumpers are listed, but not the test
+  points, mounting holes, net tie and logos (`TP*,H*,NT*,G*,REF*`);
+- shown: Value, Footprint, Manufacturer_Part_Number, Mouser Part Number, Build Note.
+
 ## Files
 
 - `RPiPico_CS_alt_v2.kicad_pro` / `.kicad_sch`: root sheet. Edit it in KiCad.

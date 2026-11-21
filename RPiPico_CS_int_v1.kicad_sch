@@ -11041,6 +11041,17 @@
 				)
 			)
 		)
+		(property "Build Note" "open: Q1 in circuit"
+			(at 135.89 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f618e646-6776-4455-af31-f265cfd8c9f6")
 		)
@@ -17472,6 +17483,17 @@
 			)
 		)
 		(property "LCSC Part #" ""
+			(at 68.58 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Build Note" "bridged 1-2 in copper: PMODE low"
 			(at 68.58 111.76 0)
 			(hide yes)
 			(show_name no)
