@@ -402,6 +402,37 @@ yet: shielded 1210, Isat 3 A or more), L402 10uH (SRN6045TA-100M, CS only), FB40
 ## Planned for v2
 
 - Whatever int_v1's bring-up finds.
+- **The repeater's label (S-9.1.2 §5)**, on the silkscreen by the LCC jacks J301/J302 (the user,
+  2026-11-24, from int_v1's bring-up, C1 check 6). The standard asks a station to state:
+  - the interface type: Full Scale Power Station Interface;
+  - its output current: about 200 mA, F1/F2's hold (int_v1 without them: U1's 475 mA);
+  - which terminal is A (positive) and which B: pin 5 ALT_H is DCC A, pin 4 ALT_L is DCC B, as TCS
+    names them (`command_station_design.md`, "LCC-cable repeater", in LCC_RPiPico_CommandStation).
+- **D5/D6's heat** (int_v1's bring-up, B8, 2026-11-23). The board ran at 7.76 A for 42 minutes, taped flat
+  to a mat in a 25 °C room, with the thermocouple held under a paper-towel wad. Readings:
+  - D5 80 °C, D6 77 °C;
+  - R201 66 °C, the FETs up to 56 °C, U201 55 °C;
+  - the board 53 °C in the hot area.
+
+  Every part is inside its rating (SS10P4: 150 °C at the junction). It is still about 15 °C over alt v2's
+  bench figures, and the two were not set up alike. In a 40 °C enclosure D5 would be near 95 °C.
+  - The copper is int_v1's, and alt v2's is the same: KOUT (D5's tab) 164 mm², KIN (D6's tab; int_v1's
+    GND_ANALOG) 1553 mm².
+  - To weigh in the layout: more KOUT copper at D5's tab, on other layers through vias. KOUT swings with
+    the track, so that copper also adds capacitance there.
+  - Either way, for the build notes: mount the board on standoffs, with air under it.
+- **The loaded edge at 24 V** (int_v1's bring-up, B9, 2026-11-23/24). R204 is 33K, the slow gate drive
+  (alt v2's J201 1-2).
+  - With 6 Ω at J1, each edge flips only halfway, then both outputs float. The track rings at about
+    2.4 MHz for about 1 µs: 5-7 zero crossings, swinging back toward the old side by up to 8 V. Then the
+    incoming low side turns on, about 1.7 µs in.
+  - At the far end of 19 ft of 12 AWG, the bus leaves one dip: 70-200 ns long, at most 1.3 V past zero, in
+    13 of 105 edges. S-9.1's slope passes (17-30 V/µs).
+  - int_v1's layout run (C5) decides whether a decoder minds. If one does, two places for a remedy:
+    - values for the snubbers R210/C212 and R211/C213, kept as copied and not fitted. Their 2.2 Ω and
+      2.2 nF were meant for tens of MHz; 2.4 MHz wants a larger C and R.
+    - a faster gate drive through R204. On alt v2, faster settings cost emissions (J201's sweeps,
+      2026-11-01).
 
 Kept on purpose: F301/F302, the LCC injection PTCs, stay 0ZCG0050AF2C (500 mA hold, the user,
 2026-11-12).
