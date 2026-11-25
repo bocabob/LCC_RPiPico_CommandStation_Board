@@ -433,6 +433,9 @@ yet: shielded 1210, Isat 3 A or more), L402 10uH (SRN6045TA-100M, CS only), FB40
       2.2 nF were meant for tens of MHz; 2.4 MHz wants a larger C and R.
     - a faster gate drive through R204. On alt v2, faster settings cost emissions (J201's sweeps,
       2026-11-01).
+  - **C5, 2026-11-24** (the user): two locomotives ran fine on the layout's own supply, so no decoder
+    minded. That was at the layout's voltage, not 24 V. Nothing to change for v2 unless one does at 24 V;
+    the snubber footprints stay, unfitted.
 
 Kept on purpose: F301/F302, the LCC injection PTCs, stay 0ZCG0050AF2C (500 mA hold, the user,
 2026-11-12).
