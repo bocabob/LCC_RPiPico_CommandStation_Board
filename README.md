@@ -9,15 +9,30 @@ This is the next spin of `RPiPico_CS_int_v1`, the LCC/DCC command station on one
 - LCC power injection;
 - the display's flat-cable connector.
 
-The firmware is `LCC_RPiPico_CommandStation`, with `CS_BOARD_INT_V1` and `CS_TRACK_HW_ALT_V2` until
-v2 needs a selection of its own.
+The firmware is `LCC_RPiPico_CommandStation`, built with `CS_BOARD_INT_V2` and `CS_TRACK_HW_ALT_V2`
+in its `BoardSettings.h` (written 2026-11-13, not tried on hardware).
 
-**State (2026-11-13): a copy of `RPiPico_CS_int_v1` as ordered,** from the repo
-`bocabob/RPiPico_CS_int_v1` at commit 780be43, with only the project renamed.
-- Checked the same day: the netlist is identical to int_v1's (220 parts, 170 nets), and ERC and
-  DRC give the same results (below).
-- int_v1's bring-up has not started, so its findings are still to come
-  (`LCC_RPiPico_CommandStation/int_v1_bringup.md`).
+**State (2026-11-28): the schematic has changed, the PCB not yet.**
+- **The start, 2026-11-13:** a copy of `RPiPico_CS_int_v1` as ordered, from the repo
+  `bocabob/RPiPico_CS_int_v1` at commit 780be43, with only the project renamed. The netlist was
+  identical to int_v1's (220 parts, 170 nets), and ERC and DRC gave the same results ("Checks as
+  copied", below).
+- **The schematic since**, all by script ("Done for v2", below):
+  - the RailCom detector read at ground level (2026-11-13);
+  - RC_DIR on gp15, with the Blue and Gold button LEDs removed and R608 10k (2026-11-13);
+  - 0805 as the standard SMD size, and LCSC numbers for JLC (2026-11-13);
+  - the repeater's PTCs F1/F2 (2026-11-13);
+  - part consolidation and one value format (2026-11-14);
+  - Y301's Mouser number (2026-11-21).
+- **The PCB is still int_v1's as copied:** none of these has gone through Update PCB from Schematic,
+  and the layout is yours. Each item's "In KiCad" line says what the update brings.
+- **int_v1's bring-up** passed 2026-11-24, the layout run last
+  (`LCC_RPiPico_CommandStation/int_v1_bringup.md`). It ran with the Booster's int_v1 on the layout
+  2026-11-26 and 2026-11-28. What it found for this board is in "Planned for v2", below: the
+  repeater's label, D5/D6's heat, and the loaded edge at 24 V.
+- **Not confirmed yet:** the ground-level detector's idea. Its scope check, `int_v1_bringup.md` B6
+  step 4 (KIN at GND in the cutout, and a reply's size across R4), was optional on int_v1 and not
+  run. Alt v2 can run it too ("Before the layout is settled", under the detector).
 
 The reasoning and the dated history behind every part of this design are in three places: int_v1's
 README in its own repo, and the command station repo's `command_station_design.md` and
