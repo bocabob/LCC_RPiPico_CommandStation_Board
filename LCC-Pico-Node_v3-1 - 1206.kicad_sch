@@ -5,9 +5,9 @@
 	(uuid "e3a6af99-7545-47ae-86bc-5ee23a6e5e7d")
 	(paper "USLetter")
 	(title_block
-		(title "LCC Raspberry Pi Pico Shield")
-		(date "2026-11-02")
-		(rev "3.1")
+		(title "LCC Raspberry Pi Pico Node")
+		(date "2026-11-28")
+		(rev "3.1 v2")
 	)
 	(lib_symbols
 		(symbol "Connector:Barrel_Jack_MountingPin"
@@ -7984,7 +7984,7 @@
 	)
 	(text "J303: LCC power injection on/off, shunt on INJECT.\nPWR_NEG, CAN_GND and shield tie to GND (JP301, JP304)."
 		(exclude_from_sim no)
-		(at 105.41 163.576 0)
+		(at 112.014 157.988 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8047,12 +8047,6 @@
 		(uuid "15b18863-0cb8-46de-934f-8ec9076c72b9")
 	)
 	(junction
-		(at 116.84 26.67)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "16a721c5-9497-4eee-8c39-1b2fae40b9a9")
-	)
-	(junction
 		(at 182.88 68.58)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8077,7 +8071,7 @@
 		(uuid "2ee10935-a652-40cb-98a9-56dcca9a82e8")
 	)
 	(junction
-		(at 256.54 154.94)
+		(at 256.54 152.4)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "328e034b-6452-45cb-a4e9-ea8b95a6bdad")
@@ -8137,7 +8131,7 @@
 		(uuid "555b3683-dd04-4569-9e3c-83b67e3cf5aa")
 	)
 	(junction
-		(at 264.16 154.94)
+		(at 264.16 152.4)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "57d04aa6-df6a-4239-8212-5a9fd437e550")
@@ -8191,12 +8185,6 @@
 		(uuid "78311b17-19d3-43bd-881e-4b07cf1b52d5")
 	)
 	(junction
-		(at 170.18 148.59)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "815e1e7a-9a3b-406f-ad80-0633bcb36138")
-	)
-	(junction
 		(at 66.04 190.5)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8207,12 +8195,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8a4647d1-9292-4ed8-96d5-f5c156c6a67a")
-	)
-	(junction
-		(at 101.6 43.18)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "8fb537fa-50f3-4331-bc3d-e68e6f6095d4")
 	)
 	(junction
 		(at 182.88 45.72)
@@ -8293,7 +8275,7 @@
 		(uuid "ba1e22f9-e82c-4066-81c2-89cc10a41386")
 	)
 	(junction
-		(at 173.99 158.75)
+		(at 173.99 148.59)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "bfdf2b55-5065-4ca3-ae4b-3b536f4f8b95")
@@ -8309,6 +8291,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d5aafbf2-782f-4399-9bd7-9aa786829cec")
+	)
+	(junction
+		(at 116.84 43.18)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d7c339e7-4bb3-45b7-8a29-a283226dc6d0")
 	)
 	(junction
 		(at 55.88 190.5)
@@ -8520,7 +8508,7 @@
 	)
 	(wire
 		(pts
-			(xy 173.99 158.75) (xy 184.15 158.75)
+			(xy 173.99 139.7) (xy 187.96 139.7)
 		)
 		(stroke
 			(width 0)
@@ -8600,13 +8588,13 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 158.75) (xy 173.99 158.75)
+			(xy 119.38 43.18) (xy 116.84 43.18)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "12703602-8771-4681-a10c-ddcf1d4c3fee")
+		(uuid "13076713-ac91-4cee-a945-7a1480636c26")
 	)
 	(wire
 		(pts
@@ -8640,7 +8628,7 @@
 	)
 	(wire
 		(pts
-			(xy 173.99 161.29) (xy 184.15 161.29)
+			(xy 173.99 158.75) (xy 187.96 158.75)
 		)
 		(stroke
 			(width 0)
@@ -8660,17 +8648,7 @@
 	)
 	(wire
 		(pts
-			(xy 171.45 148.59) (xy 170.18 148.59)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1ad4ff13-caf4-4927-b04c-7d2def39b782")
-	)
-	(wire
-		(pts
-			(xy 224.79 168.91) (xy 229.87 168.91)
+			(xy 224.79 166.37) (xy 229.87 166.37)
 		)
 		(stroke
 			(width 0)
@@ -8700,7 +8678,7 @@
 	)
 	(wire
 		(pts
-			(xy 222.25 147.32) (xy 229.87 147.32)
+			(xy 222.25 144.78) (xy 229.87 144.78)
 		)
 		(stroke
 			(width 0)
@@ -8710,7 +8688,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 166.37) (xy 252.73 166.37)
+			(xy 250.19 163.83) (xy 252.73 163.83)
 		)
 		(stroke
 			(width 0)
@@ -8730,7 +8708,7 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 163.83) (xy 229.87 163.83)
+			(xy 228.6 161.29) (xy 229.87 161.29)
 		)
 		(stroke
 			(width 0)
@@ -8860,7 +8838,7 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 154.94) (xy 256.54 161.29)
+			(xy 256.54 152.4) (xy 256.54 158.75)
 		)
 		(stroke
 			(width 0)
@@ -8870,7 +8848,7 @@
 	)
 	(wire
 		(pts
-			(xy 229.87 149.86) (xy 224.79 149.86)
+			(xy 229.87 147.32) (xy 224.79 147.32)
 		)
 		(stroke
 			(width 0)
@@ -8880,7 +8858,7 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 154.94) (xy 264.16 154.94)
+			(xy 256.54 152.4) (xy 264.16 152.4)
 		)
 		(stroke
 			(width 0)
@@ -8980,16 +8958,6 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 148.59) (xy 170.18 148.59)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "43f10516-bb00-4375-9709-0b6185d24009")
-	)
-	(wire
-		(pts
 			(xy 233.68 87.63) (xy 228.6 87.63)
 		)
 		(stroke
@@ -9080,7 +9048,7 @@
 	)
 	(wire
 		(pts
-			(xy 125.73 146.05) (xy 125.73 151.13)
+			(xy 125.73 151.13) (xy 130.81 151.13)
 		)
 		(stroke
 			(width 0)
@@ -9140,7 +9108,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 163.83) (xy 259.08 163.83)
+			(xy 250.19 161.29) (xy 259.08 161.29)
 		)
 		(stroke
 			(width 0)
@@ -9170,7 +9138,7 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 43.18) (xy 101.6 43.18)
+			(xy 86.36 43.18) (xy 116.84 43.18)
 		)
 		(stroke
 			(width 0)
@@ -9230,7 +9198,7 @@
 	)
 	(wire
 		(pts
-			(xy 252.73 147.32) (xy 250.19 147.32)
+			(xy 252.73 144.78) (xy 250.19 144.78)
 		)
 		(stroke
 			(width 0)
@@ -9240,7 +9208,7 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 161.29) (xy 229.87 161.29)
+			(xy 220.98 158.75) (xy 229.87 158.75)
 		)
 		(stroke
 			(width 0)
@@ -9250,23 +9218,13 @@
 	)
 	(wire
 		(pts
-			(xy 252.73 147.32) (xy 252.73 166.37)
+			(xy 252.73 144.78) (xy 252.73 163.83)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "6fdb3293-48b6-4a92-97b4-ac0f71c15c43")
-	)
-	(wire
-		(pts
-			(xy 101.6 43.18) (xy 101.6 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "700bb2ba-b2c5-41f7-8e0d-f539d9545a28")
 	)
 	(wire
 		(pts
@@ -9310,7 +9268,7 @@
 	)
 	(wire
 		(pts
-			(xy 229.87 144.78) (xy 228.6 144.78)
+			(xy 229.87 142.24) (xy 228.6 142.24)
 		)
 		(stroke
 			(width 0)
@@ -9370,7 +9328,7 @@
 	)
 	(wire
 		(pts
-			(xy 259.08 144.78) (xy 259.08 163.83)
+			(xy 259.08 142.24) (xy 259.08 161.29)
 		)
 		(stroke
 			(width 0)
@@ -9480,7 +9438,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 168.91) (xy 261.62 168.91)
+			(xy 250.19 166.37) (xy 261.62 166.37)
 		)
 		(stroke
 			(width 0)
@@ -9580,7 +9538,7 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 163.83) (xy 194.31 163.83)
+			(xy 195.58 162.56) (xy 198.12 162.56)
 		)
 		(stroke
 			(width 0)
@@ -9620,7 +9578,7 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 144.78) (xy 228.6 163.83)
+			(xy 228.6 142.24) (xy 228.6 161.29)
 		)
 		(stroke
 			(width 0)
@@ -9630,23 +9588,13 @@
 	)
 	(wire
 		(pts
-			(xy 222.25 147.32) (xy 222.25 166.37)
+			(xy 222.25 144.78) (xy 222.25 163.83)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "97c4c396-f71a-467f-bc01-1eb003b64ea6")
-	)
-	(wire
-		(pts
-			(xy 199.39 142.24) (xy 203.2 142.24)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "982ef048-8c2d-40e0-9a33-2c052876d675")
 	)
 	(wire
 		(pts
@@ -9690,16 +9638,6 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 43.18) (xy 116.84 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9ab8c9e9-e39f-4411-b2dc-9249550e5ab2")
-	)
-	(wire
-		(pts
 			(xy 116.84 26.67) (xy 99.06 26.67)
 		)
 		(stroke
@@ -9710,7 +9648,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 149.86) (xy 224.79 168.91)
+			(xy 224.79 147.32) (xy 224.79 166.37)
 		)
 		(stroke
 			(width 0)
@@ -9730,27 +9668,7 @@
 	)
 	(wire
 		(pts
-			(xy 173.99 158.75) (xy 173.99 161.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9fbbd775-77f9-489d-a8af-6ae39318d52d")
-	)
-	(wire
-		(pts
-			(xy 170.18 148.59) (xy 170.18 158.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a0d5455e-d659-4c00-a871-54e8e881c941")
-	)
-	(wire
-		(pts
-			(xy 256.54 161.29) (xy 250.19 161.29)
+			(xy 256.54 158.75) (xy 250.19 158.75)
 		)
 		(stroke
 			(width 0)
@@ -9870,7 +9788,7 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 167.64) (xy 194.31 167.64)
+			(xy 195.58 167.64) (xy 198.12 167.64)
 		)
 		(stroke
 			(width 0)
@@ -10050,16 +9968,6 @@
 	)
 	(wire
 		(pts
-			(xy 199.39 158.75) (xy 199.39 142.24)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b324b8c9-68cc-4cd5-93e0-f8a833415a11")
-	)
-	(wire
-		(pts
 			(xy 149.86 39.37) (xy 154.94 39.37)
 		)
 		(stroke
@@ -10170,7 +10078,7 @@
 	)
 	(wire
 		(pts
-			(xy 264.16 154.94) (xy 264.16 156.21)
+			(xy 264.16 152.4) (xy 264.16 153.67)
 		)
 		(stroke
 			(width 0)
@@ -10300,7 +10208,7 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 149.86) (xy 250.19 149.86)
+			(xy 261.62 147.32) (xy 250.19 147.32)
 		)
 		(stroke
 			(width 0)
@@ -10310,7 +10218,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 142.24) (xy 256.54 142.24)
+			(xy 250.19 139.7) (xy 256.54 139.7)
 		)
 		(stroke
 			(width 0)
@@ -10350,7 +10258,7 @@
 	)
 	(wire
 		(pts
-			(xy 181.61 163.83) (xy 184.15 163.83)
+			(xy 185.42 162.56) (xy 187.96 162.56)
 		)
 		(stroke
 			(width 0)
@@ -10420,7 +10328,7 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 161.29) (xy 203.2 161.29)
+			(xy 195.58 158.75) (xy 203.2 158.75)
 		)
 		(stroke
 			(width 0)
@@ -10430,7 +10338,7 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 149.86) (xy 261.62 168.91)
+			(xy 261.62 147.32) (xy 261.62 166.37)
 		)
 		(stroke
 			(width 0)
@@ -10440,7 +10348,7 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 142.24) (xy 229.87 142.24)
+			(xy 220.98 139.7) (xy 229.87 139.7)
 		)
 		(stroke
 			(width 0)
@@ -10460,7 +10368,7 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 158.75) (xy 199.39 158.75)
+			(xy 195.58 139.7) (xy 203.2 139.7)
 		)
 		(stroke
 			(width 0)
@@ -10510,6 +10418,16 @@
 	)
 	(wire
 		(pts
+			(xy 173.99 139.7) (xy 173.99 158.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f243f7db-6d61-48ec-8d1e-75ac7fdc0358")
+	)
+	(wire
+		(pts
 			(xy 40.64 172.72) (xy 26.67 172.72)
 		)
 		(stroke
@@ -10550,7 +10468,7 @@
 	)
 	(wire
 		(pts
-			(xy 184.15 167.64) (xy 181.61 167.64)
+			(xy 187.96 167.64) (xy 185.42 167.64)
 		)
 		(stroke
 			(width 0)
@@ -10570,7 +10488,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 144.78) (xy 259.08 144.78)
+			(xy 250.19 142.24) (xy 259.08 142.24)
 		)
 		(stroke
 			(width 0)
@@ -10610,7 +10528,7 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 146.05) (xy 128.27 148.59)
+			(xy 125.73 148.59) (xy 173.99 148.59)
 		)
 		(stroke
 			(width 0)
@@ -10630,7 +10548,7 @@
 	)
 	(wire
 		(pts
-			(xy 229.87 166.37) (xy 222.25 166.37)
+			(xy 229.87 163.83) (xy 222.25 163.83)
 		)
 		(stroke
 			(width 0)
@@ -10650,7 +10568,7 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 142.24) (xy 256.54 154.94)
+			(xy 256.54 139.7) (xy 256.54 152.4)
 		)
 		(stroke
 			(width 0)
@@ -12056,7 +11974,7 @@
 		(uuid "30b4d45a-f2c3-4355-9f1b-4e891469701c")
 	)
 	(label "CANGND"
-		(at 252.73 160.02 90)
+		(at 252.73 157.48 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12066,7 +11984,7 @@
 		(uuid "3f8970d2-87dc-43f1-9efe-a8a715c5c35c")
 	)
 	(label "CANL"
-		(at 224.79 168.91 0)
+		(at 224.79 166.37 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12096,7 +12014,7 @@
 		(uuid "80ae6fad-34a8-4110-80b8-3045fea4c3ec")
 	)
 	(label "CANH"
-		(at 261.62 168.91 180)
+		(at 261.62 166.37 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12106,7 +12024,7 @@
 		(uuid "84365397-1fe5-4aec-812d-72141f38b978")
 	)
 	(label "BPWR1"
-		(at 223.52 142.24 0)
+		(at 223.52 139.7 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12126,7 +12044,7 @@
 		(uuid "a6b7cef2-89e5-4b8a-9dca-5076ab6486e1")
 	)
 	(label "CANGND"
-		(at 228.6 151.13 270)
+		(at 228.6 148.59 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12146,7 +12064,7 @@
 		(uuid "b7fdbfd1-ff86-4862-9ca7-264c0761219b")
 	)
 	(label "CANGND"
-		(at 181.61 167.64 180)
+		(at 185.42 167.64 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12156,7 +12074,7 @@
 		(uuid "c9c6c107-3b61-474c-aacc-2847152c49f7")
 	)
 	(label "BPWR2"
-		(at 223.52 161.29 0)
+		(at 223.52 158.75 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12773,17 +12691,17 @@
 	)
 	(global_label "INJ_OUT"
 		(shape input)
-		(at 125.73 151.13 270)
+		(at 130.81 151.13 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "45fece25-4015-4fa9-a28a-8afa47687822")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 125.73 151.13 0)
+			(at 141.2943 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12791,7 +12709,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 	)
@@ -13133,7 +13051,7 @@
 	)
 	(global_label "ALT_L"
 		(shape input)
-		(at 222.25 147.32 180)
+		(at 222.25 144.78 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -13143,7 +13061,7 @@
 		)
 		(uuid "69a3d90b-91a7-4732-8bf1-5a02552fe9d1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 214.1848 147.32 0)
+			(at 214.1848 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13517,7 +13435,7 @@
 	)
 	(global_label "VLCC"
 		(shape input)
-		(at 171.45 148.59 0)
+		(at 173.99 148.59 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -13527,7 +13445,7 @@
 		)
 		(uuid "8f5d5397-369c-47a5-b3f7-b35eca92b42b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 178.4377 148.59 0)
+			(at 181.6319 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14089,7 +14007,7 @@
 	)
 	(global_label "ALT_H"
 		(shape input)
-		(at 259.08 144.78 0)
+		(at 259.08 142.24 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -14099,7 +14017,7 @@
 		)
 		(uuid "e1e8f0f0-d971-49f8-9fe5-bc1ff8e1b2ea")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 267.4476 144.78 0)
+			(at 267.4476 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14814,7 +14732,7 @@
 	)
 	(symbol
 		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 187.96 158.75 0)
+		(at 191.77 139.7 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14824,7 +14742,7 @@
 		(dnp no)
 		(uuid "04049f9f-5d2d-4998-99ee-ab9388b6a9d4")
 		(property "Reference" "JP303"
-			(at 192.532 157.734 0)
+			(at 196.342 138.684 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14834,7 +14752,7 @@
 			)
 		)
 		(property "Value" "CAN1"
-			(at 187.96 154.94 0)
+			(at 191.77 135.89 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14845,7 +14763,7 @@
 			)
 		)
 		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm"
-			(at 187.96 158.75 0)
+			(at 191.77 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14856,7 +14774,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 187.96 158.75 0)
+			(at 191.77 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14867,7 +14785,7 @@
 			)
 		)
 		(property "Description" "Solder Jumper, 2-pole, open"
-			(at 187.96 158.75 0)
+			(at 191.77 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16491,7 +16409,7 @@
 	)
 	(symbol
 		(lib_id "SamacSys_Parts:MTJ-880X1")
-		(at 250.19 168.91 180)
+		(at 250.19 166.37 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16501,7 +16419,7 @@
 		(dnp no)
 		(uuid "2925bc76-90ef-4858-b148-59ec008059c7")
 		(property "Reference" "J302"
-			(at 239.776 157.734 0)
+			(at 239.776 155.194 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16511,7 +16429,7 @@
 			)
 		)
 		(property "Value" "MTJ-880X1"
-			(at 240.03 172.974 0)
+			(at 240.03 170.434 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16521,18 +16439,6 @@
 			)
 		)
 		(property "Footprint" "SamacSys_Parts:MTJ880X1"
-			(at 233.68 171.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Datasheet" "https://app.adam-tech.com/products/download/data_sheet/203795/mtj-880x1-data-sheet.pdf"
 			(at 233.68 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -16544,18 +16450,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "Conn Modular Jack F 8 POS 1.27mm Solder RA Thru-Hole 8 Terminal 1 Port Cat 5/Cat 5e"
-			(at 250.19 168.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description_1" "Conn Modular Jack F 8 POS 1.27mm Solder RA Thru-Hole 8 Terminal 1 Port Cat 5/Cat 5e"
+		(property "Datasheet" "https://app.adam-tech.com/products/download/data_sheet/203795/mtj-880x1-data-sheet.pdf"
 			(at 233.68 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -16567,7 +16462,18 @@
 				(justify left)
 			)
 		)
-		(property "Height" "12.9794"
+		(property "Description" "Conn Modular Jack F 8 POS 1.27mm Solder RA Thru-Hole 8 Terminal 1 Port Cat 5/Cat 5e"
+			(at 250.19 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description_1" "Conn Modular Jack F 8 POS 1.27mm Solder RA Thru-Hole 8 Terminal 1 Port Cat 5/Cat 5e"
 			(at 233.68 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -16579,7 +16485,7 @@
 				(justify left)
 			)
 		)
-		(property "Mouser Part Number" "737-MTJ-880X1"
+		(property "Height" "12.9794"
 			(at 233.68 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -16591,7 +16497,7 @@
 				(justify left)
 			)
 		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Adam-Tech/MTJ-880X1?qs=TTVbHWoAP%2FTHQFSSStritA%3D%3D"
+		(property "Mouser Part Number" "737-MTJ-880X1"
 			(at 233.68 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -16603,7 +16509,7 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer_Name" "Adam Tech"
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Adam-Tech/MTJ-880X1?qs=TTVbHWoAP%2FTHQFSSStritA%3D%3D"
 			(at 233.68 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -16615,7 +16521,7 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer_Part_Number" "MTJ-880X1"
+		(property "Manufacturer_Name" "Adam Tech"
 			(at 233.68 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -16627,8 +16533,20 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer_Part_Number" "MTJ-880X1"
+			(at 233.68 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "LCSC Part #" "C7235899"
-			(at 239.776 161.036 0)
+			(at 239.776 158.496 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16932,7 +16850,7 @@
 	)
 	(symbol
 		(lib_id "SamacSys_Parts:MTJ-880X1")
-		(at 250.19 149.86 180)
+		(at 250.19 147.32 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16942,7 +16860,7 @@
 		(dnp no)
 		(uuid "2d832509-90bd-4b5d-8a19-b308fd925871")
 		(property "Reference" "J301"
-			(at 240.03 138.43 0)
+			(at 240.03 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16952,7 +16870,7 @@
 			)
 		)
 		(property "Value" "MTJ-880X1"
-			(at 240.03 153.924 0)
+			(at 240.03 151.384 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16962,18 +16880,6 @@
 			)
 		)
 		(property "Footprint" "SamacSys_Parts:MTJ880X1"
-			(at 233.68 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Datasheet" "https://app.adam-tech.com/products/download/data_sheet/203795/mtj-880x1-data-sheet.pdf"
 			(at 233.68 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -16985,18 +16891,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "Conn Modular Jack F 8 POS 1.27mm Solder RA Thru-Hole 8 Terminal 1 Port Cat 5/Cat 5e"
-			(at 250.19 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description_1" "Conn Modular Jack F 8 POS 1.27mm Solder RA Thru-Hole 8 Terminal 1 Port Cat 5/Cat 5e"
+		(property "Datasheet" "https://app.adam-tech.com/products/download/data_sheet/203795/mtj-880x1-data-sheet.pdf"
 			(at 233.68 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -17008,7 +16903,18 @@
 				(justify left)
 			)
 		)
-		(property "Height" "12.9794"
+		(property "Description" "Conn Modular Jack F 8 POS 1.27mm Solder RA Thru-Hole 8 Terminal 1 Port Cat 5/Cat 5e"
+			(at 250.19 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description_1" "Conn Modular Jack F 8 POS 1.27mm Solder RA Thru-Hole 8 Terminal 1 Port Cat 5/Cat 5e"
 			(at 233.68 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -17020,7 +16926,7 @@
 				(justify left)
 			)
 		)
-		(property "Mouser Part Number" "737-MTJ-880X1"
+		(property "Height" "12.9794"
 			(at 233.68 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -17032,7 +16938,7 @@
 				(justify left)
 			)
 		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Adam-Tech/MTJ-880X1?qs=TTVbHWoAP%2FTHQFSSStritA%3D%3D"
+		(property "Mouser Part Number" "737-MTJ-880X1"
 			(at 233.68 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -17044,7 +16950,7 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer_Name" "Adam Tech"
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Adam-Tech/MTJ-880X1?qs=TTVbHWoAP%2FTHQFSSStritA%3D%3D"
 			(at 233.68 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -17056,7 +16962,7 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer_Part_Number" "MTJ-880X1"
+		(property "Manufacturer_Name" "Adam Tech"
 			(at 233.68 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -17068,8 +16974,20 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer_Part_Number" "MTJ-880X1"
+			(at 233.68 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "LCSC Part #" "C7235899"
-			(at 240.03 141.732 0)
+			(at 240.03 139.192 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17293,7 +17211,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
-		(at 125.73 140.97 90)
+		(at 120.65 151.13 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17303,7 +17221,7 @@
 		(dnp no)
 		(uuid "31ba3762-af2a-4a74-bfa3-065683822e32")
 		(property "Reference" "J303"
-			(at 120.65 140.97 90)
+			(at 120.904 145.034 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17314,7 +17232,7 @@
 			)
 		)
 		(property "Value" "Inject LCC"
-			(at 130.683 138.303 90)
+			(at 120.65 154.686 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17325,7 +17243,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
-			(at 125.73 140.97 0)
+			(at 120.65 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17336,7 +17254,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 125.73 140.97 0)
+			(at 120.65 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17347,7 +17265,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 125.73 140.97 0)
+			(at 120.65 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17634,90 +17552,6 @@
 			(project "LCC-Pico-Node_v3-1 - 1206"
 				(path "/e3a6af99-7545-47ae-86bc-5ee23a6e5e7d"
 					(reference "JP335")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 106.68 49.53 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3c3f8ec2-ff7e-49e0-a2d7-ea1622cf21ff")
-		(property "Reference" "#PWR075"
-			(at 102.87 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 110.49 49.53 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 106.68 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 106.68 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 106.68 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8a569e65-e650-4cc0-adde-38ab59e7f193")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/b76f6de3-8fd2-489b-94bf-12cbfc39c713"
-					(reference "#PWR075")
-					(unit 1)
-				)
-			)
-			(project "LCC-Pico-Node_v3-1 - 1206"
-				(path "/e3a6af99-7545-47ae-86bc-5ee23a6e5e7d"
-					(reference "#PWR075")
 					(unit 1)
 				)
 			)
@@ -18675,7 +18509,7 @@
 	)
 	(symbol
 		(lib_id "RPiPico_CommandStation_daugher_v1:PWR_FLAG")
-		(at 264.16 154.94 0)
+		(at 264.16 152.4 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18685,7 +18519,7 @@
 		(dnp no)
 		(uuid "55f92624-26a5-4cb7-b510-4f603703c3bc")
 		(property "Reference" "#PWR027"
-			(at 264.16 152.4 0)
+			(at 264.16 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18696,7 +18530,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 266.446 150.876 90)
+			(at 266.446 148.336 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18706,7 +18540,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 264.16 154.94 0)
+			(at 264.16 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18717,7 +18551,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 264.16 154.94 0)
+			(at 264.16 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18728,7 +18562,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 264.16 154.94 0)
+			(at 264.16 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21090,7 +20924,7 @@
 	)
 	(symbol
 		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 187.96 161.29 0)
+		(at 191.77 158.75 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -21100,7 +20934,7 @@
 		(dnp no)
 		(uuid "7d58f206-e44e-4c5d-bc25-cad7f64ade5e")
 		(property "Reference" "JP302"
-			(at 192.532 160.274 0)
+			(at 196.342 157.734 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21110,7 +20944,7 @@
 			)
 		)
 		(property "Value" "CAN2"
-			(at 187.96 157.48 0)
+			(at 191.77 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21121,7 +20955,7 @@
 			)
 		)
 		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm"
-			(at 187.96 161.29 0)
+			(at 191.77 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21132,7 +20966,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 187.96 161.29 0)
+			(at 191.77 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21143,7 +20977,7 @@
 			)
 		)
 		(property "Description" "Solder Jumper, 2-pole, open"
-			(at 187.96 161.29 0)
+			(at 191.77 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22054,7 +21888,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 194.31 167.64 90)
+		(at 198.12 167.64 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -22064,7 +21898,7 @@
 		(dnp no)
 		(uuid "919161e5-dab0-4b46-9ade-7c7f9d112dd7")
 		(property "Reference" "#PWR077"
-			(at 200.66 167.64 0)
+			(at 204.47 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22075,7 +21909,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 197.612 167.386 90)
+			(at 201.422 167.386 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22086,7 +21920,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 194.31 167.64 0)
+			(at 198.12 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22097,7 +21931,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 194.31 167.64 0)
+			(at 198.12 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22108,7 +21942,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 194.31 167.64 0)
+			(at 198.12 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23204,7 +23038,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 194.31 163.83 90)
+		(at 198.12 162.56 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23214,7 +23048,7 @@
 		(dnp no)
 		(uuid "a8f12db5-d537-4fd3-9baa-34dbbc7c4f83")
 		(property "Reference" "#PWR066"
-			(at 200.66 163.83 0)
+			(at 204.47 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23225,7 +23059,7 @@
 			)
 		)
 		(property "Value" "BGND"
-			(at 200.152 163.83 90)
+			(at 203.962 162.56 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23235,7 +23069,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 194.31 163.83 0)
+			(at 198.12 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23246,7 +23080,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 194.31 163.83 0)
+			(at 198.12 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23257,7 +23091,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 194.31 163.83 0)
+			(at 198.12 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23562,7 +23396,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 264.16 156.21 0)
+		(at 264.16 153.67 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23572,7 +23406,7 @@
 		(dnp no)
 		(uuid "ac75219d-53a8-4b3c-b27e-a3ccbdfed398")
 		(property "Reference" "#PWR065"
-			(at 264.16 162.56 0)
+			(at 264.16 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23583,7 +23417,7 @@
 			)
 		)
 		(property "Value" "BGND"
-			(at 264.287 160.6042 0)
+			(at 264.287 158.0642 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23593,7 +23427,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 264.16 156.21 0)
+			(at 264.16 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23604,7 +23438,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 264.16 156.21 0)
+			(at 264.16 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23615,7 +23449,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 264.16 156.21 0)
+			(at 264.16 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23860,7 +23694,7 @@
 	)
 	(symbol
 		(lib_id "SamacSys_Parts:0ZCG0035AF2C")
-		(at 203.2 161.29 0)
+		(at 203.2 158.75 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23870,7 +23704,7 @@
 		(dnp no)
 		(uuid "b752a5be-49a5-488c-a22d-86ffdc8b247d")
 		(property "Reference" "F302"
-			(at 212.09 154.94 0)
+			(at 212.09 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23880,7 +23714,7 @@
 			)
 		)
 		(property "Value" "0ZCG0050AF2C"
-			(at 210.312 157.226 0)
+			(at 210.312 154.686 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23890,7 +23724,7 @@
 			)
 		)
 		(property "Footprint" "SamacSys_Parts:FUSC4632X70N"
-			(at 217.17 160.02 0)
+			(at 217.17 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23902,7 +23736,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.mouser.com/datasheet/2/643/0ZCG_Nov2016-1132141.pdf"
-			(at 217.17 162.56 0)
+			(at 217.17 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23914,7 +23748,7 @@
 			)
 		)
 		(property "Description" "PTC resettable fuse, 1812, 500 mA hold / 1 A trip, 30 V (Bel Fuse 0ZCG0050AF2C)"
-			(at 203.2 161.29 0)
+			(at 203.2 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23925,7 +23759,7 @@
 			)
 		)
 		(property "Description_1" "Resettable Fuses - PPTC"
-			(at 217.17 165.1 0)
+			(at 217.17 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23937,7 +23771,7 @@
 			)
 		)
 		(property "Height" "0.7"
-			(at 217.17 167.64 0)
+			(at 217.17 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23949,7 +23783,7 @@
 			)
 		)
 		(property "Mouser Part Number" "530-0ZCG0050AF2C"
-			(at 217.17 170.18 0)
+			(at 217.17 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23961,7 +23795,7 @@
 			)
 		)
 		(property "Mouser Price/Stock" ""
-			(at 217.17 172.72 0)
+			(at 217.17 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23973,7 +23807,7 @@
 			)
 		)
 		(property "Manufacturer_Name" "Bel"
-			(at 217.17 175.26 0)
+			(at 217.17 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23985,7 +23819,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "0ZCG0050AF2C"
-			(at 217.17 177.8 0)
+			(at 217.17 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23997,7 +23831,7 @@
 			)
 		)
 		(property "LCSC Part #" "C3762102"
-			(at 212.09 154.94 0)
+			(at 212.09 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24113,7 +23947,7 @@
 	)
 	(symbol
 		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 187.96 163.83 0)
+		(at 191.77 162.56 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24123,7 +23957,7 @@
 		(dnp no)
 		(uuid "b8fdf113-5951-45c9-b1fb-5382382b89b2")
 		(property "Reference" "JP301"
-			(at 192.024 162.814 0)
+			(at 195.834 161.544 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24133,7 +23967,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 204.216 164.084 0)
+			(at 208.026 162.814 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24144,7 +23978,7 @@
 			)
 		)
 		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm"
-			(at 187.96 163.83 0)
+			(at 191.77 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24155,7 +23989,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 187.96 163.83 0)
+			(at 191.77 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24166,7 +24000,7 @@
 			)
 		)
 		(property "Description" "Solder Jumper, 2-pole, open"
-			(at 187.96 163.83 0)
+			(at 191.77 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24199,7 +24033,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 181.61 163.83 270)
+		(at 185.42 162.56 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24209,7 +24043,7 @@
 		(dnp no)
 		(uuid "bacb4138-fcba-43d9-a8ec-43cb6cd326f2")
 		(property "Reference" "#PWR067"
-			(at 175.26 163.83 0)
+			(at 179.07 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24220,7 +24054,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 176.53 163.83 90)
+			(at 180.34 162.56 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24230,7 +24064,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 181.61 163.83 0)
+			(at 185.42 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24241,7 +24075,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 181.61 163.83 0)
+			(at 185.42 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24252,7 +24086,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 181.61 163.83 0)
+			(at 185.42 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25740,7 +25574,7 @@
 	)
 	(symbol
 		(lib_id "SamacSys_Parts:0ZCG0035AF2C")
-		(at 203.2 142.24 0)
+		(at 203.2 139.7 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25750,7 +25584,7 @@
 		(dnp no)
 		(uuid "d7efb802-b827-4747-a767-4c6909c7e5c1")
 		(property "Reference" "F301"
-			(at 212.09 137.16 0)
+			(at 212.09 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25760,7 +25594,7 @@
 			)
 		)
 		(property "Value" "0ZCG0050AF2C"
-			(at 211.328 139.446 0)
+			(at 211.328 136.906 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25770,7 +25604,7 @@
 			)
 		)
 		(property "Footprint" "SamacSys_Parts:FUSC4632X70N"
-			(at 217.17 140.97 0)
+			(at 217.17 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25782,7 +25616,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.mouser.com/datasheet/2/643/0ZCG_Nov2016-1132141.pdf"
-			(at 217.17 143.51 0)
+			(at 217.17 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25794,7 +25628,7 @@
 			)
 		)
 		(property "Description" "PTC resettable fuse, 1812, 500 mA hold / 1 A trip, 30 V (Bel Fuse 0ZCG0050AF2C)"
-			(at 203.2 142.24 0)
+			(at 203.2 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25805,7 +25639,7 @@
 			)
 		)
 		(property "Description_1" "Resettable Fuses - PPTC"
-			(at 217.17 146.05 0)
+			(at 217.17 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25817,7 +25651,7 @@
 			)
 		)
 		(property "Height" "0.7"
-			(at 217.17 148.59 0)
+			(at 217.17 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25829,7 +25663,7 @@
 			)
 		)
 		(property "Mouser Part Number" "530-0ZCG0050AF2C"
-			(at 217.17 151.13 0)
+			(at 217.17 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25841,7 +25675,7 @@
 			)
 		)
 		(property "Mouser Price/Stock" ""
-			(at 217.17 153.67 0)
+			(at 217.17 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25853,7 +25687,7 @@
 			)
 		)
 		(property "Manufacturer_Name" "Bel"
-			(at 217.17 156.21 0)
+			(at 217.17 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25865,7 +25699,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "0ZCG0050AF2C"
-			(at 217.17 158.75 0)
+			(at 217.17 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25877,7 +25711,7 @@
 			)
 		)
 		(property "LCSC Part #" "C3762102"
-			(at 212.344 145.288 0)
+			(at 212.344 142.748 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25996,7 +25830,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 96.52 49.53 90)
+		(at 119.38 43.18 270)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -26007,7 +25841,7 @@
 		(dnp no)
 		(uuid "e1a9dc42-71d2-43f4-9ecc-ec6e8c44b0c9")
 		(property "Reference" "#PWR0117"
-			(at 100.33 49.53 0)
+			(at 115.57 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26018,7 +25852,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 90.17 49.53 90)
+			(at 121.92 40.894 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26028,7 +25862,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 96.52 49.53 0)
+			(at 119.38 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26039,7 +25873,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 96.52 49.53 0)
+			(at 119.38 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26050,7 +25884,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 96.52 49.53 0)
+			(at 119.38 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26080,7 +25914,7 @@
 	)
 	(symbol
 		(lib_id "Jumper:SolderJumper_2_Bridged")
-		(at 187.96 167.64 0)
+		(at 191.77 167.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -26090,7 +25924,7 @@
 		(dnp no)
 		(uuid "e28c98b7-6ac4-41ab-92a4-4d31227cc3f9")
 		(property "Reference" "JP304"
-			(at 188.976 166.624 0)
+			(at 192.786 166.624 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26101,7 +25935,7 @@
 			)
 		)
 		(property "Value" "CANGND"
-			(at 184.404 169.926 0)
+			(at 188.214 169.926 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26112,7 +25946,7 @@
 			)
 		)
 		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm"
-			(at 187.96 167.64 0)
+			(at 191.77 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26123,7 +25957,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 187.96 167.64 0)
+			(at 191.77 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26134,7 +25968,7 @@
 			)
 		)
 		(property "Description" "Ties RJ45 pins 3/6 (CAN_GND, shield) to GND. Ships bridged. The TN-9.7.1.1 alternative is 10 Ohm plus a ferrite bead in its place"
-			(at 187.96 167.64 0)
+			(at 191.77 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26459,94 +26293,6 @@
 			(project "LCC-Pico-Node_v3-1 - 1206"
 				(path "/e3a6af99-7545-47ae-86bc-5ee23a6e5e7d"
 					(reference "C303")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Jumper:SolderJumper_3_Open")
-		(at 101.6 49.53 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e668e931-58a3-4908-be4a-1ed81fd9258e")
-		(property "Reference" "J316"
-			(at 104.902 45.974 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "NVM Power Sel"
-			(at 101.346 52.578 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Open_RoundedPad1.0x1.5mm"
-			(at 101.6 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.6 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Solder Jumper, 3-pole, open"
-			(at 101.6 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a302578d-ab40-45c7-95c9-80837492bd98")
-		)
-		(pin "2"
-			(uuid "911b72a8-8e90-441b-b904-b9a4369c0cc5")
-		)
-		(pin "3"
-			(uuid "d969f62e-ce1e-444a-9b62-7db882048724")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/b76f6de3-8fd2-489b-94bf-12cbfc39c713"
-					(reference "J316")
-					(unit 1)
-				)
-			)
-			(project "LCC-Pico-Node_v3-1 - 1206"
-				(path "/e3a6af99-7545-47ae-86bc-5ee23a6e5e7d"
-					(reference "J316")
 					(unit 1)
 				)
 			)
@@ -26913,7 +26659,7 @@
 		(dnp no)
 		(uuid "eef55c29-0d05-4309-b483-0a82137147f1")
 		(property "Reference" "C304"
-			(at 86.36 39.116 0)
+			(at 84.836 41.656 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26924,7 +26670,7 @@
 			)
 		)
 		(property "Value" "22uF"
-			(at 81.28 37.846 0)
+			(at 84.836 44.704 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27241,89 +26987,6 @@
 			(project "LCC-Pico-Node_v3-1 - 1206"
 				(path "/e3a6af99-7545-47ae-86bc-5ee23a6e5e7d"
 					(reference "#PWR062")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "RPiPico_CommandStation_daugher_v1:PWR_FLAG")
-		(at 116.84 26.67 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "fba4bb8f-bfb6-4c5a-bdab-9bac7d5d201a")
-		(property "Reference" "#PWR0305"
-			(at 119.38 26.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 121.92 26.67 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 116.84 26.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 116.84 26.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 116.84 26.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b66ec692-c076-4188-a15d-a813f6753912")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/b76f6de3-8fd2-489b-94bf-12cbfc39c713"
-					(reference "#PWR0305")
-					(unit 1)
-				)
-			)
-			(project "LCC-Pico-Node_v3-1 - 1206"
-				(path "/e3a6af99-7545-47ae-86bc-5ee23a6e5e7d"
-					(reference "#PWR0305")
 					(unit 1)
 				)
 			)

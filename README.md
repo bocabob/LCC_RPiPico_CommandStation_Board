@@ -17,13 +17,14 @@ in its `BoardSettings.h` (written 2026-11-13, not tried on hardware).
   `bocabob/RPiPico_CS_int_v1` at commit 780be43, with only the project renamed. The netlist was
   identical to int_v1's (220 parts, 170 nets), and ERC and DRC gave the same results ("Checks as
   copied", below).
-- **The schematic since**, all by script ("Done for v2", below):
+- **The schematic since**, by script unless noted ("Done for v2", below):
   - the RailCom detector read at ground level (2026-11-13);
   - RC_DIR on gp15, with the Blue and Gold button LEDs removed and R608 10k (2026-11-13);
   - 0805 as the standard SMD size, and LCSC numbers for JLC (2026-11-13);
   - the repeater's PTCs F1/F2 (2026-11-13);
   - part consolidation and one value format (2026-11-14);
-  - Y301's Mouser number (2026-11-21).
+  - Y301's Mouser number (2026-11-21);
+  - J316 removed, the EEPROM on +3V3 (2026-11-28, by you in KiCad, with the sheets tidied).
 - **The PCB is still int_v1's as copied:** none of these has gone through Update PCB from Schematic,
   and the layout is yours. Each item's "In KiCad" line says what the update brings.
 - **int_v1's bring-up** passed 2026-11-24, the layout run last
@@ -413,6 +414,31 @@ The two boards' passives:
 Inductors and the ferrite: L301 3.3uH (1277AS-H-3R3M=P2, C337905), L401 4.7uH (no part named
 yet: shielded 1210, Isat 3 A or more), L402 10uH (SRN6045TA-100M, CS only), FB401 120R@100MHz
 (BLM31PG121SN1L).
+
+**J316 removed: the EEPROM on +3V3 (the user, 2026-11-28, in KiCad).** Node sheet.
+- **Why:**
+  - J316 (NVM Power Sel) put IC305 (the 24LC256) and its I2C pull-ups R313/R314 on +5V or +3V3.
+  - It shipped open, so int_v1's build had to bridge it 2-3. Without that the station had no
+    configuration memory (`int_v1_bringup.md`, "J316 bridged 2-3").
+  - On +5V the pull-ups would take the Pico's Wire1 pins to 5 V, so +3V3 is the only right
+    setting. The 24LC256 is rated 2.5-5.5 V.
+- **Now:**
+  - IC305's VDD (pin 8), R313/R314, JP306-JP309's common side and C304 are on +3V3.
+  - +3V3's PWR_FLAG is #PWR036 on the root sheet. #PWR0305, the flag the separate net had, goes.
+- **Checked (2026-11-28, against the commit before):**
+  - Netlist: J316 is gone, and the net that was Net-(IC305-VDD) is part of +3V3. That leaves 211
+    parts and 163 nets, and every other pin keeps its connections.
+  - R603 is drawn end for end, which swaps its two pins between RC_OUT_T and +3V3. That changes
+    nothing.
+  - The rest of the evening's changes are drawing only: the sheets tidied, and their title blocks.
+  - The first save left the T where the pull-ups' wire meets C304's, at (116.84, 43.18), without a
+    junction, so IC305's net had no supply. The junction is in now.
+  - #PWR0305 deleted: until then the merged net had two PWR_FLAGs, a `pin_to_pin` error.
+  - ERC: 125 entries, the committed 126 less J316's `lib_symbol_mismatch`. The +3V3/IOREF
+    `multiple_net_names` warning now names #PWR020 instead of #PWR0125, the same warning.
+- **In KiCad:** Update PCB from Schematic. J316's footprint goes, and the EEPROM side's tracks
+  become +3V3. The stubs that ran to J316's pads are left to clean up. A v2 build has no J316 to
+  bridge.
 
 ## Planned for v2
 

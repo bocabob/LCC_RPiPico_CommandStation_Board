@@ -6,8 +6,8 @@
 	(paper "USLetter")
 	(title_block
 		(title "RailCom Detector")
-		(date "2026-11-02")
-		(rev "C")
+		(date "2026-11-28")
+		(rev "V2")
 		(comment 1 "v2: D5/D6 SS10P4 10 A Schottky (were S5A) for the 8 A main track")
 	)
 	(lib_symbols
@@ -1590,9 +1590,946 @@
 		)
 		(uuid "a7605619-afeb-5c87-903a-ef49f6eda38f")
 	)
+	(text "RailCom detector, int_v2 (2026-11-13): R4 read at ground level in the cutout.\nIn the cutout the DRV8701E brakes (both low-side FETs on), so KIN sits at GND and R4 carries the RailCom current.\nR601/R604 take KOUT and KIN to U601. R603/R606 (680k) bias both inputs about 103 mV up; the same current through\nR602/R605 (2.2k) puts each reference side 10.3 mV higher. U601 trips at about 10.6 mV across R4 = 5.9 mA\n(S-9.3.2: '0' 24-34 mA, '1' 0.1 mA at most). Each 1k in R602/R605 moves it about 4.8 mV (2.7 mA); change both together.\nOutside the cutout KOUT/KIN reach VM: the LM393B's inputs may go to 36 V whatever its supply, so there is no clamp to\n3.3 V (a Schottky's leakage there, through 22k, would shift the threshold). D601/D602 hold the inputs above -0.3 V.\nU601 unit 1 (RC_DATA) goes low on current from KOUT to KIN; unit 2 (RC_DIR) on current from KIN to KOUT.\nD603 pulls RC_DATA low with RC_DIR, so RC_DATA is low on current either way.\nIC601: RX = RC_DATA OR GP21 (MAIN_ENABLE, low only in the cutout), so RX idles high while the track is driven.\nRC_DIR goes to gp15 (the Gold button's pin, its LED D301 removed; 10k R608 so the button still reads low at boot)\nand TP601. Keep JP334 2-3 and JP335 open: they would put the backlight or the touch interrupt on gp15."
+		(exclude_from_sim no)
+		(at 20.32 175.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "eedc67be-89a7-435f-85b9-8ac1d0dd539f")
+	)
+	(junction
+		(at 63.5 71.12)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2287b951-0936-4304-98ce-a1a5a1d30d36")
+	)
+	(junction
+		(at 223.52 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "44cc13b9-7367-42d6-9f3a-0f975ccc4fcf")
+	)
+	(junction
+		(at 133.35 92.71)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "61a4512d-0482-47f1-86f2-8af618f515ff")
+	)
+	(junction
+		(at 207.01 72.39)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "647821c9-9cf0-469b-a152-3736a704e4e4")
+	)
+	(junction
+		(at 158.75 76.2)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6653296a-c958-40c2-988a-0de6d2bbaafa")
+	)
+	(junction
+		(at 63.5 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6a9148d5-a1be-46c8-a6b0-87852c43ebdd")
+	)
+	(junction
+		(at 156.21 95.25)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6e491652-6aeb-46cc-ac7b-2d351a049dbd")
+	)
+	(junction
+		(at 140.97 92.71)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8207847a-44e1-42e1-8349-7d7ce7a32235")
+	)
+	(junction
+		(at 71.12 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a2627407-142d-44ca-b259-0273af1c3386")
+	)
+	(junction
+		(at 207.01 76.2)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a78b4ec5-a6ab-4ea0-9b05-25b9f49b166c")
+	)
+	(junction
+		(at 210.82 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d4491e54-4d9c-4d8c-95a5-631357115f6c")
+	)
+	(junction
+		(at 71.12 71.12)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "df1e8552-c58d-4c5a-acef-9141e5a0f853")
+	)
+	(junction
+		(at 210.82 95.25)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e5447901-ecc2-4080-95c6-5129ed3753a9")
+	)
+	(junction
+		(at 210.82 100.33)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f8819ff1-a9ec-44bd-a973-3659e70ed333")
+	)
+	(junction
+		(at 195.58 97.79)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fc10412a-4c84-4f23-8558-3e2338255fa8")
+	)
+	(junction
+		(at 120.65 102.87)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fe89a3bf-e027-4574-a0ec-1184179fb496")
+	)
+	(wire
+		(pts
+			(xy 130.81 86.36) (xy 133.35 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "00154b78-2a1d-4e66-b5a4-86c1b44489ff")
+	)
+	(wire
+		(pts
+			(xy 140.97 116.84) (xy 140.97 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "01c5f7e4-4c7f-4633-a4bc-2ba3871e27c2")
+	)
+	(wire
+		(pts
+			(xy 189.23 57.15) (xy 191.77 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06b93c68-d85c-44df-978d-f7a3bfb5d3b3")
+	)
+	(wire
+		(pts
+			(xy 207.01 76.2) (xy 209.55 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "08f4cd9b-a087-42d4-8568-f65c44df6eab")
+	)
+	(wire
+		(pts
+			(xy 53.34 53.34) (xy 63.5 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09ac659d-b7f3-467a-8af0-887757861b33")
+	)
+	(wire
+		(pts
+			(xy 210.82 95.25) (xy 213.36 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09bddf6e-bdc8-4661-af14-99165fa6b067")
+	)
+	(wire
+		(pts
+			(xy 158.75 76.2) (xy 173.99 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09fdf714-37f9-48a5-8dea-a205a5fe7540")
+	)
+	(wire
+		(pts
+			(xy 160.02 101.6) (xy 160.02 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0f5bcd4e-2375-4b64-9330-19a7ed831c9e")
+	)
+	(wire
+		(pts
+			(xy 71.12 58.42) (xy 71.12 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1446fcdc-229d-413e-9d4e-70c888e547d6")
+	)
+	(wire
+		(pts
+			(xy 71.12 71.12) (xy 78.74 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1ced46cd-58f0-4142-8b95-207e8ef7b3d9")
+	)
+	(wire
+		(pts
+			(xy 152.4 95.25) (xy 156.21 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1fcab5d7-a9d2-4f5c-8cfa-b13df5362061")
+	)
+	(wire
+		(pts
+			(xy 194.31 97.79) (xy 195.58 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "20c27b13-6f08-469a-8ab5-8e7fcdfe3e27")
+	)
+	(wire
+		(pts
+			(xy 163.83 54.61) (xy 161.29 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "21d4ef51-5436-4a8c-b84f-05265c0dbd86")
+	)
+	(wire
+		(pts
+			(xy 156.21 95.25) (xy 161.29 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "25cdaa9d-72be-43a9-a602-29de6d2e1d51")
+	)
+	(wire
+		(pts
+			(xy 140.97 116.84) (xy 176.53 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "263d3646-f2ad-44d0-9746-226963062b84")
+	)
+	(wire
+		(pts
+			(xy 71.12 71.12) (xy 63.5 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2731dd95-d175-4f5b-848f-2cffe7f8e42f")
+	)
+	(wire
+		(pts
+			(xy 133.35 92.71) (xy 133.35 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3278cbed-cbf6-4a7b-9d60-aac0f0f61a8c")
+	)
+	(wire
+		(pts
+			(xy 152.4 105.41) (xy 152.4 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3307a8f4-98cd-46a2-b667-15c4911ab53c")
+	)
+	(wire
+		(pts
+			(xy 78.74 69.85) (xy 78.74 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3a801c81-7604-4381-964d-4ff3ea8c46de")
+	)
+	(wire
+		(pts
+			(xy 210.82 124.46) (xy 210.82 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3c0dfd1e-4d0f-44ab-ae2b-e54d9ec1b108")
+	)
+	(wire
+		(pts
+			(xy 133.35 92.71) (xy 140.97 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "417f06de-8983-4d74-98f9-b92f724376ea")
+	)
+	(wire
+		(pts
+			(xy 78.74 53.34) (xy 71.12 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4b609b7d-3e3f-482f-a1bd-3000d95dd803")
+	)
+	(wire
+		(pts
+			(xy 160.02 97.79) (xy 161.29 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4e8ef69e-0112-4850-a372-6c645c319cd8")
+	)
+	(wire
+		(pts
+			(xy 133.35 86.36) (xy 133.35 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4ff5b52a-39ce-4ef6-a0f7-d2a7dee60920")
+	)
+	(wire
+		(pts
+			(xy 156.21 124.46) (xy 176.53 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "51b16ac7-99ea-4f56-9bdf-4860eb415e84")
+	)
+	(wire
+		(pts
+			(xy 71.12 53.34) (xy 63.5 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58226778-a53f-4f13-9d13-6dc2f430a9b1")
+	)
+	(wire
+		(pts
+			(xy 223.52 100.33) (xy 223.52 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5da34632-305b-4622-80ac-d32d3160ec8a")
+	)
+	(wire
+		(pts
+			(xy 71.12 66.04) (xy 71.12 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5ebd462f-edbc-41ed-a1e6-6dd97d99acdc")
+	)
+	(wire
+		(pts
+			(xy 201.93 100.33) (xy 201.93 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6b51a813-08c6-405e-9705-71f63a9d22a6")
+	)
+	(wire
+		(pts
+			(xy 120.65 102.87) (xy 123.19 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6bb87b0b-58c9-42b8-a0f9-136d254fd056")
+	)
+	(wire
+		(pts
+			(xy 184.15 124.46) (xy 210.82 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6f5149e7-b7a6-409c-aff6-9a4eadcb18b5")
+	)
+	(wire
+		(pts
+			(xy 163.83 59.69) (xy 161.29 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "718f633c-e70e-4c2b-996a-973dd9f5e523")
+	)
+	(wire
+		(pts
+			(xy 120.65 92.71) (xy 120.65 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "753991bc-1685-4111-afbd-ccddb3e1d255")
+	)
+	(wire
+		(pts
+			(xy 194.31 92.71) (xy 207.01 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7a305882-593f-4881-9832-9a31e17cc08c")
+	)
+	(wire
+		(pts
+			(xy 207.01 72.39) (xy 220.98 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7a36a105-6587-4019-9fbe-af90ad778c31")
+	)
+	(wire
+		(pts
+			(xy 220.98 100.33) (xy 223.52 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7c9fe335-27a4-4af5-90fd-482650a198f4")
+	)
+	(wire
+		(pts
+			(xy 184.15 116.84) (xy 195.58 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7eae83c2-303a-40c8-a870-5eedd580fb0f")
+	)
+	(wire
+		(pts
+			(xy 50.8 109.22) (xy 50.8 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ec2d7ac-0983-40da-bc5a-b8afbfd911f3")
+	)
+	(wire
+		(pts
+			(xy 50.8 101.6) (xy 50.8 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80cd55b7-75af-4f1b-9cec-fc98d80f24b9")
+	)
+	(wire
+		(pts
+			(xy 181.61 76.2) (xy 207.01 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8558566a-354e-4868-8037-88ca87641ebe")
+	)
+	(wire
+		(pts
+			(xy 35.56 109.22) (xy 35.56 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "85693da8-f5a6-40b6-b098-da7608eb6226")
+	)
+	(wire
+		(pts
+			(xy 63.5 71.12) (xy 54.61 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9405dfd6-6bf7-4097-94fb-7fd116f1a27c")
+	)
+	(wire
+		(pts
+			(xy 158.75 76.2) (xy 158.75 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "967f376c-5eff-46df-a662-2f7fce76ce38")
+	)
+	(wire
+		(pts
+			(xy 213.36 100.33) (xy 210.82 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "96a35e05-2b37-4dfa-9de4-298a2585ae37")
+	)
+	(wire
+		(pts
+			(xy 189.23 54.61) (xy 191.77 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9d370198-603f-4c51-ba9a-aae4823e2d35")
+	)
+	(wire
+		(pts
+			(xy 195.58 97.79) (xy 201.93 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9d9161d1-05c6-4891-88f5-545113d29e06")
+	)
+	(wire
+		(pts
+			(xy 130.81 92.71) (xy 133.35 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a31a6e36-778a-4a58-af2a-14ab71a4982b")
+	)
+	(wire
+		(pts
+			(xy 217.17 76.2) (xy 219.71 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a67af0da-7060-475a-a10e-99f2e896f641")
+	)
+	(wire
+		(pts
+			(xy 123.19 86.36) (xy 120.65 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a6e41b11-9e65-40f0-b361-23bcabddf5dd")
+	)
+	(wire
+		(pts
+			(xy 120.65 110.49) (xy 120.65 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aa52940f-0dbe-40c3-b764-f77e75bc0e8c")
+	)
+	(wire
+		(pts
+			(xy 194.31 90.17) (xy 196.85 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b1f3e9df-a97c-49c7-8d39-d3e443cacc28")
+	)
+	(wire
+		(pts
+			(xy 156.21 124.46) (xy 156.21 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b239c9d1-66f3-447b-881f-d49edc8175f7")
+	)
+	(wire
+		(pts
+			(xy 207.01 76.2) (xy 207.01 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c001b751-4922-4efe-a4ab-809c33fd8859")
+	)
+	(wire
+		(pts
+			(xy 213.36 109.22) (xy 210.82 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c3567a69-00f2-48ab-8978-8ad61353d992")
+	)
+	(wire
+		(pts
+			(xy 223.52 115.57) (xy 223.52 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c610d72f-1827-403b-ae2b-2ea359b562a8")
+	)
+	(wire
+		(pts
+			(xy 152.4 95.25) (xy 152.4 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb8b332a-5743-4981-a9c8-b7fe29d5bd5b")
+	)
+	(wire
+		(pts
+			(xy 123.19 92.71) (xy 120.65 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd7a2c5d-edd1-4903-b56b-12ab112dedde")
+	)
+	(wire
+		(pts
+			(xy 130.81 102.87) (xy 133.35 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d44effc4-21bb-4da2-8917-9a27e7071281")
+	)
+	(wire
+		(pts
+			(xy 194.31 95.25) (xy 210.82 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d4994151-ca26-4885-853f-917aa4e313bf")
+	)
+	(wire
+		(pts
+			(xy 210.82 100.33) (xy 210.82 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d70269b2-c0fd-44de-b009-ec3f2eecfe66")
+	)
+	(wire
+		(pts
+			(xy 201.93 107.95) (xy 201.93 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d79b0e1f-675e-49fa-817c-4827427cf3f0")
+	)
+	(wire
+		(pts
+			(xy 63.5 53.34) (xy 63.5 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d999a6e1-16ef-4466-8c7c-b7eb5dbb6e0c")
+	)
+	(wire
+		(pts
+			(xy 154.94 76.2) (xy 158.75 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dc3b610e-23ca-425d-bf04-24c39be5c54b")
+	)
+	(wire
+		(pts
+			(xy 195.58 97.79) (xy 195.58 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e31b923c-4011-419a-a339-77e0aa032868")
+	)
+	(wire
+		(pts
+			(xy 223.52 109.22) (xy 220.98 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e45eb3d0-2e72-4519-91eb-a5b31374f656")
+	)
+	(wire
+		(pts
+			(xy 140.97 92.71) (xy 161.29 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e4b494f3-69b6-4a5f-a035-24fccf5239a3")
+	)
+	(wire
+		(pts
+			(xy 147.32 76.2) (xy 144.78 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e5c8dd48-5bfc-4ddc-a6ea-6f01ce6ea2bd")
+	)
+	(wire
+		(pts
+			(xy 207.01 72.39) (xy 207.01 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e6885879-7b44-42c3-89f4-890ac465cb40")
+	)
+	(wire
+		(pts
+			(xy 35.56 101.6) (xy 35.56 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ee8f429d-4761-47d1-95d8-7732391b46bd")
+	)
+	(wire
+		(pts
+			(xy 63.5 71.12) (xy 63.5 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eea3f224-923d-47c3-b726-31aef7c4d8bf")
+	)
+	(wire
+		(pts
+			(xy 220.98 95.25) (xy 223.52 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ef911c11-d32b-422a-8053-66a7ccdc93ef")
+	)
+	(wire
+		(pts
+			(xy 78.74 54.61) (xy 78.74 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f183c00f-d559-4c87-b012-f0e903c1ff2d")
+	)
+	(wire
+		(pts
+			(xy 210.82 95.25) (xy 210.82 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fa33a11e-0bf7-4bf1-9f74-7c605eb7ec65")
+	)
+	(wire
+		(pts
+			(xy 163.83 57.15) (xy 161.29 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fde0c1ab-b330-4fee-b74b-99bdd8370131")
+	)
+	(wire
+		(pts
+			(xy 161.29 90.17) (xy 158.75 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fe463e80-355a-4ac9-87f3-20bc2c753df7")
+	)
+	(wire
+		(pts
+			(xy 207.01 71.12) (xy 207.01 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ff938a73-83aa-4bb7-bb37-41faa99dca80")
+	)
+	(label "RC_IN"
+		(at 196.85 95.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "26b7f7f0-1f18-443c-b7b6-3100b3b03cd7")
+	)
+	(label "RC_OUT"
+		(at 158.75 92.71 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3787e3b0-2f10-4703-9dd7-4f53fdce9726")
+	)
+	(label "RC_DIR"
+		(at 196.85 92.71 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3d600fa3-944c-4389-b09f-a14b9d742008")
+	)
+	(label "RC_IN_T"
+		(at 158.75 95.25 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "613562ca-bec5-437d-a5a3-3caf4fe67aec")
+	)
+	(label "RC_DATA"
+		(at 161.29 54.61 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b138c418-359f-4b0e-a153-8342e2b341ff")
+	)
+	(label "RC_OUT_T"
+		(at 196.85 97.79 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e3a3be7c-a657-43cb-8efb-49142d82eba6")
+	)
+	(label "RC_DATA"
+		(at 158.75 90.17 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f9c9753e-9073-412b-9635-53f75bad98dc")
+	)
 	(global_label "KIN"
 		(shape input)
-		(at 68.58 71.12 180)
+		(at 53.34 53.34 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1602,7 +2539,103 @@
 		)
 		(uuid "17d8f82f-707e-4cdf-8287-0edb4ababab4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 62.3895 71.12 0)
+			(at 47.1495 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "GP15"
+		(shape output)
+		(at 220.98 72.39 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "31cd7b63-16d6-4802-bac8-4291bd0dbed4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 220.98 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "KIN"
+		(shape input)
+		(at 223.52 95.25 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "36fe44f4-9626-443b-9f5e-ca0c5f2b144a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 229.7105 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "KOUT"
+		(shape input)
+		(at 120.65 86.36 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "65ab019c-e0d1-4809-a6b5-7af7fdec7dae")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 112.7662 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "GP21"
+		(shape input)
+		(at 161.29 57.15 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "662dec0f-173d-48d5-ac89-4e2c2298bf96")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 161.29 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1616,7 +2649,7 @@
 	)
 	(global_label "KOUT"
 		(shape input)
-		(at 69.85 88.9 180)
+		(at 54.61 71.12 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1626,7 +2659,7 @@
 		)
 		(uuid "b81f0c0d-174f-47cc-a60f-d91f950cb6d0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 61.9662 88.9 0)
+			(at 46.7262 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1638,9 +2671,767 @@
 			)
 		)
 	)
+	(global_label "RAILCOM_RX_PIN"
+		(shape output)
+		(at 191.77 54.61 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e0c4d870-bf74-4af0-a91a-81558d4a87b0")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 191.77 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 35.56 99.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "00b05be7-8516-4029-9199-57025874d34c")
+		(property "Reference" "#PWR0709"
+			(at 35.56 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 35.56 93.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 35.56 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 35.56 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 35.56 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ab1cff8e-bb73-491a-9942-3ee57da61986")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
+					(reference "#PWR0709")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 207.01 71.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "09b57bb6-39f4-441e-9a85-d2e3c2956520")
+		(property "Reference" "TP601"
+			(at 212.09 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "RC_DIR"
+			(at 212.09 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 207.01 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 207.01 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "RailCom direction (RC_DIR), also on GP15"
+			(at 207.01 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "970b82da-7f77-478e-af92-204bc546cd65")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
+					(reference "TP601")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "RailCommDetector_v1:D")
+		(at 177.8 76.2 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0de5978d-77ae-4e5d-b738-4c3a565dfc6c")
+		(property "Reference" "D603"
+			(at 177.8 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BAT54WS"
+			(at 178.054 82.296 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 177.8 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "30 V 0.2 A Schottky, SOD-323. RC_DIR low pulls RC_DATA low too, so RC_DATA is low on current either way (as MRC's D12)"
+			(at 177.8 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Panjit"
+			(at 177.8 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "BAT54WS_R1_00001"
+			(at 177.8 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "241-BAT54WS_R1_00001"
+			(at 177.8 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8d7bfcfe-3e14-4269-ae1e-b310c195d253")
+		)
+		(pin "2"
+			(uuid "f1e321bd-d691-48a6-b3b0-f09a36089fb4")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
+					(reference "D603")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "RailCommDetector_v1:R")
+		(at 201.93 104.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "213c8ce4-64ef-43ab-a7a9-1c313ecf1244")
+		(property "Reference" "R603"
+			(at 198.12 103.124 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "680K"
+			(at 198.374 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 201.93 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 201.93 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Bias: lifts both comparator inputs about 103 mV above GND"
+			(at 201.93 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 201.93 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RT0805FRE07680KL"
+			(at 201.93 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RT0805FRE07680KL"
+			(at 201.93 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "079e89b2-9eb2-42b2-bba1-39cfcd19b294")
+		)
+		(pin "2"
+			(uuid "597cc49a-a78f-40a5-8710-867f256a0cf9")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
+					(reference "R603")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 120.65 110.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "287ddbc0-15a5-4e10-948a-28873c5bf5f2")
+		(property "Reference" "#PWR0702"
+			(at 120.65 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 116.078 114.046 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 120.65 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 120.65 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 120.65 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cbb2a55c-8768-49cf-9092-ba275032a239")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
+					(reference "#PWR0702")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 144.78 76.2 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2ddca6fb-56f2-4e76-bcb9-12761e4c7a6a")
+		(property "Reference" "#PWR0711"
+			(at 144.78 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 139.7 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 144.78 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 144.78 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e81780b8-9579-4b00-ad22-b64c50fb5b8a")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
+					(reference "#PWR0711")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "RailCommDetector_v1:R")
+		(at 151.13 76.2 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "34afdd7f-ab1b-4e7d-ac12-594ee09f0a27")
+		(property "Reference" "R607"
+			(at 150.749 72.263 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7K"
+			(at 150.622 74.168 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 151.13 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 151.13 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "RC_DATA pull-up"
+			(at 151.13 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 151.13 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RT0805FRE074K7L"
+			(at 151.13 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RT0805FRE074K7L"
+			(at 151.13 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C17673"
+			(at 151.13 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "32fc5585-5446-4971-89dc-64e745698925")
+		)
+		(pin "2"
+			(uuid "6f5da5bb-f1bd-4122-b0fb-b70be5fff398")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
+					(reference "R607")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 219.71 76.2 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "38b146ad-8843-45f0-b90c-d23153775200")
+		(property "Reference" "#PWR0712"
+			(at 219.71 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 224.79 76.2 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 219.71 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 219.71 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 219.71 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a23a05bc-5465-4145-8152-58f972d3385f")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
+					(reference "#PWR0712")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "RPiPico_CS_alt_v2:D_Schottky_TO277A")
-		(at 93.98 72.39 270)
+		(at 78.74 54.61 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1650,7 +3441,7 @@
 		(dnp no)
 		(uuid "38e67671-ffca-484f-b507-09770135676e")
 		(property "Reference" "D6"
-			(at 91.186 84.582 90)
+			(at 75.946 66.802 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1660,7 +3451,7 @@
 			)
 		)
 		(property "Value" "SS10P4"
-			(at 97.79 80.518 0)
+			(at 82.55 62.738 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1670,7 +3461,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:TO-277A"
-			(at -3.48 83.82 0)
+			(at -18.72 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1682,7 +3473,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/88939/ss10p3.pdf"
-			(at -103.48 83.82 0)
+			(at -118.72 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1694,7 +3485,7 @@
 			)
 		)
 		(property "Description" "10 A 40 V Schottky, TO-277A (was S5A)"
-			(at 93.98 72.39 0)
+			(at 78.74 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1705,7 +3496,7 @@
 			)
 		)
 		(property "Manufacturer_Name" "Vishay"
-			(at -603.48 83.82 0)
+			(at -618.72 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1717,7 +3508,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "SS10P4-M3/86A"
-			(at -703.48 83.82 0)
+			(at -718.72 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1729,7 +3520,7 @@
 			)
 		)
 		(property "LCSC Part #" "C968538"
-			(at 93.98 72.39 0)
+			(at 78.74 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1740,7 +3531,7 @@
 			)
 		)
 		(property "Mouser Part Number" "625-SS10P4-M3"
-			(at 93.98 72.39 0)
+			(at 78.74 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1769,8 +3560,8 @@
 		)
 	)
 	(symbol
-		(lib_id "RailCommDetector_v1:R")
-		(at 86.36 80.01 0)
+		(lib_id "power:GND")
+		(at 223.52 115.57 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1778,836 +3569,21 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e0b87693-ad1d-403f-a308-670f4ace6fa6")
-		(property "Reference" "R4"
-			(at 88.392 75.946 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1.8R"
-			(at 83.566 79.502 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Radial_Power_L12.0mm_W8.0mm_P5.00mm"
-			(at 86.36 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 86.36 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Through-hole, 2 W or more, 5 %. RailCom sense, KIN to KOUT: D5/D6 clamp it near 0.45 V, so it takes about 0.1 W"
-			(at 86.36 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser Part Number" "603-PNP300JR-73-1R8"
-			(at 86.36 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" "YAGEO"
-			(at 86.36 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" "PNP300JR-73-1R8"
-			(at 86.36 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7fc3c77c-9917-451b-8ee6-fcbdfc9feb76")
-		)
-		(pin "2"
-			(uuid "b6d76cfe-0b68-4a85-8c7b-11f17cae11b7")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "R4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "RPiPico_CS_alt_v2:D_Schottky_TO277A")
-		(at 78.74 87.63 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ea91a3fd-7da5-4f67-874c-2a4fa2495186")
-		(property "Reference" "D5"
-			(at 75.946 84.582 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SS10P4"
-			(at 73.66 79.756 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:TO-277A"
-			(at 176.2 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Datasheet" "https://www.vishay.com/docs/88939/ss10p3.pdf"
-			(at 276.2 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Description" "10 A 40 V Schottky, TO-277A (was S5A)"
-			(at 78.74 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" "Vishay"
-			(at 776.2 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "Manufacturer_Part_Number" "SS10P4-M3/86A"
-			(at 876.2 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(property "LCSC Part #" "C968538"
-			(at 78.74 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser Part Number" "625-SS10P4-M3"
-			(at 78.74 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0103dd57-ad2a-503f-8844-8a13b62435a8")
-		)
-		(pin "2"
-			(uuid "c57f294f-b189-59a8-b865-88fb95235b6c")
-		)
-		(pin "3"
-			(uuid "327acf19-32f9-5a9f-a9c3-89c3c59aaedc")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "D5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 68.58 71.12) (xy 78.74 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "09ac659d-b7f3-467a-8af0-887757861b33")
-	)
-	(wire
-		(pts
-			(xy 86.36 76.2) (xy 86.36 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1446fcdc-229d-413e-9d4e-70c888e547d6")
-	)
-	(wire
-		(pts
-			(xy 86.36 88.9) (xy 93.98 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1ced46cd-58f0-4142-8b95-207e8ef7b3d9")
-	)
-	(wire
-		(pts
-			(xy 86.36 88.9) (xy 78.74 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2731dd95-d175-4f5b-848f-2cffe7f8e42f")
-	)
-	(wire
-		(pts
-			(xy 93.98 87.63) (xy 93.98 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3a801c81-7604-4381-964d-4ff3ea8c46de")
-	)
-	(wire
-		(pts
-			(xy 93.98 71.12) (xy 86.36 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4b609b7d-3e3f-482f-a1bd-3000d95dd803")
-	)
-	(wire
-		(pts
-			(xy 86.36 71.12) (xy 78.74 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "58226778-a53f-4f13-9d13-6dc2f430a9b1")
-	)
-	(wire
-		(pts
-			(xy 86.36 83.82) (xy 86.36 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5ebd462f-edbc-41ed-a1e6-6dd97d99acdc")
-	)
-	(wire
-		(pts
-			(xy 78.74 88.9) (xy 69.85 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9405dfd6-6bf7-4097-94fb-7fd116f1a27c")
-	)
-	(wire
-		(pts
-			(xy 78.74 71.12) (xy 78.74 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d999a6e1-16ef-4466-8c7c-b7eb5dbb6e0c")
-	)
-	(wire
-		(pts
-			(xy 78.74 88.9) (xy 78.74 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eea3f224-923d-47c3-b726-31aef7c4d8bf")
-	)
-	(wire
-		(pts
-			(xy 93.98 72.39) (xy 93.98 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f183c00f-d559-4c87-b012-f0e903c1ff2d")
-	)
-	(junction
-		(at 78.74 88.9)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "2287b951-0936-4304-98ce-a1a5a1d30d36")
-	)
-	(junction
-		(at 78.74 71.12)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "6a9148d5-a1be-46c8-a6b0-87852c43ebdd")
-	)
-	(junction
-		(at 86.36 71.12)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a2627407-142d-44ca-b259-0273af1c3386")
-	)
-	(junction
-		(at 86.36 88.9)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "df1e8552-c58d-4c5a-acef-9141e5a0f853")
-	)
-	(wire
-		(pts
-			(xy 38.1 110.49) (xy 38.1 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a6e41b11-9e65-40f0-b361-23bcabddf5dd")
-	)
-	(wire
-		(pts
-			(xy 38.1 118.11) (xy 38.1 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "00154b78-2a1d-4e66-b5a4-86c1b44489ff")
-	)
-	(wire
-		(pts
-			(xy 50.8 110.49) (xy 50.8 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0dba7ea9-bf69-42d3-8a7c-23c4ab8a3d07")
-	)
-	(wire
-		(pts
-			(xy 50.8 118.11) (xy 50.8 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7eae83c2-303a-40c8-a870-5eedd580fb0f")
-	)
-	(wire
-		(pts
-			(xy 63.5 110.49) (xy 63.5 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "df156006-2df7-4439-8a9c-ade31bd78a93")
-	)
-	(wire
-		(pts
-			(xy 63.5 118.11) (xy 63.5 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "02e5c904-5c59-475f-9894-e878a0bfc357")
-	)
-	(wire
-		(pts
-			(xy 76.2 110.49) (xy 76.2 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d44effc4-21bb-4da2-8917-9a27e7071281")
-	)
-	(wire
-		(pts
-			(xy 76.2 118.11) (xy 76.2 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4cfef9b0-9687-4932-9e3f-fc94b6e104f7")
-	)
-	(wire
-		(pts
-			(xy 105.41 114.3) (xy 102.87 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a31a6e36-778a-4a58-af2a-14ab71a4982b")
-	)
-	(wire
-		(pts
-			(xy 113.03 114.3) (xy 115.57 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cd7a2c5d-edd1-4903-b56b-12ab112dedde")
-	)
-	(wire
-		(pts
-			(xy 38.1 146.05) (xy 38.1 143.51)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ef911c11-d32b-422a-8053-66a7ccdc93ef")
-	)
-	(wire
-		(pts
-			(xy 38.1 153.67) (xy 38.1 156.21)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "24904cbe-5729-47ec-bd10-2feb46179909")
-	)
-	(wire
-		(pts
-			(xy 50.8 146.05) (xy 50.8 143.51)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6f5149e7-b7a6-409c-aff6-9a4eadcb18b5")
-	)
-	(wire
-		(pts
-			(xy 50.8 153.67) (xy 50.8 156.21)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3d9a2be2-775d-442c-96fa-ce2acd05fe4a")
-	)
-	(wire
-		(pts
-			(xy 63.5 146.05) (xy 63.5 143.51)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3307a8f4-98cd-46a2-b667-15c4911ab53c")
-	)
-	(wire
-		(pts
-			(xy 63.5 153.67) (xy 63.5 156.21)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cb8b332a-5743-4981-a9c8-b7fe29d5bd5b")
-	)
-	(wire
-		(pts
-			(xy 76.2 146.05) (xy 76.2 143.51)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c3567a69-00f2-48ab-8978-8ad61353d992")
-	)
-	(wire
-		(pts
-			(xy 76.2 153.67) (xy 76.2 156.21)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "53f7b0c1-0685-4032-93da-6c24039442e4")
-	)
-	(wire
-		(pts
-			(xy 105.41 149.86) (xy 102.87 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "96a35e05-2b37-4dfa-9de4-298a2585ae37")
-	)
-	(wire
-		(pts
-			(xy 113.03 149.86) (xy 115.57 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7c9fe335-27a4-4af5-90fd-482650a198f4")
-	)
-	(wire
-		(pts
-			(xy 124.46 133.35) (xy 121.92 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fe463e80-355a-4ac9-87f3-20bc2c753df7")
-	)
-	(wire
-		(pts
-			(xy 124.46 135.89) (xy 121.92 135.89)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d69c2fb2-c49c-4a8a-89ff-b64791292e45")
-	)
-	(wire
-		(pts
-			(xy 124.46 138.43) (xy 121.92 138.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d31d052e-4387-4198-8674-dc36fe4f43a3")
-	)
-	(wire
-		(pts
-			(xy 124.46 140.97) (xy 121.92 140.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fb1f2ef1-d0f5-4dde-a955-305fd12ded1f")
-	)
-	(wire
-		(pts
-			(xy 157.48 140.97) (xy 160.02 140.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "20c27b13-6f08-469a-8ab5-8e7fcdfe3e27")
-	)
-	(wire
-		(pts
-			(xy 157.48 138.43) (xy 160.02 138.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d4994151-ca26-4885-853f-917aa4e313bf")
-	)
-	(wire
-		(pts
-			(xy 157.48 135.89) (xy 160.02 135.89)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7a305882-593f-4881-9832-9a31e17cc08c")
-	)
-	(wire
-		(pts
-			(xy 157.48 133.35) (xy 160.02 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b1f3e9df-a97c-49c7-8d39-d3e443cacc28")
-	)
-	(wire
-		(pts
-			(xy 177.8 133.35) (xy 177.8 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ee8f429d-4761-47d1-95d8-7732391b46bd")
-	)
-	(wire
-		(pts
-			(xy 177.8 140.97) (xy 177.8 143.51)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "85693da8-f5a6-40b6-b098-da7608eb6226")
-	)
-	(wire
-		(pts
-			(xy 187.96 120.65) (xy 187.96 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e5c8dd48-5bfc-4ddc-a6ea-6f01ce6ea2bd")
-	)
-	(wire
-		(pts
-			(xy 187.96 128.27) (xy 187.96 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dc3b610e-23ca-425d-bf04-24c39be5c54b")
-	)
-	(wire
-		(pts
-			(xy 200.66 120.65) (xy 200.66 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a67af0da-7060-475a-a10e-99f2e896f641")
-	)
-	(wire
-		(pts
-			(xy 200.66 128.27) (xy 200.66 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "08f4cd9b-a087-42d4-8568-f65c44df6eab")
-	)
-	(wire
-		(pts
-			(xy 190.5 144.78) (xy 187.96 144.78)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8558566a-354e-4868-8037-88ca87641ebe")
-	)
-	(wire
-		(pts
-			(xy 198.12 144.78) (xy 200.66 144.78)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ab305a3f-9f39-4927-8572-ef1884ee11e8")
-	)
-	(wire
-		(pts
-			(xy 220.98 124.46) (xy 220.98 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ff938a73-83aa-4bb7-bb37-41faa99dca80")
-	)
-	(wire
-		(pts
-			(xy 187.96 157.48) (xy 185.42 157.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "21d4ef51-5436-4a8c-b84f-05265c0dbd86")
-	)
-	(wire
-		(pts
-			(xy 187.96 160.02) (xy 185.42 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fde0c1ab-b330-4fee-b74b-99bdd8370131")
-	)
-	(wire
-		(pts
-			(xy 187.96 162.56) (xy 185.42 162.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "718f633c-e70e-4c2b-996a-973dd9f5e523")
-	)
-	(wire
-		(pts
-			(xy 213.36 157.48) (xy 215.9 157.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9d370198-603f-4c51-ba9a-aae4823e2d35")
-	)
-	(wire
-		(pts
-			(xy 213.36 160.02) (xy 215.9 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "06b93c68-d85c-44df-978d-f7a3bfb5d3b3")
-	)
-	(wire
-		(pts
-			(xy 246.38 156.21) (xy 246.38 153.67)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "80cd55b7-75af-4f1b-9cec-fc98d80f24b9")
-	)
-	(wire
-		(pts
-			(xy 246.38 163.83) (xy 246.38 166.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7ec2d7ac-0983-40da-bc5a-b8afbfd911f3")
-	)
-	(global_label "KOUT"
-		(shape input)
-		(at 38.1 107.95 90)
 		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "65ab019c-e0d1-4809-a6b5-7af7fdec7dae")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 38.1 107.95 0)
+		(uuid "3c8481cc-0782-49b8-afa2-baa7f5d986d0")
+		(property "Reference" "#PWR0705"
+			(at 223.52 115.57 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 226.06 116.8399 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2615,692 +3591,10 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-	)
-	(label "RC_OUT"
-		(at 38.1 120.65 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "487255a7-fc72-4acd-a61d-3e904fd4bd7a")
-	)
-	(label "RC_OUT"
-		(at 50.8 107.95 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "37e2bb31-24df-4829-a217-32eb293c54bf")
-	)
-	(label "RC_OUT_T"
-		(at 50.8 120.65 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "cba67a1e-5891-4238-ab48-bc12cd02863b")
-	)
-	(label "RC_OUT_T"
-		(at 63.5 120.65 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f17d01a8-fdf1-4397-816b-7715270a70e0")
-	)
-	(label "RC_OUT"
-		(at 76.2 107.95 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4158d73e-829d-47cb-baf5-a169c48828b0")
-	)
-	(label "RC_OUT"
-		(at 102.87 114.3 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1370ef9d-3a75-4355-aec9-768d7500afb7")
-	)
-	(global_label "KIN"
-		(shape input)
-		(at 38.1 143.51 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "36fe44f4-9626-443b-9f5e-ca0c5f2b144a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 38.1 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "RC_IN"
-		(at 38.1 156.21 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "e4158caf-ae10-4a4e-bdf1-db66ce038a1f")
-	)
-	(label "RC_IN"
-		(at 50.8 143.51 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6fb4a264-070e-4c7a-9268-4adc99a52384")
-	)
-	(label "RC_IN_T"
-		(at 50.8 156.21 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b3e65d9d-3f93-4370-af90-89606a4fbf34")
-	)
-	(label "RC_IN_T"
-		(at 63.5 156.21 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7107ba0e-6355-44f7-bb09-019a52fbbcc3")
-	)
-	(label "RC_IN"
-		(at 76.2 143.51 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "aee6cd1f-9bb3-4496-87c0-edf93404de9e")
-	)
-	(label "RC_IN"
-		(at 102.87 149.86 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2e632296-d07a-402c-afb2-db0ed491b95c")
-	)
-	(label "RC_DATA"
-		(at 121.92 133.35 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f9c9753e-9073-412b-9635-53f75bad98dc")
-	)
-	(label "RC_OUT"
-		(at 121.92 135.89 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3787e3b0-2f10-4703-9dd7-4f53fdce9726")
-	)
-	(label "RC_IN_T"
-		(at 121.92 138.43 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "613562ca-bec5-437d-a5a3-3caf4fe67aec")
-	)
-	(label "RC_OUT_T"
-		(at 160.02 140.97 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e3a3be7c-a657-43cb-8efb-49142d82eba6")
-	)
-	(label "RC_IN"
-		(at 160.02 138.43 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "26b7f7f0-1f18-443c-b7b6-3100b3b03cd7")
-	)
-	(label "RC_DIR"
-		(at 160.02 135.89 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3d600fa3-944c-4389-b09f-a14b9d742008")
-	)
-	(label "RC_DATA"
-		(at 187.96 130.81 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1fa8ed00-ba30-42af-9a2c-61d056c4a711")
-	)
-	(label "RC_DIR"
-		(at 200.66 130.81 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6cd06e5e-2a7f-4deb-b40c-4609d0309472")
-	)
-	(label "RC_DIR"
-		(at 187.96 144.78 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "d75db529-375c-483c-b336-44ce97ed5fa5")
-	)
-	(label "RC_DATA"
-		(at 200.66 144.78 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c9c8102a-715b-464d-a878-f790265c53d5")
-	)
-	(label "RC_DIR"
-		(at 220.98 127 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bf5031a4-987d-43a6-ad95-78c169ea2226")
-	)
-	(label "RC_DATA"
-		(at 185.42 157.48 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b138c418-359f-4b0e-a153-8342e2b341ff")
-	)
-	(global_label "GP21"
-		(shape input)
-		(at 185.42 160.02 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "662dec0f-173d-48d5-ac89-4e2c2298bf96")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 185.42 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "RAILCOM_RX_PIN"
-		(shape output)
-		(at 215.9 157.48 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "e0c4d870-bf74-4af0-a91a-81558d4a87b0")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 215.9 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(symbol
-		(lib_id "RailCommDetector_v1:R")
-		(at 38.1 114.3 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "70bfd9e9-ee1c-4eca-8e31-125d95532af4")
-		(property "Reference" "R601"
-			(at 40.64 113.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "22K"
-			(at 40.64 115.57 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 38.1 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 38.1 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "KOUT into the comparators; limits the current when KOUT is at the track voltage"
-			(at 38.1 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" "YAGEO"
-			(at 38.1 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" "RT0805FRE0722KL"
-			(at 38.1 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser Part Number" "603-RT0805FRE0722KL"
-			(at 38.1 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9532a6ac-492f-4505-ac19-10e543aaef93")
-		)
-		(pin "2"
-			(uuid "b0876249-5998-4dae-ae3e-05f361f40b64")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "R601")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "RailCommDetector_v1:R")
-		(at 50.8 114.3 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5fb8cf95-0027-4384-875a-d4747ef53bd8")
-		(property "Reference" "R602"
-			(at 53.34 113.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "2.2K"
-			(at 53.34 115.57 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 50.8 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 50.8 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Threshold: the bias current through it puts the reference side 10.3 mV up. Change R602 and R605 together"
-			(at 50.8 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" "YAGEO"
-			(at 50.8 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" "RT0805FRE072K2L"
-			(at 50.8 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser Part Number" "603-RT0805FRE072K2L"
-			(at 50.8 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cfc36e12-6e11-4a3b-ad3e-e958b634fcf5")
-		)
-		(pin "2"
-			(uuid "06d21d36-37ed-4d87-a6a9-6c59923acf0c")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "R602")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "RailCommDetector_v1:R")
-		(at 63.5 114.3 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "213c8ce4-64ef-43ab-a7a9-1c313ecf1244")
-		(property "Reference" "R603"
-			(at 66.04 113.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "680K"
-			(at 66.04 115.57 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 63.5 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 63.5 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Bias: lifts both comparator inputs about 103 mV above GND"
-			(at 63.5 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" "YAGEO"
-			(at 63.5 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" "RT0805FRE07680KL"
-			(at 63.5 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser Part Number" "603-RT0805FRE07680KL"
-			(at 63.5 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "079e89b2-9eb2-42b2-bba1-39cfcd19b294")
-		)
-		(pin "2"
-			(uuid "597cc49a-a78f-40a5-8710-867f256a0cf9")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "R603")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 63.5 107.95 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "5c5b6d27-44bb-459d-93fb-60455073dd42")
-		(property "Reference" "#PWR0701"
-			(at 63.5 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 63.5 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
 			)
 		)
 		(property "Footprint" ""
-			(at 63.5 107.95 0)
+			(at 223.52 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3311,7 +3605,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 63.5 107.95 0)
+			(at 223.52 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3321,8 +3615,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 63.5 107.95 0)
+		(property "Description" ""
+			(at 223.52 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3333,12 +3627,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "394a0090-b04e-4d23-b007-9b7e1caf5ec0")
+			(uuid "e71e91aa-7145-4c3f-b52b-e3c015c8b825")
 		)
 		(instances
 			(project "RPiPico_CS_int_v2"
 				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "#PWR0701")
+					(reference "#PWR0705")
 					(unit 1)
 				)
 			)
@@ -3346,7 +3640,7 @@
 	)
 	(symbol
 		(lib_id "RailCommDetector_v1:C")
-		(at 76.2 114.3 0)
+		(at 50.8 105.41 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3354,9 +3648,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "619ed8f0-f4ef-41e1-9686-1f2b301aa843")
-		(property "Reference" "C601"
-			(at 78.74 113.03 0)
+		(uuid "3fb7b671-58f9-4604-b9dd-8fba251bfc15")
+		(property "Reference" "C604"
+			(at 54.61 102.362 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3365,8 +3659,8 @@
 				)
 			)
 		)
-		(property "Value" "22pF"
-			(at 78.74 115.57 0)
+		(property "Value" "100nF"
+			(at 54.864 108.458 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3376,7 +3670,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 76.2 114.3 0)
+			(at 50.8 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3387,7 +3681,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 76.2 114.3 0)
+			(at 50.8 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3397,8 +3691,8 @@
 				)
 			)
 		)
-		(property "Description" "50 V C0G. Filter, 22K x 22 pF"
-			(at 76.2 114.3 0)
+		(property "Description" "50 V X7R. IC601 bypass"
+			(at 50.8 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3409,7 +3703,7 @@
 			)
 		)
 		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
-			(at 76.2 114.3 0)
+			(at 50.8 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3419,8 +3713,8 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "CL21C220JBANNNC"
-			(at 76.2 114.3 0)
+		(property "Manufacturer_Part_Number" "CL21B104KBCNFNC"
+			(at 50.8 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3430,8 +3724,8 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C1804"
-			(at 76.2 114.3 0)
+		(property "Mouser Part Number" "187-CL21B104KBCNFNC"
+			(at 50.8 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3441,8 +3735,8 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "187-CL21C220JBANNNC"
-			(at 76.2 114.3 0)
+		(property "LCSC Part #" "C49678"
+			(at 50.8 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3453,283 +3747,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "8d988fa3-da2d-4f5c-9e30-7aaa25744a89")
+			(uuid "a03c7e2c-a2b7-43d7-b49a-4a6300027325")
 		)
 		(pin "2"
-			(uuid "d3b73142-5689-43dd-99fe-8ccf0f27c6c8")
+			(uuid "5c04845b-8fb8-4323-ad41-6fe339daccc6")
 		)
 		(instances
 			(project "RPiPico_CS_int_v2"
 				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "C601")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 76.2 120.65 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "287ddbc0-15a5-4e10-948a-28873c5bf5f2")
-		(property "Reference" "#PWR0702"
-			(at 76.2 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 76.2 124.714 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 76.2 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 76.2 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 76.2 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cbb2a55c-8768-49cf-9092-ba275032a239")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "#PWR0702")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "RailCommDetector_v1:D")
-		(at 109.22 114.3 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c8058c49-c1d2-4f4c-88fe-09fe50b35416")
-		(property "Reference" "D601"
-			(at 109.22 110.49 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "BAT54WS"
-			(at 109.22 118.11 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SOD-323"
-			(at 109.22 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 109.22 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "30 V 0.2 A Schottky, SOD-323. Holds RC_OUT above about -0.25 V (LM393B inputs: -0.3 V min)"
-			(at 109.22 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" "Panjit"
-			(at 109.22 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" "BAT54WS_R1_00001"
-			(at 109.22 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser Part Number" "241-BAT54WS_R1_00001"
-			(at 109.22 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "406e033a-70a6-4490-8096-f011c3f09f48")
-		)
-		(pin "2"
-			(uuid "42e30a99-3771-4911-8958-01311f6d493e")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "D601")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 115.57 114.3 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "feda0ff2-de2a-4171-98b7-4ec78c3d1098")
-		(property "Reference" "#PWR0703"
-			(at 115.57 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 122.174 114.3 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 115.57 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 115.57 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 115.57 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7f1201c2-45e1-47b2-be8c-8f7b8357db77")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "#PWR0703")
+					(reference "C604")
 					(unit 1)
 				)
 			)
@@ -3737,7 +3763,7 @@
 	)
 	(symbol
 		(lib_id "RailCommDetector_v1:R")
-		(at 38.1 149.86 0)
+		(at 213.36 76.2 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3745,9 +3771,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "56b02fc7-55a7-4c9d-962f-c01836503f4a")
-		(property "Reference" "R604"
-			(at 40.64 148.59 0)
+		(uuid "528cbada-0aae-474e-8871-35d81ca69019")
+		(property "Reference" "R608"
+			(at 213.614 73.66 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3756,8 +3782,8 @@
 				)
 			)
 		)
-		(property "Value" "22K"
-			(at 40.64 151.13 0)
+		(property "Value" "10K"
+			(at 213.106 78.74 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3767,7 +3793,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 38.1 149.86 0)
+			(at 213.36 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3778,7 +3804,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 38.1 149.86 0)
+			(at 213.36 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3788,8 +3814,8 @@
 				)
 			)
 		)
-		(property "Description" "KIN into the comparators; limits the current when KIN is at the track voltage"
-			(at 38.1 149.86 0)
+		(property "Description" "RC_DIR pull-up. 10k so that a pressed Gold button (R310, 1k to GND) still reads low on gp15 at boot, about 0.35 V"
+			(at 213.36 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3800,7 +3826,130 @@
 			)
 		)
 		(property "Manufacturer_Name" "YAGEO"
-			(at 38.1 149.86 0)
+			(at 213.36 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RT0805FRE0710KL"
+			(at 213.36 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RT0805FRE0710KL"
+			(at 213.36 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C17414"
+			(at 213.36 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c19c7a3c-2e94-4f78-b4e1-f2ea95ed607f")
+		)
+		(pin "2"
+			(uuid "9a64eded-61ed-427c-93ad-d18a3a3c6e10")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
+					(reference "R608")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "RailCommDetector_v1:R")
+		(at 217.17 95.25 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "56b02fc7-55a7-4c9d-962f-c01836503f4a")
+		(property "Reference" "R604"
+			(at 217.17 90.17 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "22K"
+			(at 217.17 92.71 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 217.17 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 217.17 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "KIN into the comparators; limits the current when KIN is at the track voltage"
+			(at 217.17 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 217.17 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3811,7 +3960,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "RT0805FRE0722KL"
-			(at 38.1 149.86 0)
+			(at 217.17 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3822,7 +3971,7 @@
 			)
 		)
 		(property "Mouser Part Number" "603-RT0805FRE0722KL"
-			(at 38.1 149.86 0)
+			(at 217.17 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3848,232 +3997,8 @@
 		)
 	)
 	(symbol
-		(lib_id "RailCommDetector_v1:R")
-		(at 50.8 149.86 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e333b8c1-5219-437c-bfc5-65e932a44d48")
-		(property "Reference" "R605"
-			(at 53.34 148.59 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "2.2K"
-			(at 53.34 151.13 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 50.8 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 50.8 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Threshold: the bias current through it puts the reference side 10.3 mV up. Change R602 and R605 together"
-			(at 50.8 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" "YAGEO"
-			(at 50.8 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" "RT0805FRE072K2L"
-			(at 50.8 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser Part Number" "603-RT0805FRE072K2L"
-			(at 50.8 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c1672067-af8e-492f-be7c-749bad890d9c")
-		)
-		(pin "2"
-			(uuid "05e9235f-0944-4175-8dba-f25b431987e5")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "R605")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "RailCommDetector_v1:R")
-		(at 63.5 149.86 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f6368fec-6b33-47a7-af98-e31c7abe5d3f")
-		(property "Reference" "R606"
-			(at 66.04 148.59 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "680K"
-			(at 66.04 151.13 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 63.5 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 63.5 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Bias: lifts both comparator inputs about 103 mV above GND"
-			(at 63.5 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" "YAGEO"
-			(at 63.5 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" "RT0805FRE07680KL"
-			(at 63.5 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser Part Number" "603-RT0805FRE07680KL"
-			(at 63.5 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d3f1f158-55fb-4769-8099-e469a87fe447")
-		)
-		(pin "2"
-			(uuid "aa00f7b3-4995-41f2-926e-ac6da4fc79c2")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "R606")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3V3")
-		(at 63.5 143.51 0)
+		(at 196.85 90.17 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4081,10 +4006,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "fa1b1125-d9a3-4d0a-8724-44482358a34d")
-		(property "Reference" "#PWR0704"
-			(at 63.5 143.51 0)
+		(uuid "57716f6b-be62-4c03-83d6-253707474b91")
+		(property "Reference" "#PWR0708"
+			(at 196.85 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4095,7 +4019,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 63.5 138.43 0)
+			(at 200.152 88.138 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4105,7 +4029,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 63.5 143.51 0)
+			(at 196.85 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4116,7 +4040,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 63.5 143.51 0)
+			(at 196.85 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4127,7 +4051,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 63.5 143.51 0)
+			(at 196.85 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4138,12 +4062,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "dc194d52-b887-45c7-9929-5eeb485ee8a2")
+			(uuid "134a7504-59c5-4c36-8515-697c23c46f5f")
 		)
 		(instances
 			(project "RPiPico_CS_int_v2"
 				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "#PWR0704")
+					(reference "#PWR0708")
 					(unit 1)
 				)
 			)
@@ -4151,7 +4075,7 @@
 	)
 	(symbol
 		(lib_id "RailCommDetector_v1:C")
-		(at 76.2 149.86 0)
+		(at 35.56 105.41 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4159,9 +4083,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a1a4bf54-7c69-49b2-b333-fc75024a9585")
-		(property "Reference" "C602"
-			(at 78.74 148.59 0)
+		(uuid "597c9d1e-4470-4b3c-8e4c-c8efd67ec93b")
+		(property "Reference" "C603"
+			(at 40.894 103.378 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4170,8 +4094,8 @@
 				)
 			)
 		)
-		(property "Value" "22pF"
-			(at 78.74 151.13 0)
+		(property "Value" "100nF"
+			(at 41.148 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4181,7 +4105,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 76.2 149.86 0)
+			(at 35.56 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4192,7 +4116,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 76.2 149.86 0)
+			(at 35.56 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4202,8 +4126,8 @@
 				)
 			)
 		)
-		(property "Description" "50 V C0G. Filter, 22K x 22 pF"
-			(at 76.2 149.86 0)
+		(property "Description" "50 V X7R. U601 bypass"
+			(at 35.56 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4214,7 +4138,319 @@
 			)
 		)
 		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
-			(at 76.2 149.86 0)
+			(at 35.56 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "CL21B104KBCNFNC"
+			(at 35.56 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL21B104KBCNFNC"
+			(at 35.56 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C49678"
+			(at 35.56 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0ed85acc-e0f2-4b02-b706-02f47f4b34d9")
+		)
+		(pin "2"
+			(uuid "2201479e-4bc9-4d9a-8099-97b17aacb969")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
+					(reference "C603")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 201.93 110.49 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5c5b6d27-44bb-459d-93fb-60455073dd42")
+		(property "Reference" "#PWR0701"
+			(at 201.93 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 201.422 115.062 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 201.93 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 201.93 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 201.93 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "394a0090-b04e-4d23-b007-9b7e1caf5ec0")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
+					(reference "#PWR0701")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "RailCommDetector_v1:R")
+		(at 180.34 116.84 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5fb8cf95-0027-4384-875a-d4747ef53bd8")
+		(property "Reference" "R602"
+			(at 180.467 112.395 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "2.2K"
+			(at 180.594 114.3 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 180.34 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 180.34 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Threshold: the bias current through it puts the reference side 10.3 mV up. Change R602 and R605 together"
+			(at 180.34 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 180.34 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RT0805FRE072K2L"
+			(at 180.34 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RT0805FRE072K2L"
+			(at 180.34 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cfc36e12-6e11-4a3b-ad3e-e958b634fcf5")
+		)
+		(pin "2"
+			(uuid "06d21d36-37ed-4d87-a6a9-6c59923acf0c")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
+					(reference "R602")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "RailCommDetector_v1:C")
+		(at 127 102.87 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "619ed8f0-f4ef-41e1-9686-1f2b301aa843")
+		(property "Reference" "C601"
+			(at 127.508 106.426 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "22pF"
+			(at 127.508 108.204 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 127 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "50 V C0G. Filter, 22K x 22 pF"
+			(at 127 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
+			(at 127 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4225,7 +4461,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "CL21C220JBANNNC"
-			(at 76.2 149.86 0)
+			(at 127 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4236,7 +4472,7 @@
 			)
 		)
 		(property "LCSC Part #" "C1804"
-			(at 76.2 149.86 0)
+			(at 127 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4247,7 +4483,7 @@
 			)
 		)
 		(property "Mouser Part Number" "187-CL21C220JBANNNC"
-			(at 76.2 149.86 0)
+			(at 127 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4258,23 +4494,23 @@
 			)
 		)
 		(pin "1"
-			(uuid "67e0084f-a37d-4be2-a5d2-0a57299e91e3")
+			(uuid "8d988fa3-da2d-4f5c-9e30-7aaa25744a89")
 		)
 		(pin "2"
-			(uuid "07131fcf-2b67-4135-b148-46b8133cb744")
+			(uuid "d3b73142-5689-43dd-99fe-8ccf0f27c6c8")
 		)
 		(instances
 			(project "RPiPico_CS_int_v2"
 				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "C602")
+					(reference "C601")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 76.2 156.21 0)
+		(lib_id "RailCommDetector_v1:R")
+		(at 127 86.36 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4282,10 +4518,121 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "3c8481cc-0782-49b8-afa2-baa7f5d986d0")
-		(property "Reference" "#PWR0705"
-			(at 76.2 156.21 0)
+		(uuid "70bfd9e9-ee1c-4eca-8e31-125d95532af4")
+		(property "Reference" "R601"
+			(at 127.254 82.042 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "22K"
+			(at 127.254 84.074 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 127 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "KOUT into the comparators; limits the current when KOUT is at the track voltage"
+			(at 127 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 127 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RT0805FRE0722KL"
+			(at 127 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RT0805FRE0722KL"
+			(at 127 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9532a6ac-492f-4505-ac19-10e543aaef93")
+		)
+		(pin "2"
+			(uuid "b0876249-5998-4dae-ae3e-05f361f40b64")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
+					(reference "R601")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 160.02 101.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "71bb0027-106e-4559-b8eb-b09b21e09317")
+		(property "Reference" "#PWR0707"
+			(at 160.02 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4296,7 +4643,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 76.2 160.274 0)
+			(at 160.02 105.664 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4306,7 +4653,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 76.2 156.21 0)
+			(at 160.02 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4317,7 +4664,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 76.2 156.21 0)
+			(at 160.02 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4328,7 +4675,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 76.2 156.21 0)
+			(at 160.02 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4339,202 +4686,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e71e91aa-7145-4c3f-b52b-e3c015c8b825")
+			(uuid "875370c7-f118-4a44-b583-4045608fc8bd")
 		)
 		(instances
 			(project "RPiPico_CS_int_v2"
 				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "#PWR0705")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "RailCommDetector_v1:D")
-		(at 109.22 149.86 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b4b8e92b-02a6-4d55-9650-ecd6fc8215a3")
-		(property "Reference" "D602"
-			(at 109.22 146.05 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "BAT54WS"
-			(at 109.22 153.67 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SOD-323"
-			(at 109.22 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 109.22 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "30 V 0.2 A Schottky, SOD-323. Holds RC_IN above about -0.25 V (LM393B inputs: -0.3 V min)"
-			(at 109.22 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" "Panjit"
-			(at 109.22 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" "BAT54WS_R1_00001"
-			(at 109.22 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser Part Number" "241-BAT54WS_R1_00001"
-			(at 109.22 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8425c68f-a3d7-43df-8bf3-94e1e71d3eea")
-		)
-		(pin "2"
-			(uuid "e3b50d15-fb09-43c4-bdc4-d8a739f5dce1")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "D602")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 115.57 149.86 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "450b48d2-7d20-4341-982c-dc74097ee826")
-		(property "Reference" "#PWR0706"
-			(at 115.57 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 122.174 149.86 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 115.57 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 115.57 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 115.57 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "905ede20-263e-47f9-b1b7-dfdb8e07c6dc")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "#PWR0706")
+					(reference "#PWR0707")
 					(unit 1)
 				)
 			)
@@ -4542,7 +4699,7 @@
 	)
 	(symbol
 		(lib_id "SamacSys_Parts:LM393BIDR")
-		(at 124.46 133.35 0)
+		(at 161.29 90.17 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4552,7 +4709,7 @@
 		(dnp no)
 		(uuid "78fea8c4-6434-45e4-abe5-c35110b848c4")
 		(property "Reference" "U601"
-			(at 140.97 128.27 0)
+			(at 177.8 102.362 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4562,7 +4719,7 @@
 			)
 		)
 		(property "Value" "LM393B"
-			(at 140.97 146.05 0)
+			(at 177.8 104.648 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4572,7 +4729,7 @@
 			)
 		)
 		(property "Footprint" "SamacSys_Parts:SOIC127P600X175-8N"
-			(at 124.46 133.35 0)
+			(at 161.29 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4583,7 +4740,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/gpn/LM393B"
-			(at 124.46 133.35 0)
+			(at 161.29 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4594,7 +4751,7 @@
 			)
 		)
 		(property "Description" "RailCom comparators on 3.3 V and GND. Its inputs may go to 36 V whatever its supply"
-			(at 124.46 133.35 0)
+			(at 161.29 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4605,7 +4762,7 @@
 			)
 		)
 		(property "Height" "1.75"
-			(at 124.46 133.35 0)
+			(at 161.29 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4616,7 +4773,7 @@
 			)
 		)
 		(property "Mouser Part Number" "595-LM393BIDR"
-			(at 124.46 133.35 0)
+			(at 161.29 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4627,7 +4784,7 @@
 			)
 		)
 		(property "Manufacturer_Name" "Texas Instruments"
-			(at 124.46 133.35 0)
+			(at 161.29 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4638,7 +4795,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "LM393BIDR"
-			(at 124.46 133.35 0)
+			(at 161.29 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4682,86 +4839,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 121.92 140.97 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "71bb0027-106e-4559-b8eb-b09b21e09317")
-		(property "Reference" "#PWR0707"
-			(at 121.92 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 115.316 140.97 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 121.92 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 121.92 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 121.92 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "875370c7-f118-4a44-b583-4045608fc8bd")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "#PWR0707")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3V3")
-		(at 160.02 133.35 270)
+		(at 191.77 57.15 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4769,10 +4848,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "57716f6b-be62-4c03-83d6-253707474b91")
-		(property "Reference" "#PWR0708"
-			(at 160.02 133.35 0)
+		(uuid "7a4b18c6-3271-45e8-8c85-6ee4a509a0a4")
+		(property "Reference" "#PWR0714"
+			(at 191.77 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4783,7 +4861,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 167.64 133.35 0)
+			(at 192.532 59.436 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4793,7 +4871,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 160.02 133.35 0)
+			(at 191.77 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4804,7 +4882,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 160.02 133.35 0)
+			(at 191.77 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4815,7 +4893,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 160.02 133.35 0)
+			(at 191.77 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4826,881 +4904,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "134a7504-59c5-4c36-8515-697c23c46f5f")
+			(uuid "13309613-b477-42c5-9f91-2f047982f142")
 		)
 		(instances
 			(project "RPiPico_CS_int_v2"
 				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "#PWR0708")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "RailCommDetector_v1:C")
-		(at 177.8 137.16 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "597c9d1e-4470-4b3c-8e4c-c8efd67ec93b")
-		(property "Reference" "C603"
-			(at 180.34 135.89 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100nF"
-			(at 180.34 138.43 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 177.8 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 177.8 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "50 V X7R. U601 bypass"
-			(at 177.8 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
-			(at 177.8 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" "CL21B104KBCNFNC"
-			(at 177.8 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser Part Number" "187-CL21B104KBCNFNC"
-			(at 177.8 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part #" "C49678"
-			(at 177.8 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0ed85acc-e0f2-4b02-b706-02f47f4b34d9")
-		)
-		(pin "2"
-			(uuid "2201479e-4bc9-4d9a-8099-97b17aacb969")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "C603")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 177.8 130.81 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "00b05be7-8516-4029-9199-57025874d34c")
-		(property "Reference" "#PWR0709"
-			(at 177.8 130.81 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 177.8 125.73 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 177.8 130.81 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 177.8 130.81 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 177.8 130.81 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ab1cff8e-bb73-491a-9942-3ee57da61986")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "#PWR0709")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 177.8 143.51 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "9b8f4e93-5e1a-494a-9e88-fdde05b2a623")
-		(property "Reference" "#PWR0710"
-			(at 177.8 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 177.8 147.574 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 177.8 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 177.8 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 177.8 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5d99fb15-d011-45a4-bfed-162a024cd542")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "#PWR0710")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "RailCommDetector_v1:R")
-		(at 187.96 124.46 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "34afdd7f-ab1b-4e7d-ac12-594ee09f0a27")
-		(property "Reference" "R607"
-			(at 190.5 123.19 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "4.7K"
-			(at 190.5 125.73 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 187.96 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 187.96 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "RC_DATA pull-up"
-			(at 187.96 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" "YAGEO"
-			(at 187.96 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" "RT0805FRE074K7L"
-			(at 187.96 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser Part Number" "603-RT0805FRE074K7L"
-			(at 187.96 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part #" "C17673"
-			(at 187.96 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "32fc5585-5446-4971-89dc-64e745698925")
-		)
-		(pin "2"
-			(uuid "6f5da5bb-f1bd-4122-b0fb-b70be5fff398")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "R607")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 187.96 118.11 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "2ddca6fb-56f2-4e76-bcb9-12761e4c7a6a")
-		(property "Reference" "#PWR0711"
-			(at 187.96 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 187.96 113.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 187.96 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 187.96 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 187.96 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e81780b8-9579-4b00-ad22-b64c50fb5b8a")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "#PWR0711")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "RailCommDetector_v1:R")
-		(at 200.66 124.46 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "528cbada-0aae-474e-8871-35d81ca69019")
-		(property "Reference" "R608"
-			(at 203.2 123.19 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10K"
-			(at 203.2 125.73 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 200.66 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 200.66 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "RC_DIR pull-up. 10k so that a pressed Gold button (R310, 1k to GND) still reads low on gp15 at boot, about 0.35 V"
-			(at 200.66 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" "YAGEO"
-			(at 200.66 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" "RT0805FRE0710KL"
-			(at 200.66 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser Part Number" "603-RT0805FRE0710KL"
-			(at 200.66 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part #" "C17414"
-			(at 200.66 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c19c7a3c-2e94-4f78-b4e1-f2ea95ed607f")
-		)
-		(pin "2"
-			(uuid "9a64eded-61ed-427c-93ad-d18a3a3c6e10")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "R608")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 200.66 118.11 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "38b146ad-8843-45f0-b90c-d23153775200")
-		(property "Reference" "#PWR0712"
-			(at 200.66 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 200.66 113.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 200.66 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 200.66 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 200.66 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a23a05bc-5465-4145-8152-58f972d3385f")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "#PWR0712")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "RailCommDetector_v1:D")
-		(at 194.31 144.78 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0de5978d-77ae-4e5d-b738-4c3a565dfc6c")
-		(property "Reference" "D603"
-			(at 194.31 140.97 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "BAT54WS"
-			(at 194.31 148.59 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SOD-323"
-			(at 194.31 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 194.31 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "30 V 0.2 A Schottky, SOD-323. RC_DIR low pulls RC_DATA low too, so RC_DATA is low on current either way (as MRC's D12)"
-			(at 194.31 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" "Panjit"
-			(at 194.31 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" "BAT54WS_R1_00001"
-			(at 194.31 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser Part Number" "241-BAT54WS_R1_00001"
-			(at 194.31 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8d7bfcfe-3e14-4269-ae1e-b310c195d253")
-		)
-		(pin "2"
-			(uuid "f1e321bd-d691-48a6-b3b0-f09a36089fb4")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "D603")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 220.98 124.46 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "09b57bb6-39f4-441e-9a85-d2e3c2956520")
-		(property "Reference" "TP601"
-			(at 226.06 123.19 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "RC_DIR"
-			(at 226.06 120.65 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 220.98 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 220.98 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "RailCom direction (RC_DIR), also on GP15"
-			(at 220.98 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "970b82da-7f77-478e-af92-204bc546cd65")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "TP601")
+					(reference "#PWR0714")
 					(unit 1)
 				)
 			)
@@ -5708,7 +4917,7 @@
 	)
 	(symbol
 		(lib_id "SamacSys_Parts:74LVC1G02GV,125")
-		(at 187.96 157.48 0)
+		(at 163.83 54.61 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5718,7 +4927,7 @@
 		(dnp no)
 		(uuid "864c161b-a4aa-41ac-b9c0-c90379a95c94")
 		(property "Reference" "IC601"
-			(at 200.66 152.4 0)
+			(at 176.53 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5728,7 +4937,7 @@
 			)
 		)
 		(property "Value" "74LVC1G32"
-			(at 200.66 167.64 0)
+			(at 176.53 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5738,7 +4947,7 @@
 			)
 		)
 		(property "Footprint" "SamacSys_Parts:SOT95P275X110-5N"
-			(at 187.96 157.48 0)
+			(at 163.83 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5749,7 +4958,7 @@
 			)
 		)
 		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74LVC1G32.pdf"
-			(at 187.96 157.48 0)
+			(at 163.83 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5760,7 +4969,7 @@
 			)
 		)
 		(property "Description" "OR: holds RX high outside the cutout (GP21 = MAIN_ENABLE, low only in the cutout)"
-			(at 187.96 157.48 0)
+			(at 163.83 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5771,7 +4980,7 @@
 			)
 		)
 		(property "Height" "1.1"
-			(at 187.96 157.48 0)
+			(at 163.83 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5782,7 +4991,7 @@
 			)
 		)
 		(property "Manufacturer_Name" "Nexperia"
-			(at 187.96 157.48 0)
+			(at 163.83 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5793,7 +5002,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "74LVC1G32GV,125"
-			(at 187.96 157.48 0)
+			(at 163.83 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5829,7 +5038,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 185.42 162.56 270)
+		(at 50.8 111.76 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5838,9 +5047,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "e2faee76-02e7-41c8-88c1-95815bf77059")
-		(property "Reference" "#PWR0713"
-			(at 185.42 162.56 0)
+		(uuid "8d2b78c2-6b59-4c28-aea9-aef9487ae8f5")
+		(property "Reference" "#PWR0716"
+			(at 50.8 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5851,7 +5060,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 178.816 162.56 0)
+			(at 50.8 115.824 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5861,7 +5070,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 185.42 162.56 0)
+			(at 50.8 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5872,7 +5081,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 185.42 162.56 0)
+			(at 50.8 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5883,7 +5092,621 @@
 			)
 		)
 		(property "Description" ""
-			(at 185.42 162.56 0)
+			(at 50.8 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ad5d6d85-2b22-4f17-9793-d6db3959d424")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
+					(reference "#PWR0716")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 35.56 111.76 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9b8f4e93-5e1a-494a-9e88-fdde05b2a623")
+		(property "Reference" "#PWR0710"
+			(at 35.56 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 35.56 115.824 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 35.56 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 35.56 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 35.56 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5d99fb15-d011-45a4-bfed-162a024cd542")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
+					(reference "#PWR0710")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "RailCommDetector_v1:C")
+		(at 217.17 109.22 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a1a4bf54-7c69-49b2-b333-fc75024a9585")
+		(property "Reference" "C602"
+			(at 217.17 112.776 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "22pF"
+			(at 217.424 115.062 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 217.17 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 217.17 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "50 V C0G. Filter, 22K x 22 pF"
+			(at 217.17 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
+			(at 217.17 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "CL21C220JBANNNC"
+			(at 217.17 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C1804"
+			(at 217.17 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL21C220JBANNNC"
+			(at 217.17 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "67e0084f-a37d-4be2-a5d2-0a57299e91e3")
+		)
+		(pin "2"
+			(uuid "07131fcf-2b67-4135-b148-46b8133cb744")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
+					(reference "C602")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "RailCommDetector_v1:D")
+		(at 217.17 100.33 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b4b8e92b-02a6-4d55-9650-ecd6fc8215a3")
+		(property "Reference" "D602"
+			(at 216.662 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BAT54WS"
+			(at 217.17 104.902 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 217.17 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 217.17 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "30 V 0.2 A Schottky, SOD-323. Holds RC_IN above about -0.25 V (LM393B inputs: -0.3 V min)"
+			(at 217.17 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Panjit"
+			(at 217.17 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "BAT54WS_R1_00001"
+			(at 217.17 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "241-BAT54WS_R1_00001"
+			(at 217.17 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8425c68f-a3d7-43df-8bf3-94e1e71d3eea")
+		)
+		(pin "2"
+			(uuid "e3b50d15-fb09-43c4-bdc4-d8a739f5dce1")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
+					(reference "D602")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "RailCommDetector_v1:D")
+		(at 127 92.71 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c8058c49-c1d2-4f4c-88fe-09fe50b35416")
+		(property "Reference" "D601"
+			(at 127.254 95.504 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BAT54WS"
+			(at 127.254 97.536 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 127 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "30 V 0.2 A Schottky, SOD-323. Holds RC_OUT above about -0.25 V (LM393B inputs: -0.3 V min)"
+			(at 127 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Panjit"
+			(at 127 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "BAT54WS_R1_00001"
+			(at 127 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "241-BAT54WS_R1_00001"
+			(at 127 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "406e033a-70a6-4490-8096-f011c3f09f48")
+		)
+		(pin "2"
+			(uuid "42e30a99-3771-4911-8958-01311f6d493e")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
+					(reference "D601")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "RailCommDetector_v1:R")
+		(at 71.12 62.23 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e0b87693-ad1d-403f-a308-670f4ace6fa6")
+		(property "Reference" "R4"
+			(at 73.152 58.166 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1.8R"
+			(at 68.326 61.722 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Radial_Power_L12.0mm_W8.0mm_P5.00mm"
+			(at 71.12 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 71.12 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Through-hole, 2 W or more, 5 %. RailCom sense, KIN to KOUT: D5/D6 clamp it near 0.45 V, so it takes about 0.1 W"
+			(at 71.12 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-PNP300JR-73-1R8"
+			(at 71.12 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 71.12 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "PNP300JR-73-1R8"
+			(at 71.12 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7fc3c77c-9917-451b-8ee6-fcbdfc9feb76")
+		)
+		(pin "2"
+			(uuid "b6d76cfe-0b68-4a85-8c7b-11f17cae11b7")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 161.29 59.69 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e2faee76-02e7-41c8-88c1-95815bf77059")
+		(property "Reference" "#PWR0713"
+			(at 161.29 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 154.686 59.69 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 161.29 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 161.29 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 161.29 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5906,8 +5729,362 @@
 		)
 	)
 	(symbol
+		(lib_id "RailCommDetector_v1:R")
+		(at 180.34 124.46 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e333b8c1-5219-437c-bfc5-65e932a44d48")
+		(property "Reference" "R605"
+			(at 180.213 127.889 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "2.2K"
+			(at 180.213 130.429 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 180.34 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 180.34 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Threshold: the bias current through it puts the reference side 10.3 mV up. Change R602 and R605 together"
+			(at 180.34 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 180.34 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RT0805FRE072K2L"
+			(at 180.34 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RT0805FRE072K2L"
+			(at 180.34 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c1672067-af8e-492f-be7c-749bad890d9c")
+		)
+		(pin "2"
+			(uuid "05e9235f-0944-4175-8dba-f25b431987e5")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
+					(reference "R605")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "RPiPico_CS_alt_v2:D_Schottky_TO277A")
+		(at 63.5 69.85 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ea91a3fd-7da5-4f67-874c-2a4fa2495186")
+		(property "Reference" "D5"
+			(at 60.706 66.802 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SS10P4"
+			(at 58.42 61.976 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:TO-277A"
+			(at 160.96 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/88939/ss10p3.pdf"
+			(at 260.96 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Description" "10 A 40 V Schottky, TO-277A (was S5A)"
+			(at 63.5 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Vishay"
+			(at 760.96 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Manufacturer_Part_Number" "SS10P4-M3/86A"
+			(at 860.96 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "LCSC Part #" "C968538"
+			(at 63.5 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "625-SS10P4-M3"
+			(at 63.5 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0103dd57-ad2a-503f-8844-8a13b62435a8")
+		)
+		(pin "2"
+			(uuid "c57f294f-b189-59a8-b865-88fb95235b6c")
+		)
+		(pin "3"
+			(uuid "327acf19-32f9-5a9f-a9c3-89c3c59aaedc")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
+					(reference "D5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "RailCommDetector_v1:R")
+		(at 152.4 101.6 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f6368fec-6b33-47a7-af98-e31c7abe5d3f")
+		(property "Reference" "R606"
+			(at 147.574 100.076 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "680K"
+			(at 147.574 102.616 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 152.4 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Bias: lifts both comparator inputs about 103 mV above GND"
+			(at 152.4 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 152.4 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RT0805FRE07680KL"
+			(at 152.4 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "603-RT0805FRE07680KL"
+			(at 152.4 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d3f1f158-55fb-4769-8099-e469a87fe447")
+		)
+		(pin "2"
+			(uuid "aa00f7b3-4995-41f2-926e-ac6da4fc79c2")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
+					(reference "R606")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3V3")
-		(at 215.9 160.02 270)
+		(at 152.4 107.95 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5916,9 +6093,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "7a4b18c6-3271-45e8-8c85-6ee4a509a0a4")
-		(property "Reference" "#PWR0714"
-			(at 215.9 160.02 0)
+		(uuid "fa1b1125-d9a3-4d0a-8724-44482358a34d")
+		(property "Reference" "#PWR0704"
+			(at 152.4 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5929,7 +6106,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 223.52 160.02 0)
+			(at 152.4 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5939,7 +6116,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 215.9 160.02 0)
+			(at 152.4 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5950,7 +6127,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 215.9 160.02 0)
+			(at 152.4 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5961,7 +6138,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 215.9 160.02 0)
+			(at 152.4 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5972,135 +6149,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "13309613-b477-42c5-9f91-2f047982f142")
+			(uuid "dc194d52-b887-45c7-9929-5eeb485ee8a2")
 		)
 		(instances
 			(project "RPiPico_CS_int_v2"
 				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "#PWR0714")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "RailCommDetector_v1:C")
-		(at 246.38 160.02 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3fb7b671-58f9-4604-b9dd-8fba251bfc15")
-		(property "Reference" "C604"
-			(at 248.92 158.75 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100nF"
-			(at 248.92 161.29 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 246.38 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 246.38 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "50 V X7R. IC601 bypass"
-			(at 246.38 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
-			(at 246.38 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" "CL21B104KBCNFNC"
-			(at 246.38 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser Part Number" "187-CL21B104KBCNFNC"
-			(at 246.38 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part #" "C49678"
-			(at 246.38 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a03c7e2c-a2b7-43d7-b49a-4a6300027325")
-		)
-		(pin "2"
-			(uuid "5c04845b-8fb8-4323-ad41-6fe339daccc6")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "C604")
+					(reference "#PWR0704")
 					(unit 1)
 				)
 			)
@@ -6108,7 +6162,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 246.38 153.67 0)
+		(at 50.8 99.06 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6119,7 +6173,7 @@
 		(fields_autoplaced yes)
 		(uuid "fe9bfff7-0dd8-46ed-a5b4-925f69ed9c34")
 		(property "Reference" "#PWR0715"
-			(at 246.38 153.67 0)
+			(at 50.8 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6130,7 +6184,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 246.38 148.59 0)
+			(at 50.8 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6140,7 +6194,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 246.38 153.67 0)
+			(at 50.8 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6151,7 +6205,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 246.38 153.67 0)
+			(at 50.8 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6162,7 +6216,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 246.38 153.67 0)
+			(at 50.8 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6181,139 +6235,6 @@
 					(reference "#PWR0715")
 					(unit 1)
 				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 246.38 166.37 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "8d2b78c2-6b59-4c28-aea9-aef9487ae8f5")
-		(property "Reference" "#PWR0716"
-			(at 246.38 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 246.38 170.434 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 246.38 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 246.38 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 246.38 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ad5d6d85-2b22-4f17-9793-d6db3959d424")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "#PWR0716")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(text "RailCom detector, int_v2 (2026-11-13): R4 read at ground level in the cutout.\nIn the cutout the DRV8701E brakes (both low-side FETs on), so KIN sits at GND and R4 carries the RailCom current.\nR601/R604 take KOUT and KIN to U601. R603/R606 (680k) bias both inputs about 103 mV up; the same current through\nR602/R605 (2.2k) puts each reference side 10.3 mV higher. U601 trips at about 10.6 mV across R4 = 5.9 mA\n(S-9.3.2: '0' 24-34 mA, '1' 0.1 mA at most). Each 1k in R602/R605 moves it about 4.8 mV (2.7 mA); change both together.\nOutside the cutout KOUT/KIN reach VM: the LM393B's inputs may go to 36 V whatever its supply, so there is no clamp to\n3.3 V (a Schottky's leakage there, through 22k, would shift the threshold). D601/D602 hold the inputs above -0.3 V.\nU601 unit 1 (RC_DATA) goes low on current from KOUT to KIN; unit 2 (RC_DIR) on current from KIN to KOUT.\nD603 pulls RC_DATA low with RC_DIR, so RC_DATA is low on current either way.\nIC601: RX = RC_DATA OR GP21 (MAIN_ENABLE, low only in the cutout), so RX idles high while the track is driven.\nRC_DIR goes to gp15 (the Gold button's pin, its LED D301 removed; 10k R608 so the button still reads low at boot)\nand TP601. Keep JP334 2-3 and JP335 open: they would put the backlight or the touch interrupt on gp15."
-		(exclude_from_sim no)
-		(at 20.32 175.26 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "eedc67be-89a7-435f-85b9-8ac1d0dd539f")
-	)
-	(wire
-		(pts
-			(xy 228.6 132.08) (xy 236.22 132.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7a36a105-6587-4019-9fbe-af90ad778c31")
-	)
-	(label "RC_DIR"
-		(at 228.6 132.08 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7a700d7a-5f2a-4fb5-9f28-25c2a9342b73")
-	)
-	(global_label "GP15"
-		(shape output)
-		(at 236.22 132.08 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "31cd7b63-16d6-4802-bac8-4291bd0dbed4")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 236.22 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 			)
 		)
 	)

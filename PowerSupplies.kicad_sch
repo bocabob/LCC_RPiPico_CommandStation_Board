@@ -6,8 +6,8 @@
 	(paper "USLetter")
 	(title_block
 		(title "Power Supplies")
-		(date "2026-11-02")
-		(rev "A")
+		(date "2026-11-28")
+		(rev "v2")
 		(comment 2 " (Node Standard 4.1, Rev 25")
 		(comment 3 "One supply: J6 (9-24 V) feeds the track, the logic and LCC injection)")
 	)

@@ -6,176 +6,11 @@
 	(paper "USLetter")
 	(title_block
 		(title "RPiPico_CS_int_v2")
-		(date "2026-11-02")
+		(date "2026-11-28")
 		(rev "v2-A")
 		(company "Bob Gamble")
 	)
 	(lib_symbols
-		(symbol "Device:Polyfuse_Small"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "F"
-				(at -1.905 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Polyfuse_Small"
-				(at 1.905 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 1.27 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Resettable fuse, polymeric positive temperature coefficient, small symbol"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "resettable fuse PTC PPTC polyfuse polyswitch"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "*polyfuse* *PTC*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Polyfuse_Small_0_1"
-				(polyline
-					(pts
-						(xy -1.016 1.27) (xy -1.016 0.762) (xy 1.016 -0.762) (xy 1.016 -1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -0.508 1.27)
-					(end 0.508 -1.27)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 2.54) (xy 0 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "Polyfuse_Small_1_1"
-				(pin passive line
-					(at 0 2.54 270)
-					(length 0.635)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -2.54 90)
-					(length 0.635)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Analog_Switch:TS5A63157DBV"
 			(pin_names
 				(offset 0.127)
@@ -1862,6 +1697,171 @@
 					(at 3.81 0 180)
 					(length 2.54)
 					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:Polyfuse_Small"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "F"
+				(at -1.905 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Polyfuse_Small"
+				(at 1.905 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 1.27 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resettable fuse, polymeric positive temperature coefficient, small symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "resettable fuse PTC PPTC polyfuse polyswitch"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*polyfuse* *PTC*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Polyfuse_Small_0_1"
+				(polyline
+					(pts
+						(xy -1.016 1.27) (xy -1.016 0.762) (xy 1.016 -0.762) (xy 1.016 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -0.508 1.27)
+					(end 0.508 -1.27)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Polyfuse_Small_1_1"
+				(pin passive line
+					(at 0 2.54 270)
+					(length 0.635)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 0.635)
+					(name ""
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5020,6 +5020,17 @@
 		)
 		(uuid "6c48c296-b4b8-469a-8553-ffcb49a9f41c")
 	)
+	(text "F1/F2: 0ZCG0020AF2C PTC\n200 mA hold, 60 V"
+		(exclude_from_sim no)
+		(at 236.22 37.465 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "a113a6e2-c6b8-40fa-a669-b2e0520dbc96")
+	)
 	(text "BOOSTER COMMON (J1 pin 3) = GND.\nWire it to the other boosters' common terminals.\nSize its copper like the rails (12 A), straight to J6 GND."
 		(exclude_from_sim no)
 		(at 55.88 80.01 0)
@@ -5055,7 +5066,7 @@
 	)
 	(text "DRV8701E + 4x CSD18532Q5B, 8 A continuous,\nchops at ~11.5 A (sheet 3). MAIN_OUT1 -> J1-1;\nKIN -> RailCom detector -> KOUT -> J1-2.\nPull-downs R3/R6/R15 stay on this sheet."
 		(exclude_from_sim no)
-		(at 15.24 55.88 0)
+		(at 14.986 54.864 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5522,6 +5533,16 @@
 	)
 	(wire
 		(pts
+			(xy 246.38 63.5) (xy 247.65 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b3a774b-2e21-4ae3-b630-3a0f099994ee")
+	)
+	(wire
+		(pts
 			(xy 125.73 81.28) (xy 125.73 80.01)
 		)
 		(stroke
@@ -5762,16 +5783,6 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 43.18) (xy 50.8 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "36b685b4-11a0-518c-a05c-703f898725d4")
-	)
-	(wire
-		(pts
 			(xy 147.32 114.3) (xy 154.94 114.3)
 		)
 		(stroke
@@ -5899,16 +5910,6 @@
 			(type default)
 		)
 		(uuid "40a46ad6-3346-47c0-ab2f-73bf949316dd")
-	)
-	(wire
-		(pts
-			(xy 45.72 35.56) (xy 50.8 35.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "426afdc3-3822-5e7f-a1f5-1e79b8fcdc68")
 	)
 	(wire
 		(pts
@@ -6352,6 +6353,16 @@
 	)
 	(wire
 		(pts
+			(xy 246.38 66.04) (xy 247.65 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "73d5006b-cca1-4d4d-9296-79316f4ce2b4")
+	)
+	(wire
+		(pts
 			(xy 222.25 66.04) (xy 231.14 66.04)
 		)
 		(stroke
@@ -6592,16 +6603,6 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 30.48) (xy 50.8 30.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a0af2909-5a34-51d3-a3a1-67c9873e03ba")
-	)
-	(wire
-		(pts
 			(xy 130.81 27.94) (xy 144.78 27.94)
 		)
 		(stroke
@@ -6709,16 +6710,6 @@
 			(type default)
 		)
 		(uuid "b5c9f3df-c7e0-4a73-a156-959d580bb3a2")
-	)
-	(wire
-		(pts
-			(xy 45.72 33.02) (xy 50.8 33.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b63469e9-5cb5-5cdf-afcc-96d607b208a4")
 	)
 	(wire
 		(pts
@@ -6922,6 +6913,16 @@
 	)
 	(wire
 		(pts
+			(xy 238.76 66.04) (xy 241.3 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd4be749-a83c-4f0a-a97c-e969732192c3")
+	)
+	(wire
+		(pts
 			(xy 118.11 182.88) (xy 118.11 180.34)
 		)
 		(stroke
@@ -6949,6 +6950,16 @@
 			(type default)
 		)
 		(uuid "ce70a27c-4e9f-41e0-b0b7-b879e4e4ac89")
+	)
+	(wire
+		(pts
+			(xy 238.76 63.5) (xy 241.3 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf42ec92-59ff-4dae-85b5-b404afb9b722")
 	)
 	(wire
 		(pts
@@ -7342,16 +7353,6 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 40.64) (xy 50.8 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f5615358-2da6-54db-af2d-533ab25fbaad")
-	)
-	(wire
-		(pts
 			(xy 34.29 127) (xy 31.75 127)
 		)
 		(stroke
@@ -7451,7 +7452,7 @@
 		(uuid "07e9cdc2-5b7b-43e5-9fd4-cea3cdd0624c")
 	)
 	(label "MAIN_nSLEEP"
-		(at 50.8 35.56 0)
+		(at 45.72 35.56 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7501,7 +7502,7 @@
 		(uuid "11e3381e-6aa1-4596-9b4c-7bd135653381")
 	)
 	(label "MAIN_CS"
-		(at 50.8 43.18 0)
+		(at 45.72 43.18 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7531,7 +7532,7 @@
 		(uuid "316170aa-04a8-44c9-bd49-9a4d7679fa59")
 	)
 	(label "MAIN_PHASE"
-		(at 50.8 33.02 0)
+		(at 45.72 33.02 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7601,7 +7602,7 @@
 		(uuid "54a29f9f-de15-45d1-ae05-4d3692ceefc6")
 	)
 	(label "MAIN_nFAULT"
-		(at 50.8 40.64 0)
+		(at 45.72 40.64 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7611,7 +7612,7 @@
 		(uuid "57c063d9-a24d-5a0b-b77f-b41d07c1dd35")
 	)
 	(label "MAIN_ENABLE"
-		(at 50.8 30.48 0)
+		(at 45.72 30.48 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9435,7 +9436,7 @@
 			)
 		)
 		(property "Description" "50 V X5R, 1206. VM local bulk"
-			(at 131.064 26.416 0)
+			(at 130.302 23.368 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11960,7 +11961,7 @@
 			)
 		)
 		(property "Description" "35 V, 8 x 10.5 mm SMD. VM bulk"
-			(at 167.64 162.052 0)
+			(at 157.988 155.194 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12957,7 +12958,7 @@
 			)
 		)
 		(property "Description" "35 V, 8 x 10.5 mm SMD. VM bulk"
-			(at 179.578 162.052 0)
+			(at 184.658 165.608 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13335,7 +13336,7 @@
 			)
 		)
 		(property "Description" "16 V X5R. +3V3 bulk"
-			(at 218.44 158.75 0)
+			(at 218.186 162.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15205,7 +15206,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "9bf6b028-41a2-46c6-b569-965219a7550d")
 		(property "Reference" "R1"
 			(at 138.43 137.1599 0)
@@ -15252,7 +15252,7 @@
 			)
 		)
 		(property "Description" "Q1 gate pull-down; D1 holds the gate within 10 V of VM"
-			(at 135.89 138.43 0)
+			(at 135.89 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15376,7 +15376,7 @@
 			)
 		)
 		(property "Description" "50 V X5R, 1206. VM local bulk"
-			(at 215.9 26.162 0)
+			(at 215.138 23.368 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16060,7 +16060,7 @@
 			)
 		)
 		(property "Description" "50 V X5R, 1206. VM bulk"
-			(at 200.406 162.306 0)
+			(at 195.072 154.94 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16206,6 +16206,141 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:Polyfuse_Small")
+		(at 243.84 63.5 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a3c39fff-0ff2-4430-a28b-07765143c8fd")
+		(property "Reference" "F1"
+			(at 243.84 61.722 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0ZCG0020AF2C"
+			(at 243.84 63.5 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SamacSys_Parts:FUSC4632X70N"
+			(at 243.84 63.5 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/643/0ZCG_Nov2016-1132141.pdf"
+			(at 243.84 63.5 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "PTC, 1812, 200 mA hold / 400 mA trip, 60 V (Bel 0ZCG0020AF2C): ends a held short at the LCC jack before R7/R8 overheat (int_v2, 2026-11-13)"
+			(at 243.84 63.5 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "0.9"
+			(at 243.84 63.5 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "530-0ZCG0020AF2C"
+			(at 243.84 63.5 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Bel"
+			(at 243.84 63.5 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "0ZCG0020AF2C"
+			(at 243.84 63.5 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" ""
+			(at 243.84 63.5 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f4f70b0d-2fba-4b6f-8bdb-5e1457a1d714")
+		)
+		(pin "2"
+			(uuid "90ffb392-0441-4337-ba1a-0395b4f7bbfa")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b"
+					(reference "F1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R_Small")
 		(at 158.75 71.12 270)
 		(unit 1)
@@ -16261,7 +16396,7 @@
 			)
 		)
 		(property "Description" "GP19 (SVC_nFAULT) pull-up: U105's nFAULT is open drain"
-			(at 158.75 71.12 0)
+			(at 185.166 69.088 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16585,7 +16720,7 @@
 			)
 		)
 		(property "Description" "16 V X5R. +3V3 bulk"
-			(at 246.38 158.75 0)
+			(at 246.888 162.306 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18821,7 +18956,7 @@
 			)
 		)
 		(property "Description" "16 V X5R. +3V3 bulk"
-			(at 232.41 158.75 0)
+			(at 232.41 155.194 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18966,6 +19101,141 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:Polyfuse_Small")
+		(at 243.84 66.04 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fa769c84-2d8e-45af-ad5f-2f8c2a3c8734")
+		(property "Reference" "F2"
+			(at 243.84 68.326 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0ZCG0020AF2C"
+			(at 243.84 66.04 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SamacSys_Parts:FUSC4632X70N"
+			(at 243.84 66.04 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/643/0ZCG_Nov2016-1132141.pdf"
+			(at 243.84 66.04 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "PTC, 1812, 200 mA hold / 400 mA trip, 60 V (Bel 0ZCG0020AF2C): ends a held short at the LCC jack before R7/R8 overheat (int_v2, 2026-11-13)"
+			(at 243.84 66.04 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Height" "0.9"
+			(at 243.84 66.04 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "530-0ZCG0020AF2C"
+			(at 243.84 66.04 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Bel"
+			(at 243.84 66.04 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "0ZCG0020AF2C"
+			(at 243.84 66.04 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" ""
+			(at 243.84 66.04 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b95ee768-f47d-41d2-a8a3-506d3db9a8bb")
+		)
+		(pin "2"
+			(uuid "e7802e02-6f23-44b5-94b6-54de35ad6710")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b"
+					(reference "F2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "_my:IOREF")
 		(at 102.87 26.67 0)
 		(unit 1)
@@ -19097,7 +19367,7 @@
 			)
 		)
 		(property "Description" "16 V X5R. +3V3 bulk"
-			(at 260.35 158.75 0)
+			(at 257.048 155.448 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19619,7 +19889,7 @@
 	)
 	(sheet
 		(at 15.24 80.01)
-		(size 30.48 15.24)
+		(size 30.48 12.7)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -19645,7 +19915,7 @@
 			)
 		)
 		(property "Sheetfile" "LCC-Pico-Node_v3-1 - 1206.kicad_sch"
-			(at 15.24 95.8346 0)
+			(at 15.24 93.2946 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19669,325 +19939,4 @@
 		)
 	)
 	(embedded_fonts no)
-	(wire
-		(pts
-			(xy 238.76 63.5) (xy 241.3 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cf42ec92-59ff-4dae-85b5-b404afb9b722")
-	)
-	(wire
-		(pts
-			(xy 246.38 63.5) (xy 247.65 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1b3a774b-2e21-4ae3-b630-3a0f099994ee")
-	)
-	(symbol
-		(lib_id "Device:Polyfuse_Small")
-		(at 243.84 63.5 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a3c39fff-0ff2-4430-a28b-07765143c8fd")
-		(property "Reference" "F1"
-			(at 243.84 61.722 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0ZCG0020AF2C"
-			(at 243.84 63.5 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "SamacSys_Parts:FUSC4632X70N"
-			(at 243.84 63.5 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/643/0ZCG_Nov2016-1132141.pdf"
-			(at 243.84 63.5 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "PTC, 1812, 200 mA hold / 400 mA trip, 60 V (Bel 0ZCG0020AF2C): ends a held short at the LCC jack before R7/R8 overheat (int_v2, 2026-11-13)"
-			(at 243.84 63.5 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Height" "0.9"
-			(at 243.84 63.5 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser Part Number" "530-0ZCG0020AF2C"
-			(at 243.84 63.5 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" "Bel"
-			(at 243.84 63.5 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" "0ZCG0020AF2C"
-			(at 243.84 63.5 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part #" ""
-			(at 243.84 63.5 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f4f70b0d-2fba-4b6f-8bdb-5e1457a1d714")
-		)
-		(pin "2"
-			(uuid "90ffb392-0441-4337-ba1a-0395b4f7bbfa")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b"
-					(reference "F1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 238.76 66.04) (xy 241.3 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cd4be749-a83c-4f0a-a97c-e969732192c3")
-	)
-	(wire
-		(pts
-			(xy 246.38 66.04) (xy 247.65 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "73d5006b-cca1-4d4d-9296-79316f4ce2b4")
-	)
-	(symbol
-		(lib_id "Device:Polyfuse_Small")
-		(at 243.84 66.04 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "fa769c84-2d8e-45af-ad5f-2f8c2a3c8734")
-		(property "Reference" "F2"
-			(at 243.84 68.326 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0ZCG0020AF2C"
-			(at 243.84 66.04 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "SamacSys_Parts:FUSC4632X70N"
-			(at 243.84 66.04 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/643/0ZCG_Nov2016-1132141.pdf"
-			(at 243.84 66.04 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "PTC, 1812, 200 mA hold / 400 mA trip, 60 V (Bel 0ZCG0020AF2C): ends a held short at the LCC jack before R7/R8 overheat (int_v2, 2026-11-13)"
-			(at 243.84 66.04 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Height" "0.9"
-			(at 243.84 66.04 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser Part Number" "530-0ZCG0020AF2C"
-			(at 243.84 66.04 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Name" "Bel"
-			(at 243.84 66.04 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer_Part_Number" "0ZCG0020AF2C"
-			(at 243.84 66.04 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part #" ""
-			(at 243.84 66.04 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b95ee768-f47d-41d2-a8a3-506d3db9a8bb")
-		)
-		(pin "2"
-			(uuid "e7802e02-6f23-44b5-94b6-54de35ad6710")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b"
-					(reference "F2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(text "F1/F2: 0ZCG0020AF2C PTC\n200 mA hold, 60 V"
-		(exclude_from_sim no)
-		(at 236.22 37.465 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "a113a6e2-c6b8-40fa-a669-b2e0520dbc96")
-	)
 )
