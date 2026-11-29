@@ -371,15 +371,11 @@ The two boards' passives:
 | 10nF | 0805 | 16 V, X7R or C0G | 0805N103J160CT | 791-0805N103J160CT | C1710 | C113 C114 C322 | C322 |
 | 22nF | 0805 | 50 V X7R | CL21B223JBANNNC | 187-CL21B223JBANNNC | C1729 | C11 C110 C211 | C211 |
 | 100nF | 0805 | 50 V X7R | CL21B104KBCNFNC | 187-CL21B104KBCNFNC | C49678 | C8 C9 C12 C104 C106 C108 C120 C121 C201 C204 C207 C303 C306 C315 C319 C402 C404 C408 C410 C603 C604 | C120 C201 C204 C207 C303 C306 C309 C315 C319 C402 C404 C501–C504 C507–C509 C603 C604 |
-| 1uF | 0805 | 25 V X7R | GRM219R71E105MA88J | 81-GRM219R71E105MA8J | C28323 | C203 C205 C206 C318 C403 C409 | C203 C205 C206 C318 C403 |
-| 1uF | 1206 | 50 V X7R | CL31B105KBHNNNE | 187-CL31B105KBHNNNE | - | - | C506 |
+| 1uF | 0805 | 25 V X7R | GRM219R71E105MA88J | 81-GRM219R71E105MA8J | C28323 | C203 C205 C206 C318 C403 C409 | C203 C205 C206 C318 C403 C506 |
 | 4.7uF | 0805 | 16 V X5R | CL21A475KAQNNNE | 187-CL21A475KAQNNNE | C1779 | C316 | C316 |
 | 10uF | 0805 | 25 V X5R | CL21A106KAYNNNE | 187-CL21A106KAYNNNE | C15850 | - | C307 C308 |
-| 10uF | 0805 | 50 V X5R | GRM21BR61H106KE43L | 81-GRM21BR61H106KE3L | C440198 | C3 C10 C105 C202 C208 C209 C401 C407 C413 C416 C417 | - |
-| 10uF | 1206 | 50 V X5R | C3216X5R1H106M160AB | 810-C3216X5R1H106M | C13585 | - | C3 C202 C208 C209 C401 |
-| 22uF | 0805 | 25 V X5R | CL21A226MAQNNNE | 187-CL21A226MAQNNNE | C45783 | C4–C7 C304 C305 C311 C312 C405 C406 C411 C412 C414 C415 | - |
-| 22uF | 0805 | 16 V X5R | CL21A226MOQNNNE | 187-CL21A226MOQNNNE | C45783 | - | C4–C7 C304 C305 C311 C312 |
-| 22uF | 1206 | 25 V X5R | CC1206KKX5R8BB226 | 603-CC206KKX5R8BB226 | C12891 | - | C405 C406 |
+| 10uF | 0805 | 50 V X5R | GRM21BR61H106KE43L | 81-GRM21BR61H106KE3L | C440198 | C3 C10 C105 C202 C208 C209 C401 C407 C413 C416 C417 | C3 C202 C208 C209 C401 C416 |
+| 22uF | 0805 | 25 V X5R | CL21A226MAQNNNE | 187-CL21A226MAQNNNE | C45783 | C4–C7 C304 C305 C311 C312 C405 C406 C411 C412 C414 C415 | C4–C7 C304 C305 C311 C312 C405 C406 C414 |
 | 100uF | 8 x 10.5 | 35 V | A768KE107M1VLAE036 | 80-A768KE107M1VLAE36 | C2972719 | C1 C2 | C1 C2 |
 | 220uF | 10 x 10.5 | 50 V, low ESR | A786MW227M1HLAV011 | 80-A786MW227M1HLAV11 | C88818 | C210 | C210 |
 | 470uF | 8 x 10 | 35 V | UCV1V471MNL1GS | 647-UCV1V471MNL1GS | C48935389 | C302 | C302 |
@@ -413,8 +409,8 @@ The two boards' passives:
 
 Inductors and the ferrite: L301 3.3uH (1277AS-H-3R3M=P2, C337905), L401 4.7uH (no part named
 yet: shielded 1210, Isat 3 A or more), L402 10uH (SRN6045TA-100M, CS only), FB401 120R@100MHz.
-FB401 is the 0805 BLM21PG121SN1D (C79382) on this board since 2026-11-28 (below), and still the
-1206 BLM31PG121SN1L (C85841) on the Booster.
+FB401 is the 0805 BLM21PG121SN1D (C79382) on this board since 2026-11-28 (below), and on the
+Booster since 2026-11-29.
 
 **J316 removed: the EEPROM on +3V3 (the user, 2026-11-28, in KiCad).** Node sheet.
 - **Why:**
@@ -478,7 +474,9 @@ any more. These stay larger: the electrolytics, R4, R7/R8, R201, the PTCs, and L
     12 V, rated values. The outputs keep at least the effective capacitance int_v1 has.
 - **The 22 µF 0805 line is 25 V now** (was 16 V, CL21A226MOQNNNE), because C411/C412/C415 sit at up
   to 15 V. C4–C7, C304, C305, C311 and C312 name it too, so the board has one 22 µF part. Your 16 V
-  stock still suits those eight, on 3.3–5 V, for a hand build. Samsung lists CL21A226MAQNNN as not
+  stock still suits those eight, on 3.3–5 V, for a hand build. It does not suit C405, C406 or C414:
+  at 5 V the 16 V part keeps 37 % (Samsung's curve, read 2026-11-29), so three of them would give
+  24.7 µF, under int_v1's 27 µF. Samsung lists CL21A226MAQNNN as not
   recommended for new designs (the replacement is CL21A226MAYNNN, LCSC C602037, Extended); JLCPCB
   has over 4 million of C45783 as a Basic part.
 - **Found on the way, int_v1 the same:** TI asks for at least 10 µF of effective ceramic at the
@@ -503,8 +501,11 @@ any more. These stay larger: the electrolytics, R4, R7/R8, R201, the PTCs, and L
   come in unplaced:
   - C416 and C417 against U401's and U402's pins 1–2, beside C401/C402 and C407/C408;
   - C414 with C405/C406, and C415 with C411/C412, before D401.
-- **The Booster** has the same 1206 parts (C3, C202, C208, C209, C401, C405, C406, FB401, and C506 for
-  its timing). They can go through the same pass in its own folder.
+
+  Then rerun `silkscreenvalues.py` for the new parts' values.
+- **The Booster** went through the same pass on 2026-11-29 (its README). Its C414 and C416 were
+  added as here. C506, its watchdog's timing capacitor, joined the 1 µF 0805 line: at 3.3 V an X7R
+  rated 25 V or more changes only about 1 %.
 
 ## Planned for v2
 
