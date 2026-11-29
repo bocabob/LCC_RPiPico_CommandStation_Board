@@ -24,7 +24,8 @@ in its `BoardSettings.h` (written 2026-11-13, not tried on hardware).
   - the repeater's PTCs F1/F2 (2026-11-13);
   - part consolidation and one value format (2026-11-14);
   - Y301's Mouser number (2026-11-21);
-  - J316 removed, the EEPROM on +3V3 (2026-11-28, by you in KiCad, with the sheets tidied).
+  - J316 removed, the EEPROM on +3V3 (2026-11-28, by you in KiCad, with the sheets tidied);
+  - the last 1206 capacitors and FB401 to 0805, with C414–C417 added (2026-11-28).
 - **The PCB is still int_v1's as copied:** none of these has gone through Update PCB from Schematic,
   and the layout is yours. Each item's "In KiCad" line says what the update brings.
 - **int_v1's bring-up** passed 2026-11-24, the layout run last
@@ -124,14 +125,11 @@ the numbers.
 resistor, capacitor and LED went to 0805 (62 parts), unless a larger part is needed to meet a
 specification. The netlist is unchanged but for footprints and part fields, values included, and so
 is ERC.
-- **Larger on purpose:**
+- **Larger on purpose** (the capacitors and FB401 that were in this list went to 0805 on 2026-11-28,
+  below):
 
   | Parts | Size | Why |
   |---|---|---|
-  | C3, C10, C105, C202, C208, C209 | 1206, 10 µF 50 V | On VM, up to 24 V. DC bias leaves an 0805 much less of its capacitance |
-  | C401, C407 | 1206, 10 µF 50 V | U401's and U402's inputs, on VM, for the same reason |
-  | C405, C406, C411, C412, C413 | 1206 | The regulators' output capacitance, at 5 V and 12–15 V, which their stability was worked out on |
-  | FB401 | 1206 ferrite | Rated 3 A |
   | L301, L401 | 1210 | Power inductors, about 3 A |
   | R7, R8 | 2512, 1 W | The repeater's series resistors (Phase 8) |
   | R201 | 2512, 3 W | The main track's current sense |
@@ -377,9 +375,11 @@ The two boards' passives:
 | 1uF | 1206 | 50 V X7R | CL31B105KBHNNNE | 187-CL31B105KBHNNNE | - | - | C506 |
 | 4.7uF | 0805 | 16 V X5R | CL21A475KAQNNNE | 187-CL21A475KAQNNNE | C1779 | C316 | C316 |
 | 10uF | 0805 | 25 V X5R | CL21A106KAYNNNE | 187-CL21A106KAYNNNE | C15850 | - | C307 C308 |
-| 10uF | 1206 | 50 V X5R | C3216X5R1H106M160AB | 810-C3216X5R1H106M | C13585 | C3 C10 C105 C202 C208 C209 C401 C407 C413 | C3 C202 C208 C209 C401 |
-| 22uF | 0805 | 16 V X5R | CL21A226MOQNNNE | 187-CL21A226MOQNNNE | C45783 | C4–C7 C304 C305 C311 C312 | C4–C7 C304 C305 C311 C312 |
-| 22uF | 1206 | 25 V X5R | CC1206KKX5R8BB226 | 603-CC206KKX5R8BB226 | C12891 | C405 C406 C411 C412 | C405 C406 |
+| 10uF | 0805 | 50 V X5R | GRM21BR61H106KE43L | 81-GRM21BR61H106KE3L | C440198 | C3 C10 C105 C202 C208 C209 C401 C407 C413 C416 C417 | - |
+| 10uF | 1206 | 50 V X5R | C3216X5R1H106M160AB | 810-C3216X5R1H106M | C13585 | - | C3 C202 C208 C209 C401 |
+| 22uF | 0805 | 25 V X5R | CL21A226MAQNNNE | 187-CL21A226MAQNNNE | C45783 | C4–C7 C304 C305 C311 C312 C405 C406 C411 C412 C414 C415 | - |
+| 22uF | 0805 | 16 V X5R | CL21A226MOQNNNE | 187-CL21A226MOQNNNE | C45783 | - | C4–C7 C304 C305 C311 C312 |
+| 22uF | 1206 | 25 V X5R | CC1206KKX5R8BB226 | 603-CC206KKX5R8BB226 | C12891 | - | C405 C406 |
 | 100uF | 8 x 10.5 | 35 V | A768KE107M1VLAE036 | 80-A768KE107M1VLAE36 | C2972719 | C1 C2 | C1 C2 |
 | 220uF | 10 x 10.5 | 50 V, low ESR | A786MW227M1HLAV011 | 80-A786MW227M1HLAV11 | C88818 | C210 | C210 |
 | 470uF | 8 x 10 | 35 V | UCV1V471MNL1GS | 647-UCV1V471MNL1GS | C48935389 | C302 | C302 |
@@ -412,8 +412,9 @@ The two boards' passives:
 | 680K | 0805 | RT0805FRE07680KL | 603-RT0805FRE07680KL | - | R603 R606 | R603 R606 |
 
 Inductors and the ferrite: L301 3.3uH (1277AS-H-3R3M=P2, C337905), L401 4.7uH (no part named
-yet: shielded 1210, Isat 3 A or more), L402 10uH (SRN6045TA-100M, CS only), FB401 120R@100MHz
-(BLM31PG121SN1L).
+yet: shielded 1210, Isat 3 A or more), L402 10uH (SRN6045TA-100M, CS only), FB401 120R@100MHz.
+FB401 is the 0805 BLM21PG121SN1D (C79382) on this board since 2026-11-28 (below), and still the
+1206 BLM31PG121SN1L (C85841) on the Booster.
 
 **J316 removed: the EEPROM on +3V3 (the user, 2026-11-28, in KiCad).** Node sheet.
 - **Why:**
@@ -439,6 +440,71 @@ yet: shielded 1210, Isat 3 A or more), L402 10uH (SRN6045TA-100M, CS only), FB40
 - **In KiCad:** Update PCB from Schematic. J316's footprint goes, and the EEPROM side's tracks
   become +3V3. The stubs that ran to J316's pads are left to clean up. A v2 build has no J316 to
   bridge.
+
+**The last 1206 capacitors and FB401 to 0805, with C414–C417 added (the user, 2026-11-28, by script;
+git is the backup).** For JLCPCB's assembly, as many 0805 parts as possible. No resistor was 1206
+any more. These stay larger: the electrolytics, R4, R7/R8, R201, the PTCs, and L301/L401/L402.
+- **What was in the way: DC bias.** These capacitors sit on 5–24 V, where an X5R keeps little of its
+  value. The makers' measured curves (Samsung's and Murata's product pages, read 2026-11-28):
+
+  | Part | 5 V | 12 V | 14.5 V | 24 V |
+  |---|---|---|---|---|
+  | 10 µF 50 V 1206, Samsung CL31A106KBHNNN (C13585) | 73 % | 34 % | about 27 % | 13.5 % |
+  | 10 µF 50 V 0805, Murata GRM21BR61H106KE43 (C440198) | 64 % | 26 % | about 21 % | 12.4 % |
+  | 22 µF 25 V 1206, Samsung CL31A226KAHNNN (C12891) | 62 % | 26 % | about 20 % | - |
+  | 22 µF 25 V 0805, Samsung CL21A226MAQNNN (C45783) | 49 % | 19 % | about 14 % | - |
+
+  - On VM at 24 V the 1206 buys almost nothing: 1.35 µF against 1.24 µF.
+  - The 22 µF outputs lose about a quarter in 0805, so each regulator output gets a third 0805.
+- **JLCPCB:** C13585 and C12891, the 1206 parts, are Basic, and so are their replacements C440198 and
+  C45783, so the assembly fees do not change. FB401 is Extended either way: the 1206 is C85841, the
+  0805 C79382.
+- **The changes:**
+
+  | Parts | Was (1206) | Now (0805) | Effective, was → now |
+  |---|---|---|---|
+  | C3, C10, C105 (DRV8874s' VM), C202, C208, C209 (DRV8701E's bridge) | 10 µF 50 V | 10 µF 50 V, GRM21BR61H106KE43L | 1.35 → 1.24 µF each at 24 V |
+  | C413 (INJ_OUT) | 10 µF 50 V | the same | 2.7 → 2.1 µF at 14.5 V |
+  | C401 + **C416** (U401's input), C407 + **C417** (U402's input) | 10 µF 50 V, one each | the same, two each | 1.35 → 2.5 µF at 24 V |
+  | C405, C406 + **C414** (+5V) | 22 µF 25 V, two | 22 µF 25 V, CL21A226MAQNNNE, three | 27 → 32 µF |
+  | C411, C412 + **C415** (12–15 V, before D401) | 22 µF 25 V, two | the same, three | 9.0 → 9.5 µF at 14.5 V |
+  | FB401 | BLM31PG121SN1L: 120 Ω, 3.5 A, 20 mΩ | BLM21PG121SN1D: 120 Ω, 3 A, 30 mΩ | - |
+
+- **Why it is safe:**
+  - The DRV8701 and DRV8874 datasheets ask for 0.1 µF ceramic at VM plus VM-rated bulk, and the
+    DRV8874's says the bulk can be ceramic or electrolytic. C1/C2 and C210 are that bulk, so the
+    10 µF ceramics at the drivers are extra local capacitance.
+  - The LMR33630's compensation is set for its component table: 2 × 22 µF at 5 V and 4 × 10 µF at
+    12 V, rated values. The outputs keep at least the effective capacitance int_v1 has.
+- **The 22 µF 0805 line is 25 V now** (was 16 V, CL21A226MOQNNNE), because C411/C412/C415 sit at up
+  to 15 V. C4–C7, C304, C305, C311 and C312 name it too, so the board has one 22 µF part. Your 16 V
+  stock still suits those eight, on 3.3–5 V, for a hand build. Samsung lists CL21A226MAQNNN as not
+  recommended for new designs (the replacement is CL21A226MAYNNN, LCSC C602037, Extended); JLCPCB
+  has over 4 million of C45783 as a Basic part.
+- **Found on the way, int_v1 the same:** TI asks for at least 10 µF of effective ceramic at the
+  LMR33630's input, and a 220 nF high-frequency bypass. At 24 V int_v1 has about 1.35 µF and 100 nF
+  (C402/C408). It ran at 24 V without trouble (`int_v1_bringup.md` B9). C416/C417 double the ceramic;
+  reaching 10 µF at 24 V would take about eight 0805s.
+- **On the sheet (Power Supplies):** each new capacitor is drawn beside its partners with its own GND
+  symbol (#PWR0529–#PWR0532). The regulator capacitors are now 11.43 mm apart, so every label
+  clears the next part. C402/C408 moved 7.62 mm right, C412 2.54 mm left, and D401 2.54 mm right;
+  C414 sits on the +5V rail past the +5V symbol.
+- **Checked (against the commit before):**
+  - Netlist: 215 parts, 163 nets. The only connection changes are the four new parts: C414 on
+    +5V, C415 on Net-(D401-A), C416 on VINPUT and C417 on VM, each to GND.
+  - Part fields: every changed part names its line's footprint, maker, part number, Mouser number
+    and LCSC number, and the descriptions lost ", 1206" (the 22 µF ones say 25 V).
+  - ERC: the same 125 entries. Two `multiple_net_names` warnings name another member of the same
+    net (#PWR0125 for #PWR020, GP14 for T_RST).
+- **Not looked up:** the Mouser numbers 81-GRM21BR61H106KE3L and 81-BLM21PG121SN1D (Murata's
+  pattern) and 187-CL21A226MAQNNNE (Samsung's; with the part NRND, Mouser may not stock it). JLCPCB
+  is the build, so they matter only for a hand build.
+- **In KiCad:** Update PCB from Schematic. The 1206 footprints become 0805 in place, and C414–C417
+  come in unplaced:
+  - C416 and C417 against U401's and U402's pins 1–2, beside C401/C402 and C407/C408;
+  - C414 with C405/C406, and C415 with C411/C412, before D401.
+- **The Booster** has the same 1206 parts (C3, C202, C208, C209, C401, C405, C406, FB401, and C506 for
+  its timing). They can go through the same pass in its own folder.
 
 ## Planned for v2
 

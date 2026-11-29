@@ -1846,7 +1846,7 @@
 		(uuid "0459b814-6262-4b5c-b64f-abe0240992b1")
 	)
 	(junction
-		(at 66.04 60.96)
+		(at 73.66 60.96)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "0aa9abce-ee58-493e-94b9-fde61773414a")
@@ -1894,7 +1894,7 @@
 		(uuid "735a90ed-8d77-4813-b4d6-a95ecb71fd5d")
 	)
 	(junction
-		(at 151.13 129.54)
+		(at 148.59 129.54)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "738b3add-d9d9-4704-860b-aeaa9e47c045")
@@ -1930,7 +1930,7 @@
 		(uuid "a77602a5-966b-446a-bbb5-e1a5d93482a7")
 	)
 	(junction
-		(at 66.04 127)
+		(at 73.66 127)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b7e771f3-ec55-4945-9fc5-36e5060839d4")
@@ -2001,7 +2001,7 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 129.54) (xy 151.13 129.54)
+			(xy 137.16 129.54) (xy 148.59 129.54)
 		)
 		(stroke
 			(width 0)
@@ -2021,7 +2021,7 @@
 	)
 	(wire
 		(pts
-			(xy 66.04 127) (xy 86.36 127)
+			(xy 73.66 127) (xy 86.36 127)
 		)
 		(stroke
 			(width 0)
@@ -2071,7 +2071,7 @@
 	)
 	(wire
 		(pts
-			(xy 66.04 60.96) (xy 86.36 60.96)
+			(xy 73.66 60.96) (xy 86.36 60.96)
 		)
 		(stroke
 			(width 0)
@@ -2161,7 +2161,7 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 60.96) (xy 66.04 60.96)
+			(xy 50.8 60.96) (xy 62.23 60.96)
 		)
 		(stroke
 			(width 0)
@@ -2351,7 +2351,7 @@
 	)
 	(wire
 		(pts
-			(xy 151.13 137.16) (xy 151.13 139.7)
+			(xy 148.59 137.16) (xy 148.59 139.7)
 		)
 		(stroke
 			(width 0)
@@ -2401,7 +2401,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 129.54) (xy 173.99 129.54)
+			(xy 170.18 129.54) (xy 173.99 129.54)
 		)
 		(stroke
 			(width 0)
@@ -2471,7 +2471,7 @@
 	)
 	(wire
 		(pts
-			(xy 66.04 68.58) (xy 66.04 71.12)
+			(xy 73.66 68.58) (xy 73.66 71.12)
 		)
 		(stroke
 			(width 0)
@@ -2541,7 +2541,7 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 127) (xy 66.04 127)
+			(xy 50.8 127) (xy 62.23 127)
 		)
 		(stroke
 			(width 0)
@@ -2551,7 +2551,7 @@
 	)
 	(wire
 		(pts
-			(xy 66.04 134.62) (xy 66.04 137.16)
+			(xy 73.66 134.62) (xy 73.66 137.16)
 		)
 		(stroke
 			(width 0)
@@ -2561,7 +2561,7 @@
 	)
 	(wire
 		(pts
-			(xy 151.13 129.54) (xy 160.02 129.54)
+			(xy 148.59 129.54) (xy 160.02 129.54)
 		)
 		(stroke
 			(width 0)
@@ -2685,6 +2685,110 @@
 			)
 		)
 	)
+	(wire
+		(pts
+			(xy 62.23 60.96) (xy 73.66 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9deb7227-773d-4448-ac88-7f6b49b315ef")
+	)
+	(junction
+		(at 62.23 60.96)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "eac3ff68-9f63-4716-8eda-ec7119258223")
+	)
+	(wire
+		(pts
+			(xy 62.23 68.58) (xy 62.23 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c276c1b3-2204-4158-9be2-edab1e4f254b")
+	)
+	(wire
+		(pts
+			(xy 62.23 127) (xy 73.66 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c5b1bc66-9a05-448a-bc9c-d310a943eac4")
+	)
+	(junction
+		(at 62.23 127)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "405d9ec4-db39-42d4-b348-53602562fade")
+	)
+	(wire
+		(pts
+			(xy 62.23 134.62) (xy 62.23 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "92c3713a-ded1-46c5-82fb-28c811734921")
+	)
+	(wire
+		(pts
+			(xy 173.99 63.5) (xy 177.8 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aa9853c9-9463-4cd3-8636-3baa561ba3f6")
+	)
+	(junction
+		(at 173.99 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bff46ec9-9b96-4d23-bb9a-054e39910c0f")
+	)
+	(wire
+		(pts
+			(xy 177.8 71.12) (xy 177.8 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c3494d6-a0a3-432a-a6fa-7fe10a14bda4")
+	)
+	(wire
+		(pts
+			(xy 160.02 129.54) (xy 162.56 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "63a3865c-a813-400f-975b-9b450a63d6eb")
+	)
+	(junction
+		(at 160.02 129.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e5282beb-acdd-4deb-85b3-eed03ce99e68")
+	)
+	(wire
+		(pts
+			(xy 160.02 137.16) (xy 160.02 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4fd50b5e-a828-4d5d-ac4f-eb31a1131657")
+	)
 	(symbol
 		(lib_id "power:GND")
 		(at 50.8 71.12 0)
@@ -2757,6 +2861,83 @@
 			(project "RPiPico_CS_int_v2"
 				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/37cdaf26-fca8-4116-81d9-2afd7cc34389"
 					(reference "#PWR0512")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 62.23 71.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8faccc46-9c0b-44de-9f35-ee316d38492d")
+		(property "Reference" "#PWR0529"
+			(at 62.23 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 62.23 74.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 62.23 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 62.23 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 62.23 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b7293049-ba4d-44ce-8b31-0e7767f58531")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/37cdaf26-fca8-4116-81d9-2afd7cc34389"
+					(reference "#PWR0529")
 					(unit 1)
 				)
 			)
@@ -3106,7 +3287,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 137.16 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -3128,7 +3309,7 @@
 				)
 			)
 		)
-		(property "Description" "25 V X5R, 1206. U402 output (12-15 V)"
+		(property "Description" "25 V X5R. U402 output (12-15 V)"
 			(at 137.16 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -3139,7 +3320,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "YAGEO"
+		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
 			(at 137.16 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -3150,7 +3331,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "CC1206KKX5R8BB226"
+		(property "Manufacturer_Part_Number" "CL21A226MAQNNNE"
 			(at 137.16 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -3161,7 +3342,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-CC206KKX5R8BB226"
+		(property "Mouser Part Number" "187-CL21A226MAQNNNE"
 			(at 137.16 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -3172,7 +3353,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C12891"
+		(property "LCSC Part #" "C45783"
 			(at 137.16 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -3308,7 +3489,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 163.83 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -3330,7 +3511,7 @@
 				)
 			)
 		)
-		(property "Description" "25 V X5R, 1206. U401 5 V output"
+		(property "Description" "25 V X5R. U401 5 V output"
 			(at 163.83 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -3341,7 +3522,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "YAGEO"
+		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
 			(at 163.83 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -3352,7 +3533,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "CC1206KKX5R8BB226"
+		(property "Manufacturer_Part_Number" "CL21A226MAQNNNE"
 			(at 163.83 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -3363,7 +3544,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-CC206KKX5R8BB226"
+		(property "Mouser Part Number" "187-CL21A226MAQNNNE"
 			(at 163.83 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -3374,7 +3555,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C12891"
+		(property "LCSC Part #" "C45783"
 			(at 163.83 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -3395,6 +3576,131 @@
 			(project "RPiPico_CS_int_v2"
 				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/37cdaf26-fca8-4116-81d9-2afd7cc34389"
 					(reference "C406")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 177.8 67.31 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e6d02a1b-7f7d-40eb-8637-dbfbc4f1ae17")
+		(property "Reference" "C414"
+			(at 180.34 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "22uF"
+			(at 180.34 68.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 177.8 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "25 V X5R. U401 5 V output"
+			(at 177.8 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
+			(at 177.8 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "CL21A226MAQNNNE"
+			(at 177.8 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL21A226MAQNNNE"
+			(at 177.8 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C45783"
+			(at 177.8 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "02fd5f16-a6a6-4298-8c04-078034c1f6b2")
+		)
+		(pin "2"
+			(uuid "dd023219-9bdd-403f-bf38-3a6afca663f3")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/37cdaf26-fca8-4116-81d9-2afd7cc34389"
+					(reference "C414")
 					(unit 1)
 				)
 			)
@@ -3602,6 +3908,83 @@
 	)
 	(symbol
 		(lib_id "power:GND")
+		(at 177.8 73.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fcf40d61-09c7-44ca-95a0-8310ef295468")
+		(property "Reference" "#PWR0531"
+			(at 177.8 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 177.8 77.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 177.8 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 177.8 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a49390b7-1e39-441b-b410-3c420ad32e6a")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/37cdaf26-fca8-4116-81d9-2afd7cc34389"
+					(reference "#PWR0531")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
 		(at 50.8 137.16 0)
 		(unit 1)
 		(body_style 1)
@@ -3672,6 +4055,83 @@
 			(project "RPiPico_CS_int_v2"
 				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/37cdaf26-fca8-4116-81d9-2afd7cc34389"
 					(reference "#PWR0520")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 62.23 137.16 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0e381ad1-3791-4639-b4ce-9631ed69fa9a")
+		(property "Reference" "#PWR0530"
+			(at 62.23 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 62.23 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 62.23 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 62.23 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 62.23 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "77245b88-64fe-4616-aba0-0d4574cd09c6")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/37cdaf26-fca8-4116-81d9-2afd7cc34389"
+					(reference "#PWR0530")
 					(unit 1)
 				)
 			)
@@ -3802,7 +4262,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 66.04 130.81 0)
+		(at 73.66 130.81 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3812,7 +4272,7 @@
 		(dnp no)
 		(uuid "413f3d63-4a34-40cf-ab5e-e3945bd71e63")
 		(property "Reference" "C408"
-			(at 68.58 129.54 0)
+			(at 76.2 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3823,7 +4283,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 68.58 132.08 0)
+			(at 76.2 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3834,7 +4294,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 66.04 130.81 0)
+			(at 73.66 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3845,7 +4305,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 66.04 130.81 0)
+			(at 73.66 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3856,7 +4316,7 @@
 			)
 		)
 		(property "Description" "50 V X7R. U402 input bypass"
-			(at 66.04 130.81 0)
+			(at 73.66 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3867,7 +4327,7 @@
 			)
 		)
 		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
-			(at 66.04 130.81 0)
+			(at 73.66 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3878,7 +4338,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "CL21B104KBCNFNC"
-			(at 66.04 130.81 0)
+			(at 73.66 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3889,7 +4349,7 @@
 			)
 		)
 		(property "Mouser Part Number" "187-CL21B104KBCNFNC"
-			(at 66.04 130.81 0)
+			(at 73.66 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3900,7 +4360,7 @@
 			)
 		)
 		(property "LCSC Part #" "C49678"
-			(at 66.04 130.81 0)
+			(at 73.66 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3956,7 +4416,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_1206_3216Metric"
+		(property "Footprint" "Inductor_SMD:L_0805_2012Metric"
 			(at 40.64 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -3978,7 +4438,7 @@
 				)
 			)
 		)
-		(property "Description" "1206 ferrite bead, 3 A or more, about 120-600 ohm at 100 MHz"
+		(property "Description" "Ferrite bead, 3 A or more, about 120-600 ohm at 100 MHz"
 			(at 40.64 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -4000,7 +4460,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "BLM31PG121SN1L"
+		(property "Manufacturer_Part_Number" "BLM21PG121SN1D"
 			(at 40.64 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -4011,7 +4471,18 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "81-BLM31PG121SN1L"
+		(property "Mouser Part Number" "81-BLM21PG121SN1D"
+			(at 40.64 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C79382"
 			(at 40.64 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -4070,7 +4541,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 173.99 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -4092,7 +4563,7 @@
 				)
 			)
 		)
-		(property "Description" "50 V X5R, 1206. INJ_OUT bulk, after D401"
+		(property "Description" "50 V X5R. INJ_OUT bulk, after D401"
 			(at 173.99 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -4103,7 +4574,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "TDK"
+		(property "Manufacturer_Name" "Murata"
 			(at 173.99 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -4114,7 +4585,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "C3216X5R1H106M160AB"
+		(property "Manufacturer_Part_Number" "GRM21BR61H106KE43L"
 			(at 173.99 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -4125,7 +4596,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "810-C3216X5R1H106M"
+		(property "Mouser Part Number" "81-GRM21BR61H106KE3L"
 			(at 173.99 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -4136,7 +4607,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C13585"
+		(property "LCSC Part #" "C440198"
 			(at 173.99 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -4164,7 +4635,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 151.13 139.7 0)
+		(at 148.59 139.7 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4174,7 +4645,7 @@
 		(dnp no)
 		(uuid "569fdb50-aade-46ac-a3a2-be979507f18e")
 		(property "Reference" "#PWR0525"
-			(at 151.13 139.7 0)
+			(at 148.59 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4185,7 +4656,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 151.13 143.51 0)
+			(at 148.59 143.51 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4195,7 +4666,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 151.13 139.7 0)
+			(at 148.59 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4206,7 +4677,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 151.13 139.7 0)
+			(at 148.59 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4217,7 +4688,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 151.13 139.7 0)
+			(at 148.59 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4234,6 +4705,83 @@
 			(project "RPiPico_CS_int_v2"
 				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/37cdaf26-fca8-4116-81d9-2afd7cc34389"
 					(reference "#PWR0525")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 160.02 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "64aaf4af-f35f-4a2c-ac22-b32eb1c061fa")
+		(property "Reference" "#PWR0532"
+			(at 160.02 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 160.02 143.51 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 160.02 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 160.02 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4733cf8a-b07d-4b85-95ae-eec4a39db540")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/37cdaf26-fca8-4116-81d9-2afd7cc34389"
+					(reference "#PWR0532")
 					(unit 1)
 				)
 			)
@@ -4272,7 +4820,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 50.8 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -4294,7 +4842,7 @@
 				)
 			)
 		)
-		(property "Description" "50 V X5R, 1206. U402 input, on VM"
+		(property "Description" "50 V X5R. U402 input, on VM"
 			(at 50.8 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -4305,7 +4853,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "TDK"
+		(property "Manufacturer_Name" "Murata"
 			(at 50.8 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -4316,7 +4864,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "C3216X5R1H106M160AB"
+		(property "Manufacturer_Part_Number" "GRM21BR61H106KE43L"
 			(at 50.8 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -4327,7 +4875,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "810-C3216X5R1H106M"
+		(property "Mouser Part Number" "81-GRM21BR61H106KE3L"
 			(at 50.8 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -4338,7 +4886,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C13585"
+		(property "LCSC Part #" "C440198"
 			(at 50.8 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -4359,6 +4907,131 @@
 			(project "RPiPico_CS_int_v2"
 				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/37cdaf26-fca8-4116-81d9-2afd7cc34389"
 					(reference "C407")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 62.23 130.81 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "15f7d978-3056-40e5-bb6f-8b775fc4d1d3")
+		(property "Reference" "C417"
+			(at 64.77 129.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uF"
+			(at 64.77 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 62.23 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 62.23 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "50 V X5R. U402 input, on VM"
+			(at 62.23 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Murata"
+			(at 62.23 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "GRM21BR61H106KE43L"
+			(at 62.23 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "81-GRM21BR61H106KE3L"
+			(at 62.23 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C440198"
+			(at 62.23 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "65844ab0-46c7-477a-99cc-c0894cd38a77")
+		)
+		(pin "2"
+			(uuid "eec76081-901d-4ac3-9bc5-6a78d341ad9b")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/37cdaf26-fca8-4116-81d9-2afd7cc34389"
+					(reference "C417")
 					(unit 1)
 				)
 			)
@@ -4794,7 +5467,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 66.04 137.16 0)
+		(at 73.66 137.16 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4804,7 +5477,7 @@
 		(dnp no)
 		(uuid "7b8ed873-732e-4de3-8cb0-0079266b6cc6")
 		(property "Reference" "#PWR0521"
-			(at 66.04 137.16 0)
+			(at 73.66 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4815,7 +5488,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 66.04 140.97 0)
+			(at 73.66 140.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4825,7 +5498,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 66.04 137.16 0)
+			(at 73.66 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4836,7 +5509,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 66.04 137.16 0)
+			(at 73.66 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4847,7 +5520,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 66.04 137.16 0)
+			(at 73.66 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4871,7 +5544,7 @@
 	)
 	(symbol
 		(lib_id "Device:D_Schottky")
-		(at 163.83 129.54 180)
+		(at 166.37 129.54 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4881,7 +5554,7 @@
 		(dnp no)
 		(uuid "8655e8d2-03d7-4d56-8ac3-88614810b94b")
 		(property "Reference" "D401"
-			(at 163.83 124.46 0)
+			(at 166.37 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4891,7 +5564,7 @@
 			)
 		)
 		(property "Value" "SSA34"
-			(at 163.83 126.24 0)
+			(at 166.37 126.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4901,7 +5574,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 163.83 129.54 0)
+			(at 166.37 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4912,7 +5585,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 163.83 129.54 0)
+			(at 166.37 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4923,7 +5596,7 @@
 			)
 		)
 		(property "Description" "40 V 3 A Schottky, SMA: stops another bus supply back-feeding VM"
-			(at 163.83 129.54 0)
+			(at 166.37 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4934,7 +5607,7 @@
 			)
 		)
 		(property "Manufacturer_Name" "Vishay"
-			(at 163.83 129.54 0)
+			(at 166.37 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4945,7 +5618,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "SSA34-E3/61T"
-			(at 163.83 129.54 0)
+			(at 166.37 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4956,7 +5629,7 @@
 			)
 		)
 		(property "Mouser Part Number" "625-SSA34-E3"
-			(at 163.83 129.54 0)
+			(at 166.37 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4983,7 +5656,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 151.13 133.35 0)
+		(at 148.59 133.35 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4993,7 +5666,7 @@
 		(dnp no)
 		(uuid "8e46aaee-8eb6-491c-b509-403a1e52abf4")
 		(property "Reference" "C412"
-			(at 153.67 132.08 0)
+			(at 151.13 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5004,7 +5677,7 @@
 			)
 		)
 		(property "Value" "22uF"
-			(at 153.67 134.62 0)
+			(at 151.13 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5014,8 +5687,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-			(at 151.13 133.35 0)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 148.59 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5026,7 +5699,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 151.13 133.35 0)
+			(at 148.59 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5036,8 +5709,8 @@
 				)
 			)
 		)
-		(property "Description" "25 V X5R, 1206. U402 output (12-15 V)"
-			(at 151.13 133.35 0)
+		(property "Description" "25 V X5R. U402 output (12-15 V)"
+			(at 148.59 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5047,8 +5720,8 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "YAGEO"
-			(at 151.13 133.35 0)
+		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
+			(at 148.59 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5058,8 +5731,8 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "CC1206KKX5R8BB226"
-			(at 151.13 133.35 0)
+		(property "Manufacturer_Part_Number" "CL21A226MAQNNNE"
+			(at 148.59 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5069,8 +5742,8 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-CC206KKX5R8BB226"
-			(at 151.13 133.35 0)
+		(property "Mouser Part Number" "187-CL21A226MAQNNNE"
+			(at 148.59 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5080,8 +5753,8 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C12891"
-			(at 151.13 133.35 0)
+		(property "LCSC Part #" "C45783"
+			(at 148.59 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5101,6 +5774,131 @@
 			(project "RPiPico_CS_int_v2"
 				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/37cdaf26-fca8-4116-81d9-2afd7cc34389"
 					(reference "C412")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 160.02 133.35 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5d93f5cb-9f79-46fa-9379-3f495b070003")
+		(property "Reference" "C415"
+			(at 162.56 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "22uF"
+			(at 162.56 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 160.02 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "25 V X5R. U402 output (12-15 V)"
+			(at 160.02 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
+			(at 160.02 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "CL21A226MAQNNNE"
+			(at 160.02 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "187-CL21A226MAQNNNE"
+			(at 160.02 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C45783"
+			(at 160.02 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "441f3553-40dc-4e68-ac69-8c9c2ce7e647")
+		)
+		(pin "2"
+			(uuid "958873c4-87c7-4824-841c-58a346754779")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/37cdaf26-fca8-4116-81d9-2afd7cc34389"
+					(reference "C415")
 					(unit 1)
 				)
 			)
@@ -5486,7 +6284,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 149.86 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -5508,7 +6306,7 @@
 				)
 			)
 		)
-		(property "Description" "25 V X5R, 1206. U401 5 V output"
+		(property "Description" "25 V X5R. U401 5 V output"
 			(at 149.86 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -5519,7 +6317,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "YAGEO"
+		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
 			(at 149.86 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -5530,7 +6328,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "CC1206KKX5R8BB226"
+		(property "Manufacturer_Part_Number" "CL21A226MAQNNNE"
 			(at 149.86 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -5541,7 +6339,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-CC206KKX5R8BB226"
+		(property "Mouser Part Number" "187-CL21A226MAQNNNE"
 			(at 149.86 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -5552,7 +6350,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C12891"
+		(property "LCSC Part #" "C45783"
 			(at 149.86 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -5580,7 +6378,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 66.04 64.77 0)
+		(at 73.66 64.77 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5590,7 +6388,7 @@
 		(dnp no)
 		(uuid "a13db0c6-d064-4c09-911a-3e11a8932bd2")
 		(property "Reference" "C402"
-			(at 68.58 63.5 0)
+			(at 76.2 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5601,7 +6399,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 68.58 66.04 0)
+			(at 76.2 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5612,7 +6410,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 66.04 64.77 0)
+			(at 73.66 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5623,7 +6421,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 66.04 64.77 0)
+			(at 73.66 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5634,7 +6432,7 @@
 			)
 		)
 		(property "Description" "50 V X7R. U401 input bypass"
-			(at 66.04 64.77 0)
+			(at 73.66 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5645,7 +6443,7 @@
 			)
 		)
 		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
-			(at 66.04 64.77 0)
+			(at 73.66 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5656,7 +6454,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "CL21B104KBCNFNC"
-			(at 66.04 64.77 0)
+			(at 73.66 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5667,7 +6465,7 @@
 			)
 		)
 		(property "Mouser Part Number" "187-CL21B104KBCNFNC"
-			(at 66.04 64.77 0)
+			(at 73.66 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5678,7 +6476,7 @@
 			)
 		)
 		(property "LCSC Part #" "C49678"
-			(at 66.04 64.77 0)
+			(at 73.66 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5736,7 +6534,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 50.8 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -5758,7 +6556,7 @@
 				)
 			)
 		)
-		(property "Description" "50 V X5R, 1206. U401 input, on VINPUT"
+		(property "Description" "50 V X5R. U401 input, on VINPUT"
 			(at 50.8 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -5769,7 +6567,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "TDK"
+		(property "Manufacturer_Name" "Murata"
 			(at 50.8 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -5780,7 +6578,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "C3216X5R1H106M160AB"
+		(property "Manufacturer_Part_Number" "GRM21BR61H106KE43L"
 			(at 50.8 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -5791,7 +6589,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "810-C3216X5R1H106M"
+		(property "Mouser Part Number" "81-GRM21BR61H106KE3L"
 			(at 50.8 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -5802,7 +6600,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C13585"
+		(property "LCSC Part #" "C440198"
 			(at 50.8 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -5823,6 +6621,131 @@
 			(project "RPiPico_CS_int_v2"
 				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/37cdaf26-fca8-4116-81d9-2afd7cc34389"
 					(reference "C401")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 62.23 64.77 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9212c4a0-226b-47d4-b8ad-da395f75bff0")
+		(property "Reference" "C416"
+			(at 64.77 63.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uF"
+			(at 64.77 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 62.23 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 62.23 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "50 V X5R. U401 input, on VINPUT"
+			(at 62.23 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Murata"
+			(at 62.23 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "GRM21BR61H106KE43L"
+			(at 62.23 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" "81-GRM21BR61H106KE3L"
+			(at 62.23 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C440198"
+			(at 62.23 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "11c0f66c-d098-477f-a710-5fe1a47fc9a3")
+		)
+		(pin "2"
+			(uuid "ff5f5bae-e4ca-4aa2-9389-a534b63b3c01")
+		)
+		(instances
+			(project "RPiPico_CS_int_v2"
+				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/37cdaf26-fca8-4116-81d9-2afd7cc34389"
+					(reference "C416")
 					(unit 1)
 				)
 			)
@@ -6529,7 +7452,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 66.04 71.12 0)
+		(at 73.66 71.12 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6539,7 +7462,7 @@
 		(dnp no)
 		(uuid "dbc8bea9-88c7-4265-8322-9a76b8ed1ae8")
 		(property "Reference" "#PWR0513"
-			(at 66.04 71.12 0)
+			(at 73.66 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6550,7 +7473,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 66.04 74.93 0)
+			(at 73.66 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6560,7 +7483,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 66.04 71.12 0)
+			(at 73.66 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6571,7 +7494,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 66.04 71.12 0)
+			(at 73.66 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6582,7 +7505,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 66.04 71.12 0)
+			(at 73.66 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

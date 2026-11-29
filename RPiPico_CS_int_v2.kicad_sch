@@ -9413,7 +9413,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 130.81 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -9435,7 +9435,7 @@
 				)
 			)
 		)
-		(property "Description" "50 V X5R, 1206. VM local bulk"
+		(property "Description" "50 V X5R. VM local bulk"
 			(at 130.302 23.368 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9445,7 +9445,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C13585"
+		(property "LCSC Part #" "C440198"
 			(at 130.81 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -9456,7 +9456,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "810-C3216X5R1H106M"
+		(property "Mouser Part Number" "81-GRM21BR61H106KE3L"
 			(at 130.81 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -9467,7 +9467,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "TDK"
+		(property "Manufacturer_Name" "Murata"
 			(at 130.81 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -9478,7 +9478,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "C3216X5R1H106M160AB"
+		(property "Manufacturer_Part_Number" "GRM21BR61H106KE43L"
 			(at 130.81 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -13335,7 +13335,7 @@
 				)
 			)
 		)
-		(property "Description" "16 V X5R. +3V3 bulk"
+		(property "Description" "25 V X5R. +3V3 bulk"
 			(at 218.186 162.56 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13356,7 +13356,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "187-CL21A226MOQNNNE"
+		(property "Mouser Part Number" "187-CL21A226MAQNNNE"
 			(at 218.44 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -13378,7 +13378,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "CL21A226MOQNNNE"
+		(property "Manufacturer_Part_Number" "CL21A226MAQNNNE"
 			(at 218.44 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -15353,7 +15353,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 215.9 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -15375,7 +15375,7 @@
 				)
 			)
 		)
-		(property "Description" "50 V X5R, 1206. VM local bulk"
+		(property "Description" "50 V X5R. VM local bulk"
 			(at 215.138 23.368 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15385,7 +15385,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C13585"
+		(property "LCSC Part #" "C440198"
 			(at 215.9 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -15396,7 +15396,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "810-C3216X5R1H106M"
+		(property "Mouser Part Number" "81-GRM21BR61H106KE3L"
 			(at 215.9 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -15407,7 +15407,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "TDK"
+		(property "Manufacturer_Name" "Murata"
 			(at 215.9 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -15418,7 +15418,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "C3216X5R1H106M160AB"
+		(property "Manufacturer_Part_Number" "GRM21BR61H106KE43L"
 			(at 215.9 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -16037,7 +16037,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 193.04 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -16059,7 +16059,7 @@
 				)
 			)
 		)
-		(property "Description" "50 V X5R, 1206. VM bulk"
+		(property "Description" "50 V X5R. VM bulk"
 			(at 195.072 154.94 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16069,7 +16069,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C13585"
+		(property "LCSC Part #" "C440198"
 			(at 193.04 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -16080,7 +16080,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "810-C3216X5R1H106M"
+		(property "Mouser Part Number" "81-GRM21BR61H106KE3L"
 			(at 193.04 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -16091,7 +16091,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "TDK"
+		(property "Manufacturer_Name" "Murata"
 			(at 193.04 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -16102,7 +16102,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "C3216X5R1H106M160AB"
+		(property "Manufacturer_Part_Number" "GRM21BR61H106KE43L"
 			(at 193.04 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -16719,7 +16719,7 @@
 				)
 			)
 		)
-		(property "Description" "16 V X5R. +3V3 bulk"
+		(property "Description" "25 V X5R. +3V3 bulk"
 			(at 246.888 162.306 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16740,7 +16740,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "187-CL21A226MOQNNNE"
+		(property "Mouser Part Number" "187-CL21A226MAQNNNE"
 			(at 246.38 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -16762,7 +16762,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "CL21A226MOQNNNE"
+		(property "Manufacturer_Part_Number" "CL21A226MAQNNNE"
 			(at 246.38 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -18955,7 +18955,7 @@
 				)
 			)
 		)
-		(property "Description" "16 V X5R. +3V3 bulk"
+		(property "Description" "25 V X5R. +3V3 bulk"
 			(at 232.41 155.194 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18976,7 +18976,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "187-CL21A226MOQNNNE"
+		(property "Mouser Part Number" "187-CL21A226MAQNNNE"
 			(at 232.41 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -18998,7 +18998,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "CL21A226MOQNNNE"
+		(property "Manufacturer_Part_Number" "CL21A226MAQNNNE"
 			(at 232.41 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -19366,7 +19366,7 @@
 				)
 			)
 		)
-		(property "Description" "16 V X5R. +3V3 bulk"
+		(property "Description" "25 V X5R. +3V3 bulk"
 			(at 257.048 155.448 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19387,7 +19387,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "187-CL21A226MOQNNNE"
+		(property "Mouser Part Number" "187-CL21A226MAQNNNE"
 			(at 260.35 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -19409,7 +19409,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "CL21A226MOQNNNE"
+		(property "Manufacturer_Part_Number" "CL21A226MAQNNNE"
 			(at 260.35 158.75 0)
 			(hide yes)
 			(show_name no)

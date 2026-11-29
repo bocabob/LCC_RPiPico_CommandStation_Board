@@ -5449,7 +5449,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 229.87 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -5471,7 +5471,7 @@
 				)
 			)
 		)
-		(property "Description" "50 V X5R, 1206. Bridge HF bulk, at Q203/Q204"
+		(property "Description" "50 V X5R. Bridge HF bulk, at Q203/Q204"
 			(at 229.87 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -5482,7 +5482,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "810-C3216X5R1H106M"
+		(property "Mouser Part Number" "81-GRM21BR61H106KE3L"
 			(at 229.87 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -5493,7 +5493,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "TDK"
+		(property "Manufacturer_Name" "Murata"
 			(at 229.87 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -5504,7 +5504,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "C3216X5R1H106M160AB"
+		(property "Manufacturer_Part_Number" "GRM21BR61H106KE43L"
 			(at 229.87 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -5515,7 +5515,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C13585"
+		(property "LCSC Part #" "C440198"
 			(at 229.87 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -7414,7 +7414,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 217.17 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -7436,7 +7436,7 @@
 				)
 			)
 		)
-		(property "Description" "50 V X5R, 1206. Bridge HF bulk, at Q201/Q202"
+		(property "Description" "50 V X5R. Bridge HF bulk, at Q201/Q202"
 			(at 217.17 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -7447,7 +7447,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "810-C3216X5R1H106M"
+		(property "Mouser Part Number" "81-GRM21BR61H106KE3L"
 			(at 217.17 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -7458,7 +7458,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "TDK"
+		(property "Manufacturer_Name" "Murata"
 			(at 217.17 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -7469,7 +7469,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "C3216X5R1H106M160AB"
+		(property "Manufacturer_Part_Number" "GRM21BR61H106KE43L"
 			(at 217.17 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -7480,7 +7480,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C13585"
+		(property "LCSC Part #" "C440198"
 			(at 217.17 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -8202,7 +8202,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 130.81 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -8224,7 +8224,7 @@
 				)
 			)
 		)
-		(property "Description" "50 V X5R, 1206. VM local bulk at U201"
+		(property "Description" "50 V X5R. VM local bulk at U201"
 			(at 130.81 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -8235,7 +8235,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "810-C3216X5R1H106M"
+		(property "Mouser Part Number" "81-GRM21BR61H106KE3L"
 			(at 130.81 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -8246,7 +8246,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "TDK"
+		(property "Manufacturer_Name" "Murata"
 			(at 130.81 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -8257,7 +8257,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "C3216X5R1H106M160AB"
+		(property "Manufacturer_Part_Number" "GRM21BR61H106KE43L"
 			(at 130.81 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -8268,7 +8268,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C13585"
+		(property "LCSC Part #" "C440198"
 			(at 130.81 69.85 0)
 			(hide yes)
 			(show_name no)

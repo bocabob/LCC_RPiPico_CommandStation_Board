@@ -22960,7 +22960,7 @@
 				)
 			)
 		)
-		(property "Description" "16 V X5R. +3V3 bulk"
+		(property "Description" "25 V X5R. +3V3 bulk"
 			(at 71.12 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -22993,7 +22993,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "CL21A226MOQNNNE"
+		(property "Manufacturer_Part_Number" "CL21A226MAQNNNE"
 			(at 71.12 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -23004,7 +23004,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "187-CL21A226MOQNNNE"
+		(property "Mouser Part Number" "187-CL21A226MAQNNNE"
 			(at 71.12 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -25019,7 +25019,7 @@
 				)
 			)
 		)
-		(property "Description" "16 V X5R. +5V bulk"
+		(property "Description" "25 V X5R. +5V bulk"
 			(at 73.66 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -25052,7 +25052,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "CL21A226MOQNNNE"
+		(property "Manufacturer_Part_Number" "CL21A226MAQNNNE"
 			(at 73.66 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -25063,7 +25063,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "187-CL21A226MOQNNNE"
+		(property "Mouser Part Number" "187-CL21A226MAQNNNE"
 			(at 73.66 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -25413,7 +25413,7 @@
 				)
 			)
 		)
-		(property "Description" "16 V X5R. +3V3 bulk"
+		(property "Description" "25 V X5R. +3V3 bulk"
 			(at 66.04 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -25446,7 +25446,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "CL21A226MOQNNNE"
+		(property "Manufacturer_Part_Number" "CL21A226MAQNNNE"
 			(at 66.04 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -25457,7 +25457,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "187-CL21A226MOQNNNE"
+		(property "Mouser Part Number" "187-CL21A226MAQNNNE"
 			(at 66.04 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -26702,7 +26702,7 @@
 				)
 			)
 		)
-		(property "Description" "16 V X5R. IC305 supply"
+		(property "Description" "25 V X5R. IC305 supply"
 			(at 83.82 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -26735,7 +26735,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "CL21A226MOQNNNE"
+		(property "Manufacturer_Part_Number" "CL21A226MAQNNNE"
 			(at 83.82 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -26746,7 +26746,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "187-CL21A226MOQNNNE"
+		(property "Mouser Part Number" "187-CL21A226MAQNNNE"
 			(at 83.82 43.18 0)
 			(hide yes)
 			(show_name no)
