@@ -12,7 +12,7 @@ This is the next spin of `RPiPico_CS_int_v1`, the LCC/DCC command station on one
 The firmware is `LCC_RPiPico_CommandStation`, built with `CS_BOARD_INT_V2` and `CS_TRACK_HW_ALT_V2`
 in its `BoardSettings.h` (written 2026-11-13, not tried on hardware).
 
-**State (2026-11-28): the schematic has changed, the PCB not yet.**
+**State (2026-12-01): the board is redrawn, and every schematic change below is on it.**
 - **The start, 2026-11-13:** a copy of `RPiPico_CS_int_v1` as ordered, from the repo
   `bocabob/RPiPico_CS_int_v1` at commit 780be43, with only the project renamed. The netlist was
   identical to int_v1's (220 parts, 170 nets), and ERC and DRC gave the same results ("Checks as
@@ -25,9 +25,14 @@ in its `BoardSettings.h` (written 2026-11-13, not tried on hardware).
   - part consolidation and one value format (2026-11-14);
   - Y301's Mouser number (2026-11-21);
   - J316 removed, the EEPROM on +3V3 (2026-11-28, by you in KiCad, with the sheets tidied);
-  - the last 1206 capacitors and FB401 to 0805, with C414–C417 added (2026-11-28).
-- **The PCB is still int_v1's as copied:** none of these has gone through Update PCB from Schematic,
-  and the layout is yours. Each item's "In KiCad" line says what the update brings.
+  - the last 1206 capacitors and FB401 to 0805, with C414–C417 added (2026-11-28);
+  - four test points removed (by you in KiCad, with the board);
+  - the parts for JLC's build (2026-11-30 to 12-01): LCSC numbers on every assembled part, Y301 a
+    3225 four-pad crystal with C313/C314 at 18 pF, the buttons' and J311's parts, and the Pico out of
+    the BOM.
+- **The board, redrawn by you (2026-11-29 to 12-01):** 150 × 100 mm, four layers, with the Pico 2 W
+  on headers on the back. Every change above has been through Update PCB from Schematic, the last on
+  2026-12-01, so the older items' "In KiCad" lines are done. The checks are in "Checks now", below.
 - **int_v1's bring-up** passed 2026-11-24, the layout run last
   (`LCC_RPiPico_CommandStation/int_v1_bringup.md`). It ran with the Booster's int_v1 on the layout
   2026-11-26 and 2026-11-28. What it found for this board is in "Planned for v2", below: the
@@ -182,7 +187,8 @@ is ERC.
   - C226851 is on both R112 (24k3) and R113 (15k4): one of them is wrong.
   - Not verified: C113/C114's C575473, C11/C110's C1729, and the Lite-On LEDs' C72043/C72038.
   - Y301 keeps C1985542, the Abracon ABM3 its part number names (18 pF load, as C313/C314 suit).
-    The JLC build used C1986264, which LCSC lists as an NDK NX5032GA with an 8 pF load.
+    The JLC build used C1986264, which LCSC lists as an NDK NX5032GA with an 8 pF load. (Y301 is a
+    3225 crystal since 2026-11-30: "Parts for the JLC build", below.)
   - IC305 (24LC256) has no LCSC number. The JLC build used a ROHM BR24G256F, C90485.
   - C4–C7's part number is the 16 V CL21A226MOQNNNE, while their LCSC part, C45783, is the 25 V one.
 - **Still without an LCSC number (values not on the JLC-built board):**
@@ -364,11 +370,12 @@ The two boards' passives:
 
 | Value | Size | Spec | Part | Mouser | LCSC | CS | Booster |
 |---|---|---|---|---|---|---|---|
-| 22pF | 0805 | 50 V C0G | CL21C220JBANNNC | 187-CL21C220JBANNNC | C1804 | C313 C314 C601 C602 | C313 C314 C601 C602 |
+| 18pF | 0805 | 50 V C0G | CL21C180JBANNNC | 187-CL21C180JBANNNC | C1797 | C313 C314 | - |
+| 22pF | 0805 | 50 V C0G | CL21C220JBANNNC | 187-CL21C220JBANNNC | C1804 | C601 C602 | C313 C314 C601 C602 |
 | 470pF | 0805 | 50 V C0G | CC0805JRNPO9BN471 | - | - | - | C505 |
 | 1nF | 0805 | 50 V C0G | GRM2165C2A102JA01D | 81-GRM2165C2A102JA1D | - | C214 (DNP) | C214 (DNP) |
 | 2.2nF | 0805 | 100 V X7R | 0805B222K101CT | 791-0805B222K101CT | - | C212 C213 (DNP) | C212 C213 (DNP) |
-| 10nF | 0805 | 16 V, X7R or C0G | 0805N103J160CT | 791-0805N103J160CT | C1710 | C113 C114 C322 | C322 |
+| 10nF | 0805 | 16 V, X7R or C0G | 0805N103J160CT | 791-0805N103J160CT | C575473 (C113 C114), C1710 (C322) | C113 C114 C322 | C322 |
 | 22nF | 0805 | 50 V X7R | CL21B223JBANNNC | 187-CL21B223JBANNNC | C1729 | C11 C110 C211 | C211 |
 | 100nF | 0805 | 50 V X7R | CL21B104KBCNFNC | 187-CL21B104KBCNFNC | C49678 | C8 C9 C12 C104 C106 C108 C120 C121 C201 C204 C207 C303 C306 C315 C319 C402 C404 C408 C410 C603 C604 | C120 C201 C204 C207 C303 C306 C309 C315 C319 C402 C404 C501–C504 C507–C509 C603 C604 |
 | 1uF | 0805 | 25 V X7R | GRM219R71E105MA88J | 81-GRM219R71E105MA8J | C28323 | C203 C205 C206 C318 C403 C409 | C203 C205 C206 C318 C403 C506 |
@@ -376,7 +383,7 @@ The two boards' passives:
 | 10uF | 0805 | 25 V X5R | CL21A106KAYNNNE | 187-CL21A106KAYNNNE | C15850 | - | C307 C308 |
 | 10uF | 0805 | 50 V X5R | GRM21BR61H106KE43L | 81-GRM21BR61H106KE3L | C440198 | C3 C10 C105 C202 C208 C209 C401 C407 C413 C416 C417 | C3 C202 C208 C209 C401 C416 |
 | 22uF | 0805 | 25 V X5R | CL21A226MAQNNNE | 187-CL21A226MAQNNNE | C45783 | C4–C7 C304 C305 C311 C312 C405 C406 C411 C412 C414 C415 | C4–C7 C304 C305 C311 C312 C405 C406 C414 |
-| 100uF | 8 x 10.5 | 35 V | A768KE107M1VLAE036 | 80-A768KE107M1VLAE36 | C2972719 | C1 C2 | C1 C2 |
+| 100uF | 8 x 10.5 | 35 V | A768KE107M1VLAE036 | 80-A768KE107M1VLAE36 | C1517679 (C2972719 on the Booster) | C1 C2 | C1 C2 |
 | 220uF | 10 x 10.5 | 50 V, low ESR | A786MW227M1HLAV011 | 80-A786MW227M1HLAV11 | C88818 | C210 | C210 |
 | 470uF | 8 x 10 | 35 V | UCV1V471MNL1GS | 647-UCV1V471MNL1GS | C48935389 | C302 | C302 |
 
@@ -407,8 +414,9 @@ The two boards' passives:
 | 100K | 0805 | RT0805FRE07100KL | 603-RT0805FRE07100KL | - | R120 R401 R403 | R120 R401 |
 | 680K | 0805 | RT0805FRE07680KL | 603-RT0805FRE07680KL | - | R603 R606 | R603 R606 |
 
-Inductors and the ferrite: L301 3.3uH (1277AS-H-3R3M=P2, C337905), L401 4.7uH (no part named
-yet: shielded 1210, Isat 3 A or more), L402 10uH (SRN6045TA-100M, CS only), FB401 120R@100MHz.
+Inductors and the ferrite: L301 3.3uH (1277AS-H-3R3M=P2, C337905), L401 4.7uH (shielded 1210,
+Isat 3 A or more; no hand-build part named yet, JLC's is C5832399 since 2026-11-30), L402 10uH
+(SRN6045TA-100M, C2046332, CS only), FB401 120R@100MHz.
 FB401 is the 0805 BLM21PG121SN1D (C79382) on this board since 2026-11-28 (below), and on the
 Booster since 2026-11-29.
 
@@ -507,6 +515,82 @@ any more. These stay larger: the electrolytics, R4, R7/R8, R201, the PTCs, and L
   added as here. C506, its watchdog's timing capacitor, joined the 1 µF 0805 line: at 3.3 V an X7R
   rated 25 V or more changes only about 1 %.
 
+**The board redrawn (the user, 2026-11-29 to 12-01, in KiCad).**
+- **Outline:** 150 × 100 mm, four layers. GND is poured on all four, and the main track's nets (VM,
+  VTRACK, MAIN_OUT1, KIN, KOUT) have their own pours on all four.
+- **The Pico 2 W on 2.54 mm headers, on the back:** `LCC:RPi_Pico_Headers_RF_Keepout`, made
+  2026-11-29 in the shared LCC library.
+  - The footprint has no castellations, no holes for the USB connector's legs and no SWD end pads
+    (41–43).
+  - It keeps the antenna keep-outs of `LCC:RPi_Pico_SMD_TH_RF_Keepout`.
+  - The Pico is hand-mounted, so its symbol is out of the BOM and the position files ("Parts for the
+    JLC build", below).
+- **Test points removed:** TP202 (KIN), TP203 (MAIN_CS), TP204 (SNSOUT) and TP601 (RC_DIR), from the
+  schematic too. TP201 (MAIN_OUT1), TP205 (VREF) and TP206 (GND) stay.
+- **The silkscreen** has:
+  - the repeater's S-9.1.2 label by J301 ("Planned for v2", below);
+  - "Hot Surface!" by D5/D6;
+  - what each jumper and connector is for.
+- **D5/D6's copper**, measured alike on both boards (each pour's fill, per layer):
+  - KOUT (D5's tab): 323–337 mm², against int_v1's 164, about twice.
+  - KIN (D6's tab): 644–727 mm², against int_v1's GND_ANALOG 1100–1412, about half.
+  - On int_v1, D5 and D6 settled within 3 °C of each other, though D6 had nine times the copper.
+    v2's bring-up repeats B8.
+- **Zone fills** are not in the saved file. The JLCPCB plugin refills them before it plots, and B
+  does it in the editor.
+- **Checked:** "Checks now", below.
+
+**Parts for the JLC build (2026-11-30 to 12-01; by script, with the JLCPCB plugin's assignments by
+you).** Root and node sheets, and `jlcpcb/project.db`.
+- **LCSC numbers:** every part in the BOM has one now, but for the hand-mounted through-hole parts:
+  J6, J303, J312, J401 and R4. So the lists above of parts without one are history.
+  - 176 symbols gained an `LCSC` field, the plugin's, beside the `LCSC Part #` most already had.
+  - The two agree wherever both are set, and both agree with `project.db`.
+- **Numbers corrected to the part each line names** (checked in JLC's parts database):
+
+  | Parts | Was | Now |
+  |---|---|---|
+  | C1, C2 | C2972719 | C1517679, the KEMET A768KE107M1VLAE036 itself |
+  | C113, C114 | C1710 | C575473, the Walsin 0805N103J160CT itself |
+  | J1 | C409115 | C92141, the Phoenix 1757255 itself |
+  | R113 | none | C17466, 15.4K 1 % |
+  | F1, F2 | none | C269125, Brightking SMD1812B020TF-J: 200 mA hold, 400 mA trip, 60 V, 40 A, as the Bel 0ZCG0020AF2C |
+  | L401 | none | C5832399, Changjiang FTC322520S4R7MBCA: 4.7 µH 1210, 3.5 A, 81 mΩ |
+
+- **Y301, a 3225 four-pad crystal** (2026-11-30, for availability).
+  - The ABM3 (C1985542) became the TKD SX32Y040000BF1T001 (C7420757: 40 MHz, 15 pF load, ±10 ppm,
+    about 56,000 in stock).
+  - The symbol is `Device:Crystal_GND24` on `Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm`: pins 1 and 3
+    the crystal, 2 and 4 the case, to GND. It sits where int_v1's crystal sits.
+  - C313/C314 went from 22 pF to 18 pF (CL21C180JBANNNC, C1797) for the 15 pF load.
+  - Any 40 MHz 3225 crystal with a 15 pF load fits; the description names YXC X322540MPB4SI (C9010).
+    The Mouser field is empty.
+- **SW301–SW303** (2026-11-30 and 12-01).
+  - JLC places XKB TS-1187A-B-A-B (C318884, Basic), the part the footprint is drawn for.
+  - The hand-build part is now C&K PTS526SM15SMTR2LFS (611-PTS526SM15SMTR2L, bought 2026-06-30): the
+    same pad centres, internal pairing, 1.6 N and 1.5 mm height.
+  - The fields had named Same Sky's TS11-674, a right-angle through-hole switch that does not fit the
+    footprint.
+- **J311, the display's connector** (2026-12-01).
+  - JLC has none of the GCT FFC3B07-40-T (C6250671), so JLC places XFCN F1001-B-40-25T-R (C501492,
+    Extended, about 5,900 in stock). Both are 1.0 mm pitch, bottom contact, slide lock, 2.5 mm tall.
+  - The footprint is new, `LCC:XFCN_F1001-B-40-25T-R` in the shared LCC library, from LCSC/EasyEDA's
+    land pattern for C501492: pins 0.6 × 2.2 mm, tabs 3.4 × 3.0 mm.
+  - It keeps the GCT footprint's origin and pad names, so the pin row stayed where it was.
+  - The GCT (640-FFC3B07-40-T, as bought for int_v1) fits it, for a hand build or a repair.
+  - The courtyard covers the actuator pulled open.
+  - The plugin places a part at its pads' centre, 0.2 mm from JLC's footprint origin here: check
+    J311 in JLC's placement preview.
+- **JP334's value** is "Backlight", as on the board.
+- **Out of the BOM:**
+  - RPiPico301, from the BOM and the position files, as the plugin's toggle had set the board. So
+    Update PCB from Schematic keeps it out.
+  - The DNP snubbers R210/R211.
+- **Checked** (against the commit before):
+  - Netlist: 211 parts, 163 nets. The only connection changes are the four test points gone, and
+    Y301's pins: 2 and 4 on GND, 3 on OSC2 (2 was).
+  - ERC: 124 entries, the committed 125 less Y301's `lib_symbol_mismatch`.
+
 ## Planned for v2
 
 - Whatever int_v1's bring-up finds.
@@ -516,6 +600,9 @@ any more. These stay larger: the electrolytics, R4, R7/R8, R201, the PTCs, and L
   - its output current: about 200 mA, F1/F2's hold (int_v1 without them: U1's 475 mA);
   - which terminal is A (positive) and which B: pin 5 ALT_H is DCC A, pin 4 ALT_L is DCC B, as TCS
     names them (`command_station_design.md`, "LCC-cable repeater", in LCC_RPiPico_CommandStation).
+
+  **Done** (the user, by 2026-12-01): on the silkscreen by J301, "Full Scale Power Station
+  Interface / about 200 mA, externally powered / LCC pin 5 ALT_H = A, pin 4 ALT_L = B".
 - **D5/D6's heat** (int_v1's bring-up, B8, 2026-11-23). The board ran at 7.76 A for 42 minutes, taped flat
   to a mat in a 25 °C room, with the thermocouple held under a paper-towel wad. Readings:
   - D5 80 °C, D6 77 °C;
@@ -527,8 +614,10 @@ any more. These stay larger: the electrolytics, R4, R7/R8, R201, the PTCs, and L
   - The copper is int_v1's, and alt v2's is the same: KOUT (D5's tab) 164 mm², KIN (D6's tab; int_v1's
     GND_ANALOG) 1553 mm².
   - To weigh in the layout: more KOUT copper at D5's tab, on other layers through vias. KOUT swings with
-    the track, so that copper also adds capacitance there.
+    the track, so that copper also adds capacitance there. v2's layout has about twice int_v1's ("The
+    board redrawn", above).
   - Either way, for the build notes: mount the board on standoffs, with air under it.
+  - A fan header is kept as an option, not planned ("Options for later", below).
 - **The loaded edge at 24 V** (int_v1's bring-up, B9, 2026-11-23/24). R204 is 33K, the slow gate drive
   (alt v2's J201 1-2).
   - With 6 Ω at J1, each edge flips only halfway, then both outputs float. The track rings at about
@@ -547,6 +636,45 @@ any more. These stay larger: the electrolytics, R4, R7/R8, R201, the PTCs, and L
 
 Kept on purpose: F301/F302, the LCC injection PTCs, stay 0ZCG0050AF2C (500 mA hold, the user,
 2026-11-12).
+
+## Options for later
+
+Not planned for v2; kept so they are not lost.
+
+- **A switched 5 V fan header** (the user, 2026-12-01). Only for a board in a closed case near full
+  current: the parts do not need it (D5/D6's heat, above). More copper at D5's tab and the standoffs
+  come first.
+  - **Power:** +5V (U401). A 40 mm 5 V fan draws about 0.05-0.15 A. Check the 5 V budget against the
+    display before adding it. Not the injection supply (the LCC bus's, and 15 V on its 15 V setting),
+    and not VM (12-24 V).
+  - **Switching:** no Pico GPIO is spare. A small N-MOSFET (2N7002 or AO3400) on the fan's low side,
+    its gate on GP22 (MAIN_nSLEEP) with a 100K pull-down, runs the fan only while the main track is
+    on, with no firmware change. A Schottky across the header takes the switch-off spike.
+  - **Noise:** +5V also feeds the Pico through Q301, and the programming track's ACK margin is 3 mA.
+    A ferrite bead and 22 µF at the header; at bring-up, check ACKs with the fan running.
+  - **Connector:** a 2-pin JST PH or XH near a board edge. The fan mounts in the case, blowing across
+    D5/D6 and the FETs.
+  - **With no board change:** a 5 V USB fan from any charger.
+
+## Checks now (2026-12-01)
+
+Run with KiCad 10's `kicad-cli` on a copy, the zones refilled for DRC.
+
+```
+kicad-cli sch erc RPiPico_CS_int_v2.kicad_sch --severity-all
+kicad-cli pcb drc --schematic-parity --refill-zones --severity-all RPiPico_CS_int_v2.kicad_pcb
+```
+
+- **ERC, 124 entries:**
+  - 4 errors, all `label_dangling` on the root sheet: MAIN_CS and MAIN_nFAULT, two each, as copied;
+  - warnings: 78 `lib_symbol_mismatch`, 19 `lib_symbol_issues`, 21 `multiple_net_names`,
+    1 `same_local_global_label` and 1 `pin_to_pin`.
+- **DRC: 5 warnings, nothing unconnected:**
+  - 4 `silk_edge_clearance`: J301/J302's outlines, where the jacks overhang the edge;
+  - 1 `connection_width` in the GND pour, under the board's 0.15 mm minimum.
+- **Parity: 9 warnings, all expected:**
+  - the Pico symbol's SWD pins 41–43, which the header footprint leaves out;
+  - SW301–SW303's pins 3/4, as copied.
 
 ## Checks as copied
 
@@ -576,11 +704,16 @@ kicad-cli pcb drc --schematic-parity --severity-all RPiPico_CS_int_v2.kicad_pcb
 | `LCC-Pico-Node_v3-1 - 1206.kicad_sch` | Page 4, the LCC node (the v3.1 node board, merged in) |
 | `PowerSupplies.kicad_sch` | Page 5, Power Supplies: U401 for 5 V, U402 for LCC injection |
 | `jlcpcb/project.db` | The JLCPCB plugin's part assignments |
+| `jlcpcb/gerber/`, `jlcpcb/production_files/` | The plugin's output, not in git until a board is ordered (as int_v1's) |
 | `silkscreenvalues.py` | Puts R and C values on the silkscreen; run it from the PCB editor's scripting console |
 | `sexp_util.py`, `check_balance.py` | Helpers for editing schematics by script |
 | `v3-1_isolation_and_power_modes.md` | The v3.1 node's notes on LCC grounds, CAN protection and the power select |
 
-Not in this folder, all in int_v1's repo:
+Not in this folder: `LCC:RPi_Pico_Headers_RF_Keepout` and `LCC:XFCN_F1001-B-40-25T-R` are in the
+shared LCC footprint library (`C:\GdriveBG\KiCad\LCC.pretty`, not in git). The board carries its own
+copies.
+
+Also not in this folder, all in int_v1's repo:
 - int_v1's gerbers, production files, schematic PDF and parts-order notes;
 - the display adapter and standalone node projects;
 - the alt v2 BOM;

@@ -2857,12 +2857,6 @@
 		(uuid "1f8ec360-8493-4509-a760-5f98951d960a")
 	)
 	(junction
-		(at 132.08 110.49)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "2331b485-3f8f-462a-9373-8b66822fea8a")
-	)
-	(junction
 		(at 160.02 107.95)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2994,12 +2988,6 @@
 		(color 0 0 0 0)
 		(uuid "eb486240-9183-4f6b-bc33-bc7eda89e97e")
 	)
-	(junction
-		(at 55.88 110.49)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "eb87c6e8-6369-4de9-b389-1f12150c9c4d")
-	)
 	(wire
 		(pts
 			(xy 130.81 72.39) (xy 130.81 74.93)
@@ -3029,16 +3017,6 @@
 			(type default)
 		)
 		(uuid "0467e1ba-422f-40c2-94c1-e36d7ff04d63")
-	)
-	(wire
-		(pts
-			(xy 55.88 107.95) (xy 55.88 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "070105f4-d75a-5293-99e7-ffd032ceb685")
 	)
 	(wire
 		(pts
@@ -3272,17 +3250,7 @@
 	)
 	(wire
 		(pts
-			(xy 132.08 107.95) (xy 132.08 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "353272a6-7e8d-5807-ad93-06fa2d36180f")
-	)
-	(wire
-		(pts
-			(xy 116.84 110.49) (xy 132.08 110.49)
+			(xy 116.84 110.49) (xy 137.16 110.49)
 		)
 		(stroke
 			(width 0)
@@ -3379,16 +3347,6 @@
 			(type default)
 		)
 		(uuid "4a11bc38-a555-416c-b24e-f0ebaf71c98a")
-	)
-	(wire
-		(pts
-			(xy 30.48 90.17) (xy 30.48 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4a4a723b-2868-574e-96ca-17bb25a947eb")
 	)
 	(wire
 		(pts
@@ -3902,7 +3860,7 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 110.49) (xy 58.42 110.49)
+			(xy 54.61 110.49) (xy 58.42 110.49)
 		)
 		(stroke
 			(width 0)
@@ -4019,16 +3977,6 @@
 			(type default)
 		)
 		(uuid "cf57a0ed-be70-5efc-a9be-13a357c444ee")
-	)
-	(wire
-		(pts
-			(xy 54.61 110.49) (xy 55.88 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d040e3d2-b54c-5d5c-968d-ae185fc48614")
 	)
 	(wire
 		(pts
@@ -4169,16 +4117,6 @@
 			(type default)
 		)
 		(uuid "ebe089fb-a2c8-58cd-a37d-2a06daecb302")
-	)
-	(wire
-		(pts
-			(xy 132.08 110.49) (xy 137.16 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ef945c3a-6554-491c-b62b-99d1a42e09c3")
 	)
 	(wire
 		(pts
@@ -4767,6 +4705,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C19726"
+			(at 19.304 91.694 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2494d2bb-02d5-5230-b487-3e41ff64d606")
 		)
@@ -4953,6 +4902,17 @@
 		)
 		(property "Manufacturer_Part_Number" "LTST-C171KRKT"
 			(at 52.07 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C84256"
+			(at 49.276 105.664 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5156,6 +5116,17 @@
 		)
 		(property "LCSC Part #" "C17513"
 			(at 44.45 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17513"
+			(at 51.054 94.996 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5526,6 +5497,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C440198"
+			(at 232.41 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7bd63711-6d8b-55a1-82a0-6e18182c15e7")
 		)
@@ -5536,85 +5518,6 @@
 			(project "RPiPico_CS_int_v2"
 				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/3d6b1f0a-58c2-4e7d-9a41-b2c9e0f7a513"
 					(reference "C209")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 55.88 107.95 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "253242a8-5389-5d33-b0e2-0b25097ac17f")
-		(property "Reference" "TP204"
-			(at 50.8 102.362 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SNSOUT"
-			(at 58.42 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 55.88 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 55.88 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "scope: current chopping"
-			(at 55.88 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4a820671-a873-5786-a2d7-e1123061e0e1")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/3d6b1f0a-58c2-4e7d-9a41-b2c9e0f7a513"
-					(reference "TP204")
 					(unit 1)
 				)
 			)
@@ -5721,6 +5624,17 @@
 		)
 		(property "Manufacturer_Part_Number" "DRV8701ERGER"
 			(at 101.6 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C90964"
+			(at 115.316 132.334 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5915,6 +5829,17 @@
 		)
 		(property "LCSC Part #" "C28323"
 			(at 99.06 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28323"
+			(at 100.584 71.628 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6130,6 +6055,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C88818"
+			(at 245.11 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7124afbd-ee92-5d81-8078-fe5aca81d249")
 		)
@@ -6323,6 +6259,17 @@
 		)
 		(property "Manufacturer_Part_Number" "CRA2512-FZ-R010ELF"
 			(at 177.8 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C840621"
+			(at 180.34 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6571,6 +6518,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C882766"
+			(at 198.12 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "4"
 			(uuid "8e148932-d83a-5771-822f-ad819b576bc8")
 		)
@@ -6601,7 +6559,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
@@ -6819,6 +6777,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 120.65 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "bd8c1f3a-b0be-5f66-a6eb-b34cb18aadaf")
 		)
@@ -7012,6 +6981,17 @@
 		)
 		(property "LCSC Part #" "C17414"
 			(at 58.42 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17414"
+			(at 60.96 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7491,6 +7471,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C440198"
+			(at 219.71 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d7a8f267-3369-578c-8cf5-2bfe91d9869a")
 		)
@@ -7693,6 +7684,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C17414"
+			(at 30.48 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a5c6dfde-a836-53d9-ab04-8b59574749b4")
 		)
@@ -7703,85 +7705,6 @@
 			(project "RPiPico_CS_int_v2"
 				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/3d6b1f0a-58c2-4e7d-9a41-b2c9e0f7a513"
 					(reference "R203")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 132.08 107.95 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "92ed3771-44fd-5a64-adc8-1312dc4f5327")
-		(property "Reference" "TP202"
-			(at 133.858 104.648 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "KIN"
-			(at 134.62 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 132.08 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 132.08 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "scope: track edge"
-			(at 132.08 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "22453032-9fe2-547f-850f-8df9aa9f5942")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/3d6b1f0a-58c2-4e7d-9a41-b2c9e0f7a513"
-					(reference "TP202")
 					(unit 1)
 				)
 			)
@@ -7877,6 +7800,17 @@
 		)
 		(property "Manufacturer_Part_Number" "RT0805FRE0710RL"
 			(at 138.43 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17415"
+			(at 135.89 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8154,6 +8088,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C65649"
+			(at 52.832 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "01d09409-b6b6-5ba6-bd5e-e7323c203351")
 		)
@@ -8270,6 +8215,17 @@
 		)
 		(property "LCSC Part #" "C440198"
 			(at 130.81 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C440198"
+			(at 133.35 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8636,6 +8592,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C882766"
+			(at 162.56 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "4"
 			(uuid "72db6bdf-05e7-5381-908e-88ca3f360c16")
 		)
@@ -8770,6 +8737,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 108.712 76.454 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "21641b31-9439-5e58-81eb-6ef82a0d1eae")
 		)
@@ -8895,6 +8873,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C882766"
+			(at 198.12 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "4"
 			(uuid "24e390b9-1a58-5840-b965-a193f06fed3d")
 		)
@@ -9009,6 +8998,17 @@
 		)
 		(property "Manufacturer_Part_Number" "RT0805FRE072K2L"
 			(at 55.88 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17520"
+			(at 53.721 115.189 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9220,6 +9220,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C28323"
+			(at 68.58 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "33b82967-2135-5bf7-b982-730d1faea587")
 		)
@@ -9395,7 +9406,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
@@ -9690,6 +9701,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C882766"
+			(at 162.56 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "4"
 			(uuid "f3f60fe4-7f2d-515c-90c0-16649e1c26ee")
 		)
@@ -9804,6 +9826,17 @@
 		)
 		(property "Manufacturer_Part_Number" "RT0805FRE0710RL"
 			(at 142.24 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17415"
+			(at 149.098 122.936 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10092,6 +10125,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C28323"
+			(at 81.28 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4c38849a-f8d7-520c-82b9-8fed160b6ce1")
 		)
@@ -10102,85 +10146,6 @@
 			(project "RPiPico_CS_int_v2"
 				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/3d6b1f0a-58c2-4e7d-9a41-b2c9e0f7a513"
 					(reference "C206")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 30.48 90.17 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e6e5af38-bc06-501c-b913-6d5f6dad9169")
-		(property "Reference" "TP203"
-			(at 32.258 86.868 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "MAIN_CS"
-			(at 33.02 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 30.48 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 30.48 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 30.48 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "24ad9ae3-f5e1-5da6-b75c-fb826ae4e811")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/3d6b1f0a-58c2-4e7d-9a41-b2c9e0f7a513"
-					(reference "TP203")
 					(unit 1)
 				)
 			)
@@ -10476,6 +10441,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C17633"
+			(at 53.086 135.382 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a083aa27-3a65-5e3f-8c07-f1ad8269c685")
 		)
@@ -10601,6 +10577,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 41.402 124.968 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3a25dee0-51e9-5650-9a25-98e2223c1ad9")
 		)
@@ -10717,6 +10704,17 @@
 		)
 		(property "LCSC Part #" "C1729"
 			(at 30.48 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1729"
+			(at 33.02 97.282 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

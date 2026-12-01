@@ -9489,6 +9489,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C440198"
+			(at 133.35 30.4862 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9a458f64-9b03-45d2-9554-49f15440bcb9")
 		)
@@ -9689,6 +9700,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C17414"
+			(at 168.656 54.864 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a4a9d14e-798b-427a-8095-2706be3d7406")
 		)
@@ -9804,6 +9826,17 @@
 		)
 		(property "Manufacturer_Part_Number" "LTST-C171YKT"
 			(at 242.57 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2296"
+			(at 236.982 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10006,6 +10039,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C17855"
+			(at 130.81 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b9386649-dda1-4e4e-a07e-252fa054d302")
 		)
@@ -10130,6 +10174,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 199.39 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f66e1f8c-0d70-4393-a7b7-8ec6e3f4fbf6")
 		)
@@ -10243,6 +10298,17 @@
 		)
 		(property "Manufacturer_Part_Number" "RT0805FRE0710KL"
 			(at 187.96 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17414"
+			(at 191.77 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10451,6 +10517,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 124.4663 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "40dd2e63-aaab-4922-be8d-f089c006dd24")
 		)
@@ -10554,6 +10631,17 @@
 		)
 		(property "Manufacturer_Part_Number" "RC2512FK-072R2L"
 			(at 234.95 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C876260"
+			(at 239.268 59.944 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10753,6 +10841,17 @@
 		)
 		(property "Manufacturer_Part_Number" "RT0805FRE0710KL"
 			(at 223.52 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17414"
+			(at 227.33 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11119,6 +11218,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C17414"
+			(at 85.09 29.464 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3f9bff07-d385-4747-a96b-20eeefe14ec1")
 		)
@@ -11410,6 +11520,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 114.3 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d2588159-45ae-49a4-812e-6ba03786f804")
 		)
@@ -11525,6 +11646,17 @@
 		)
 		(property "Manufacturer_Part_Number" "CL21B223JBANNNC"
 			(at 142.24 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1729"
+			(at 143.51 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11650,6 +11782,17 @@
 		)
 		(property "Manufacturer_Part_Number" "LTST-C171GKT"
 			(at 187.96 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2297"
+			(at 191.77 128.5874 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11970,7 +12113,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C2972719"
+		(property "LCSC Part #" "C1517679"
 			(at 161.29 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -12005,6 +12148,17 @@
 		)
 		(property "Manufacturer_Part_Number" "A768KE107M1VLAE036"
 			(at 161.29 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1517679"
+			(at 163.83 156.9338 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12603,6 +12757,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C1855818"
+			(at 212.8394 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "925b334b-e332-47aa-a5c7-16cffd4dbdb1")
 		)
@@ -12763,6 +12928,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C149504"
+			(at 120.65 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e14307d4-eea1-4fc2-948f-448445a2da48")
 		)
@@ -12843,7 +13019,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" ""
+		(property "LCSC Part #" "C17466"
 			(at 232.41 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -12878,6 +13054,17 @@
 		)
 		(property "Manufacturer_Part_Number" "RT0805FRE0715K4L"
 			(at 232.41 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17466"
+			(at 234.95 78.7399 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12967,7 +13154,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C2972719"
+		(property "LCSC Part #" "C1517679"
 			(at 175.26 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -13002,6 +13189,17 @@
 		)
 		(property "Manufacturer_Part_Number" "A768KE107M1VLAE036"
 			(at 175.26 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1517679"
+			(at 177.8 156.9338 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13126,6 +13324,17 @@
 		)
 		(property "Manufacturer_Part_Number" "CL21B104KBCNFNC"
 			(at 229.87 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C49678"
+			(at 232.41 31.1213 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13262,6 +13471,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C536914"
+			(at 135.89 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0ff60327-ec13-57d8-bdb6-c4b2c0befa43")
 		)
@@ -13380,6 +13600,17 @@
 		)
 		(property "Manufacturer_Part_Number" "CL21A226MAQNNNE"
 			(at 218.44 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C45783"
+			(at 220.98 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13742,6 +13973,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C17414"
+			(at 259.334 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d9117349-fb60-4e87-a841-9a5793297a87")
 		)
@@ -13822,7 +14064,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C1710"
+		(property "LCSC Part #" "C575473"
 			(at 240.03 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -13857,6 +14099,17 @@
 		)
 		(property "Manufacturer_Part_Number" "0805N103J160CT"
 			(at 240.03 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C575473"
+			(at 242.57 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14065,6 +14318,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 209.5563 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3c645b1d-1dc6-4820-95b3-e2069f56e50d")
 		)
@@ -14168,6 +14432,17 @@
 		)
 		(property "Manufacturer_Part_Number" "RC2512FK-072R2L"
 			(at 234.95 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C876260"
+			(at 239.522 69.088 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14291,6 +14566,17 @@
 		)
 		(property "LCSC Part #" "C17414"
 			(at 168.91 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17414"
+			(at 168.91 37.084 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14579,6 +14865,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C17569"
+			(at 154.94 78.7399 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3ba4d02a-37dc-4b74-a9e3-a10f9ab490e9")
 		)
@@ -14694,6 +14991,17 @@
 		)
 		(property "Manufacturer_Part_Number" "LTST-C171YKT"
 			(at 246.38 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2296"
+			(at 246.888 127.254 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15136,6 +15444,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C1855818"
+			(at 127.7494 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0c6df0ab-9fa9-4787-b880-4aa9bfe2bace")
 		)
@@ -15305,6 +15624,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C17414"
+			(at 138.43 137.1599 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "65f59750-da3f-44d7-972a-b518147939d5")
 		)
@@ -15420,6 +15750,17 @@
 		)
 		(property "Manufacturer_Part_Number" "GRM21BR61H106KE43L"
 			(at 215.9 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C440198"
+			(at 218.44 30.4862 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15553,6 +15894,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C1729"
+			(at 228.346 59.182 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "91d79645-b440-463b-9759-dee872a5e7e1")
 		)
@@ -15676,6 +16028,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C17414"
+			(at 168.91 45.974 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b443a2d9-7128-4708-bc9a-c943110940ae")
 		)
@@ -15779,6 +16142,17 @@
 		)
 		(property "Manufacturer_Part_Number" "SMBJ33CA/TR13"
 			(at 247.65 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C19077587"
+			(at 243.84 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15903,6 +16277,17 @@
 		)
 		(property "Manufacturer_Part_Number" "LTST-C171YKT"
 			(at 223.52 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2296"
+			(at 224.028 127.762 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16113,6 +16498,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C440198"
+			(at 195.58 157.4862 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b29d96b0-ab93-4f2d-8066-6a74363468e0")
 		)
@@ -16314,8 +16710,19 @@
 				)
 			)
 		)
-		(property "LCSC Part #" ""
+		(property "LCSC Part #" "C269125"
 			(at 243.84 63.5 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C269125"
+			(at 243.84 61.722 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16449,6 +16856,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C17414"
+			(at 156.718 69.088 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "df636417-79b9-483b-9e49-084f33e99d0d")
 		)
@@ -16564,6 +16982,17 @@
 		)
 		(property "Manufacturer_Part_Number" "LTST-C171YKT"
 			(at 219.71 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2296"
+			(at 214.63 114.046 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16773,6 +17202,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C45783"
+			(at 248.92 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "46868a6f-3b56-4305-8e9b-7c4a8cf01027")
 		)
@@ -16963,6 +17403,17 @@
 		)
 		(property "LCSC Part #" "C17414"
 			(at 85.09 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17414"
+			(at 85.09 38.354 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17253,6 +17704,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 151.13 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f3217913-08dc-4a92-8140-069b1a48d2b5")
 		)
@@ -17499,6 +17961,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C409115"
+			(at 166.37 63.4999 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "be762b8e-0c17-460d-abeb-6876f4635013")
 		)
@@ -17624,6 +18097,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C85383"
+			(at 149.86 129.5399 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e600e3d0-f6c9-4c12-a3ef-b75e2c4e77ac")
 		)
@@ -17704,7 +18188,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C1710"
+		(property "LCSC Part #" "C575473"
 			(at 168.91 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -17739,6 +18223,17 @@
 		)
 		(property "Manufacturer_Part_Number" "0805N103J160CT"
 			(at 168.91 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C575473"
+			(at 171.45 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18026,6 +18521,17 @@
 		)
 		(property "Manufacturer_Part_Number" "SN74LVC1G3157DBVR"
 			(at 85.09 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C10426"
+			(at 81.28 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18403,6 +18909,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 140.97 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "175f94a8-9323-46a0-96cf-66422abac140")
 		)
@@ -18507,6 +19024,17 @@
 		)
 		(property "Manufacturer_Part_Number" "SN74LVC1G3157DBVR"
 			(at 102.87 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C10426"
+			(at 106.68 166.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18650,6 +19178,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C17414"
+			(at 250.19 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e60f3f3e-9b5d-4322-8be4-3ed854881c2c")
 		)
@@ -18773,6 +19312,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C17414"
+			(at 85.09 47.244 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "fdbaa7a3-64a4-4b54-8945-38a1491a9fab")
 		)
@@ -18876,6 +19426,17 @@
 		)
 		(property "Manufacturer_Part_Number" "SMBJ33CA/TR13"
 			(at 247.65 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C19077587"
+			(at 244.094 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19000,6 +19561,17 @@
 		)
 		(property "Manufacturer_Part_Number" "CL21A226MAQNNNE"
 			(at 232.41 158.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C45783"
+			(at 234.95 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19209,8 +19781,19 @@
 				)
 			)
 		)
-		(property "LCSC Part #" ""
+		(property "LCSC Part #" "C269125"
 			(at 243.84 66.04 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C269125"
+			(at 243.84 68.326 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19420,6 +20003,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C45783"
+			(at 262.89 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4a55545a-2ea2-45e2-8502-112783f24e1e")
 		)
@@ -19544,6 +20138,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 147.32 31.1213 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "01989cc0-d3dd-42a2-abdc-f77f3ce1418f")
 		)
@@ -19626,7 +20231,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C409115"
+		(property "LCSC Part #" "C92141"
 			(at 80.01 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -19672,6 +20277,17 @@
 		)
 		(property "Mating Plug" "651-1754478 (MSTB 2,5/3-ST-5,08, Phoenix 1754478)"
 			(at 80.01 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C92141"
+			(at 82.55 66.0399 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

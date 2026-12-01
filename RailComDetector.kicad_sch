@@ -11,129 +11,6 @@
 		(comment 1 "v2: D5/D6 SS10P4 10 A Schottky (were S5A) for the 8 A main track")
 	)
 	(lib_symbols
-		(symbol "Connector:TestPoint"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0.762)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "TP"
-				(at 0 6.858 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "TestPoint"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 5.08 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 5.08 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "test point"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "test point tp"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Pin* Test*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TestPoint_0_1"
-				(circle
-					(center 0 3.302)
-					(radius 0.762)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "TestPoint_1_1"
-				(pin passive line
-					(at 0 0 90)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "RPiPico_CS_alt_v2:D_Schottky_TO277A"
 			(pin_names
 				(hide yes)
@@ -1620,12 +1497,6 @@
 		(uuid "61a4512d-0482-47f1-86f2-8af618f515ff")
 	)
 	(junction
-		(at 207.01 72.39)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "647821c9-9cf0-469b-a152-3736a704e4e4")
-	)
-	(junction
 		(at 158.75 76.2)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2039,7 +1910,7 @@
 	)
 	(wire
 		(pts
-			(xy 207.01 72.39) (xy 220.98 72.39)
+			(xy 207.01 69.85) (xy 219.71 69.85)
 		)
 		(stroke
 			(width 0)
@@ -2369,7 +2240,7 @@
 	)
 	(wire
 		(pts
-			(xy 207.01 72.39) (xy 207.01 76.2)
+			(xy 207.01 69.85) (xy 207.01 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2446,16 +2317,6 @@
 			(type default)
 		)
 		(uuid "fe463e80-355a-4ac9-87f3-20bc2c753df7")
-	)
-	(wire
-		(pts
-			(xy 207.01 71.12) (xy 207.01 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ff938a73-83aa-4bb7-bb37-41faa99dca80")
 	)
 	(label "RC_IN"
 		(at 196.85 95.25 0)
@@ -2553,7 +2414,7 @@
 	)
 	(global_label "GP15"
 		(shape output)
-		(at 220.98 72.39 0)
+		(at 219.71 69.85 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2563,7 +2424,7 @@
 		)
 		(uuid "31cd7b63-16d6-4802-bac8-4291bd0dbed4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 220.98 72.39 0)
+			(at 227.6542 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2774,82 +2635,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 207.01 71.12 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "09b57bb6-39f4-441e-9a85-d2e3c2956520")
-		(property "Reference" "TP601"
-			(at 212.09 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "RC_DIR"
-			(at 212.09 67.31 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 207.01 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 207.01 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "RailCom direction (RC_DIR), also on GP15"
-			(at 207.01 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "970b82da-7f77-478e-af92-204bc546cd65")
-		)
-		(instances
-			(project "RPiPico_CS_int_v2"
-				(path "/0cbffc97-6856-4b34-94fa-39a0ff6f1c2b/750e0f15-280d-4cb3-af57-49c3bd301adc"
-					(reference "TP601")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "RailCommDetector_v1:D")
 		(at 177.8 76.2 180)
 		(unit 1)
@@ -2937,6 +2722,17 @@
 		)
 		(property "Mouser Part Number" "241-BAT54WS_R1_00001"
 			(at 177.8 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7502694"
+			(at 177.8 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3049,6 +2845,17 @@
 		)
 		(property "Mouser Part Number" "603-RT0805FRE07680KL"
 			(at 201.93 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17797"
+			(at 198.12 103.124 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3337,6 +3144,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C17673"
+			(at 150.749 72.263 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "32fc5585-5446-4971-89dc-64e745698925")
 		)
@@ -3532,6 +3350,17 @@
 		)
 		(property "Mouser Part Number" "625-SS10P4-M3"
 			(at 78.74 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C968538"
+			(at 75.946 66.802 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3746,6 +3575,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 54.61 102.362 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a03c7e2c-a2b7-43d7-b49a-4a6300027325")
 		)
@@ -3869,6 +3709,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C17414"
+			(at 213.614 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c19c7a3c-2e94-4f78-b4e1-f2ea95ed607f")
 		)
@@ -3972,6 +3823,17 @@
 		)
 		(property "Mouser Part Number" "603-RT0805FRE0722KL"
 			(at 217.17 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17560"
+			(at 217.17 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4181,6 +4043,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C49678"
+			(at 40.894 103.378 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0ed85acc-e0f2-4b02-b706-02f47f4b34d9")
 		)
@@ -4370,6 +4243,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C17520"
+			(at 180.467 112.395 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "cfc36e12-6e11-4a3b-ad3e-e958b634fcf5")
 		)
@@ -4493,6 +4377,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C1804"
+			(at 127.508 106.426 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "8d988fa3-da2d-4f5c-9e30-7aaa25744a89")
 		)
@@ -4596,6 +4491,17 @@
 		)
 		(property "Mouser Part Number" "603-RT0805FRE0722KL"
 			(at 127 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17560"
+			(at 127.254 82.042 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4805,6 +4711,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C2865059"
+			(at 177.8 102.362 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d8b322a2-7b62-4d2c-8445-ac52066e2edf")
 		)
@@ -5003,6 +4920,17 @@
 		)
 		(property "Manufacturer_Part_Number" "74LVC1G32GV,125"
 			(at 163.83 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C10096"
+			(at 176.53 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5300,6 +5228,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C1804"
+			(at 217.17 112.776 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "67e0084f-a37d-4be2-a5d2-0a57299e91e3")
 		)
@@ -5412,6 +5351,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C7502694"
+			(at 216.662 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "8425c68f-a3d7-43df-8bf3-94e1e71d3eea")
 		)
@@ -5515,6 +5465,17 @@
 		)
 		(property "Mouser Part Number" "241-BAT54WS_R1_00001"
 			(at 127 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7502694"
+			(at 127.254 95.504 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5825,6 +5786,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C17520"
+			(at 180.213 127.889 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c1672067-af8e-492f-be7c-749bad890d9c")
 		)
@@ -5952,6 +5924,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C968538"
+			(at 60.706 66.802 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0103dd57-ad2a-503f-8844-8a13b62435a8")
 		)
@@ -6058,6 +6041,17 @@
 		)
 		(property "Mouser Part Number" "603-RT0805FRE07680KL"
 			(at 152.4 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17797"
+			(at 147.574 100.076 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
