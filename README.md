@@ -29,7 +29,8 @@ in its `BoardSettings.h` (written 2026-11-13, not tried on hardware).
   - four test points removed (by you in KiCad, with the board);
   - the parts for JLC's build (2026-11-30 to 12-01): LCSC numbers on every assembled part, Y301 a
     3225 four-pad crystal with C313/C314 at 18 pF, the buttons' and J311's parts, and the Pico out of
-    the BOM.
+    the BOM;
+  - a switched 5 V fan header, J402 (2026-12-01; placed and routed by you the same day).
 - **The board, redrawn by you (2026-11-29 to 12-01):** 150 × 100 mm, four layers, with the Pico 2 W
   on headers on the back. Every change above has been through Update PCB from Schematic, the last on
   2026-12-01, so the older items' "In KiCad" lines are done. The checks are in "Checks now", below.
@@ -382,9 +383,9 @@ The two boards' passives:
 | 4.7uF | 0805 | 16 V X5R | CL21A475KAQNNNE | 187-CL21A475KAQNNNE | C1779 | C316 | C316 |
 | 10uF | 0805 | 25 V X5R | CL21A106KAYNNNE | 187-CL21A106KAYNNNE | C15850 | - | C307 C308 |
 | 10uF | 0805 | 50 V X5R | GRM21BR61H106KE43L | 81-GRM21BR61H106KE3L | C440198 | C3 C10 C105 C202 C208 C209 C401 C407 C413 C416 C417 | C3 C202 C208 C209 C401 C416 |
-| 22uF | 0805 | 25 V X5R | CL21A226MAQNNNE | 187-CL21A226MAQNNNE | C45783 | C4–C7 C304 C305 C311 C312 C405 C406 C411 C412 C414 C415 | C4–C7 C304 C305 C311 C312 C405 C406 C414 |
+| 22uF | 0805 | 25 V X5R | CL21A226MAQNNNE | 187-CL21A226MAQNNNE | C45783 | C4–C7 C304 C305 C311 C312 C405 C406 C411 C412 C414 C415 C418 | C4–C7 C304 C305 C311 C312 C405 C406 C414 |
 | 100uF | 8 x 10.5 | 35 V | A768KE107M1VLAE036 | 80-A768KE107M1VLAE36 | C1517679 (C2972719 on the Booster) | C1 C2 | C1 C2 |
-| 220uF | 10 x 10.5 | 50 V, low ESR | A786MW227M1HLAV011 | 80-A786MW227M1HLAV11 | C88818 | C210 | C210 |
+| 220uF | 10 x 10.5 | 50 V, low ESR | A786MW227M1HLAV011 | 80-A786MW227M1HLAV11 | C165634 (C88818 on the Booster) | C210 | C210 |
 | 470uF | 8 x 10 | 35 V | UCV1V471MNL1GS | 647-UCV1V471MNL1GS | C48935389 | C302 | C302 |
 
 | Value | Size | Part | Mouser | LCSC | CS | Booster |
@@ -394,7 +395,7 @@ The two boards' passives:
 | 2.2R | 0805 | RC0805FR-072R2L | 603-RC0805FR-072R2L | - | R210 R211 (DNP) | R210 R211 (DNP) |
 | 2.2R | 2512, 1 W | RC2512FK-072R2L | 603-RC2512FK-072R2L | - | R7 R8 | - |
 | 10R | 0805 | RT0805FRE0710RL | 603-RT0805FRE0710RL | - | R212 R213 | R212 R213 |
-| 1K | 0805 | RT0805FRE071KL | 603-RT0805FRE071KL | C17513 | R208 R306 R307 R310 R312 | R208 R306 R307 R310 R312 R318 R319 R502 R503 |
+| 1K | 0805 | RT0805FRE071KL | 603-RT0805FRE071KL | C17513 | R208 R306 R307 R310 R312 R406 | R208 R306 R307 R310 R312 R318 R319 R502 R503 |
 | 1K | 2512, 1 W | AC2512FK-071KL | 603-AC2512FK-071KL | - | - | R501 |
 | 2.2K | 0805 | RT0805FRE072K2L | 603-RT0805FRE072K2L | - | R209 R602 R605 | R209 R602 R605 |
 | 3.74K | 0805 | RT0805FRE073K74L | 603-RT0805FRE073K74L | - | R202 | R202 |
@@ -411,14 +412,14 @@ The two boards' passives:
 | 33K | 0805 | RT0805FRE0733KL | 603-RT0805FRE0733KL | - | R204 | R204 |
 | 40.2K | 0805 | RT0805FRE0740K2L | 603-RT0805FRE0740K2L | - | R405 | - |
 | 73.2K | 0805 | RT0805FRE0773K2L | 603-RT0805FRE0773K2L | C422816 (0.5 %) | R303 | R303 |
-| 100K | 0805 | RT0805FRE07100KL | 603-RT0805FRE07100KL | - | R120 R401 R403 | R120 R401 |
+| 100K | 0805 | RT0805FRE07100KL | 603-RT0805FRE07100KL | - | R120 R401 R403 R407 | R120 R401 |
 | 680K | 0805 | RT0805FRE07680KL | 603-RT0805FRE07680KL | - | R603 R606 | R603 R606 |
 
 Inductors and the ferrite: L301 3.3uH (1277AS-H-3R3M=P2, C337905), L401 4.7uH (shielded 1210,
 Isat 3 A or more; no hand-build part named yet, JLC's is C5832399 since 2026-11-30), L402 10uH
 (SRN6045TA-100M, C2046332, CS only), FB401 120R@100MHz.
 FB401 is the 0805 BLM21PG121SN1D (C79382) on this board since 2026-11-28 (below), and on the
-Booster since 2026-11-29.
+Booster since 2026-11-29. FB402, the fan's (2026-12-01), is the same part.
 
 **J316 removed: the EEPROM on +3V3 (the user, 2026-11-28, in KiCad).** Node sheet.
 - **Why:**
@@ -581,6 +582,24 @@ you).** Root and node sheets, and `jlcpcb/project.db`.
   - The courtyard covers the actuator pulled open.
   - The plugin places a part at its pads' centre, 0.2 mm from JLC's footprint origin here: check
     J311 in JLC's placement preview.
+- **C210, the bridge bulk** (2026-12-01). JLC needs standard assembly for the Rubycon 50TZV220M10X10.5
+  (C88818), so you chose the SamYoung BXJ50V220M10*10 10TP (C165634, economic assembly) for the order.
+  - Both are 220 µF 50 V aluminium electrolytics on a 10 mm can.
+  - The SamYoung is 10 mm tall (the Rubycon 10.5), lasts 5000 h at 105 °C (the Rubycon 2000), and is
+    rated 500 mA ripple and 250 mΩ ESR at 100 kHz. JLC gives the Rubycon's ripple, 402 mA, at 120 Hz, so
+    the two do not compare directly. C2's polymer (36 mΩ), 10 mm away, takes most of the fast current.
+  - Its land pattern has the pad centres of `CP_Elec_10x10.5` (±4.2 mm), so the footprint stays.
+  - The KEMET hybrid polymer stays the hand-build part, as fitted on int_v1. v2's JLC board has the
+    electrolytic, so its bring-up repeats int_v1's derailment check with VM watched.
+- **Check the electrolytics' polarity in JLC's placement preview** (found 2026-12-01).
+  - The plugin turns every `CP_Elec` part by 180°, for a JLC footprint with + on the right, as the
+    Rubycon's has.
+  - JLC's footprints for C165634 (C210), C1517679 (C1, C2) and C48935389 (C302) have + on the left, at
+    pad 1: their chamfered corners and + marks say so.
+  - So the CPL's rotations (C1, C2, C210 0°, C302 180°) would put each one's + on GND.
+  - In the order's Component Placements step, each part's + must sit on the board's + (the outline's
+    chamfered end): the VM pad, on the right, for C1, C2 and C210, and the D309 pad, on the left, for
+    C302. Turn any that are wrong by 180° there.
 - **JP334's value** is "Backlight", as on the board.
 - **Out of the BOM:**
   - RPiPico301, from the BOM and the position files, as the plugin's toggle had set the board. So
@@ -590,6 +609,62 @@ you).** Root and node sheets, and `jlcpcb/project.db`.
   - Netlist: 211 parts, 163 nets. The only connection changes are the four test points gone, and
     Y301's pins: 2 and 4 on GND, 3 on OSC2 (2 was).
   - ERC: 124 entries, the committed 125 less Y301's `lib_symbol_mismatch`.
+
+**A switched 5 V fan header (the user, 2026-12-01; the sheet by script, the board by you).** Power Supplies sheet,
+upper right ("5 V FAN"). For a board in a closed case near full current: the parts do not need it
+(D5/D6's heat, under "Planned for v2"). It runs the fan only while the main track is on.
+- **The parts:**
+
+  | Ref | Part | Job |
+  |---|---|---|
+  | J402 | JST XH 2-pin B2B-XH-A(LF)(SN), vertical, through-hole | The fan, 5 V, pin 1 +. Hand-mounted like J401, so no LCSC field (LCSC C158012, in its description) |
+  | Q401 | Diodes DMG3414U-7, SOT-23; JLC places AO3400A (C20917, Basic) | Low-side switch. Same G-S-D pins; both fully on at 3.3 V (37 mΩ at 1.8 V, 48 mΩ at 2.5 V) |
+  | R406 | 1K | Q401's gate, from GP22 |
+  | R407 | 100K | Q401's gate pull-down |
+  | D402 | BAT54WS, D601's part | Across the fan: its switch-off spike |
+  | FB402 | BLM21PG121SN1D, FB401's part | With C418, keeps the fan's current pulses off +5V |
+  | C418 | 22uF 0805 25 V, C414's part | The fan's local supply |
+
+- **Nets:** +5V → FB402 → FAN+ (C418, D402's cathode, J402 pin 1). FAN− (J402 pin 2, D402's anode,
+  Q401's drain). Q401's source on GND. GP22 → R406 → the gate, R407 to GND.
+- **Why GP22:** no Pico GPIO is spare, and GP22 is MAIN_nSLEEP, with R15 (Main Track Driver) its
+  pull-down. So the fan is off at boot, after a trip and while the track is off, with no firmware
+  change.
+- **Only the AO3400A is a new part line for JLC,** and it is Basic. The others are lines already on
+  the board.
+- **Not looked up:** the Mouser numbers 306-B2B-XH-ALFSN and 621-DMG3414U-7, each in its maker's
+  pattern (621- as your DMG2305UX-7's).
+- **The 5 V budget:** U401 gives 3 A.
+  - The display takes about 200 mA (the user, 2026-12-01).
+  - The rest of the board draws under 60 mA from the supply with no load (the user, 2026-12-01; int_v1's
+    B2 read 45 mA from 12 V, no display, the access point up). At 12 V that is under 0.75 W in all,
+    so under about 0.13 A at 5 V, VM's own small loads included.
+  - A 40 mm 5 V fan draws about 0.05–0.15 A.
+
+  So the 5 V load stays under about 0.5 A, a sixth of U401's rating.
+- **The symbols:** `Transistor_FET:DMG3414U` (derived from Q_NMOS_GSD, cached flattened, so ERC finds
+  no mismatch) and `Connector_Generic:Conn_01x02`, as J327's.
+- **Checked (against the sheets before):**
+  - Netlist: 218 parts, 166 nets. The only changes are the seven new parts and their three new nets
+    (FAN+, FAN−, the gate), with FB402 on +5V, R406 on GP22, and C418, Q401 and R407 on GND.
+  - ERC: the same 124 entries. Two `multiple_net_names` warnings name another member of the same net.
+  - Part fields agree with `project.db`, which has the seven rows.
+- **In KiCad: done** (by you, 2026-12-01). Update PCB from Schematic, then placed and routed:
+  - J402 on the left edge (its body 1.1 mm in), "Fan" above it and a "+" by pin 1. The "+" strokes
+    are 0.22 mm inside the edge: DRC passes them, and JLC's routing may nick them.
+  - D402, C418 and FB402 beside J402; Q401, R406 and R407 together to its right. FAN+, FAN− and the
+    gate are 0.55 mm tracks on F.Cu.
+  - GP22's new branch: from MAIN_nSLEEP's track by the bottom edge (a via at 171.2, 143.0), about
+    105 mm on B.Cu to a via at 117.2, 76.0, then F.Cu to R406. On B.Cu it runs in the GND pour, except
+    4 mm across U402's VM feed between C408 and C407 (VM stays on F.Cu and In2 there) and a stretch
+    along VTRACK's edge. U402's feed is small. The Pico drives MAIN_nSLEEP push-pull, so the branch
+    adds only some pF, and R406 keeps the fan's switching off it.
+- **Checked on the board:** nothing unconnected, the DRC as before the fan, parity 9 (the 7
+  `missing_footprint` gone). The production files you generated (17:40) have the seven parts: the
+  BOM rows, and CPL positions and rotations that match the board (Q401's SOT-23 turned 270, as every
+  SOT-23 here).
+- **On the bench (int_v2):** the fan runs only with the main track on, and stops on a trip. Check
+  programming-track ACKs with the fan running: its ripple on +5V must not move them.
 
 ## Planned for v2
 
@@ -617,7 +692,7 @@ you).** Root and node sheets, and `jlcpcb/project.db`.
     the track, so that copper also adds capacitance there. v2's layout has about twice int_v1's ("The
     board redrawn", above).
   - Either way, for the build notes: mount the board on standoffs, with air under it.
-  - A fan header is kept as an option, not planned ("Options for later", below).
+  - A switched 5 V fan header is on the sheet since 2026-12-01 ("Done for v2", above).
 - **The loaded edge at 24 V** (int_v1's bring-up, B9, 2026-11-23/24). R204 is 33K, the slow gate drive
   (alt v2's J201 1-2).
   - With 6 Ω at J1, each edge flips only halfway, then both outputs float. The track rings at about
@@ -641,20 +716,8 @@ Kept on purpose: F301/F302, the LCC injection PTCs, stay 0ZCG0050AF2C (500 mA ho
 
 Not planned for v2; kept so they are not lost.
 
-- **A switched 5 V fan header** (the user, 2026-12-01). Only for a board in a closed case near full
-  current: the parts do not need it (D5/D6's heat, above). More copper at D5's tab and the standoffs
-  come first.
-  - **Power:** +5V (U401). A 40 mm 5 V fan draws about 0.05-0.15 A. Check the 5 V budget against the
-    display before adding it. Not the injection supply (the LCC bus's, and 15 V on its 15 V setting),
-    and not VM (12-24 V).
-  - **Switching:** no Pico GPIO is spare. A small N-MOSFET (2N7002 or AO3400) on the fan's low side,
-    its gate on GP22 (MAIN_nSLEEP) with a 100K pull-down, runs the fan only while the main track is
-    on, with no firmware change. A Schottky across the header takes the switch-off spike.
-  - **Noise:** +5V also feeds the Pico through Q301, and the programming track's ACK margin is 3 mA.
-    A ferrite bead and 22 µF at the header; at bring-up, check ACKs with the fan running.
-  - **Connector:** a 2-pin JST PH or XH near a board edge. The fan mounts in the case, blowing across
-    D5/D6 and the FETs.
-  - **With no board change:** a 5 V USB fan from any charger.
+- None now: the fan header, kept here in the morning of 2026-12-01, went onto the sheet that day
+  ("Done for v2"). The fan mounts in the case, blowing across D5/D6 and the FETs.
 
 ## Checks now (2026-12-01)
 
@@ -675,6 +738,13 @@ kicad-cli pcb drc --schematic-parity --refill-zones --severity-all RPiPico_CS_in
 - **Parity: 9 warnings, all expected:**
   - the Pico symbol's SWD pins 41–43, which the header footprint leaves out;
   - SW301–SW303's pins 3/4, as copied.
+
+  Re-run after the fan's Update PCB (2026-12-01, the board saved 17:41): the same 124 ERC entries
+  (one `multiple_net_names` names another member of the +3V3 net), the same 5 DRC warnings, the same
+  9 parity warnings. The netlist is 218 parts and 166 nets.
+- **The Pico's pin labels** (by you, 2026-12-01; 40 texts on F.Silkscreen, one per pin, the Pico on
+  the back): every one names the pad beside it, GND and AGND included. GP26 sits 0.9 mm below GP27's pad and 1.6 mm
+  above its own (pin 31): D202 is left of that pad and JP309 right of it.
 
 ## Checks as copied
 

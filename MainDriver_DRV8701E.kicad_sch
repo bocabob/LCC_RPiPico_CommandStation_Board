@@ -6000,7 +6000,7 @@
 				)
 			)
 		)
-		(property "Description" "50 V, 10 x 10.5 mm SMD, low ESR. Bridge bulk (Rubycon 50TZV220M10X10.5 also fits)"
+		(property "Description" "50 V, 10 mm diameter SMD (10 x 10 or 10 x 10.5 mm), low ESR. Bridge bulk. KEMET A786MW227M1HLAV011 for a hand build; JLC places SamYoung BXJ50V220M10*10 10TP (C165634, economic assembly). Its JLC footprint has + on the left, the plugin assumes the right: check its polarity in JLC's placement preview. Rubycon 50TZV220M10X10.5 (C88818, standard assembly) also fits"
 			(at 242.57 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -6011,7 +6011,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C88818"
+		(property "LCSC Part #" "C165634"
 			(at 242.57 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -6055,7 +6055,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C88818"
+		(property "LCSC" "C165634"
 			(at 245.11 93.98 0)
 			(hide yes)
 			(show_name no)
