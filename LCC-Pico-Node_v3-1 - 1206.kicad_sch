@@ -17210,7 +17210,7 @@
 				)
 			)
 		)
-		(property "Description" "Ties RJ45 pins 3/6 (CAN_GND, shield) to GND. Ships bridged. The TN-9.7.1.1 alternative is 10 Ohm plus a ferrite bead in its place"
+		(property "Description" "Ties the Gold button (SW303, through R310) to GP15, which RC_DIR shares through R608. Ships bridged"
 			(at 130.81 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -22306,7 +22306,7 @@
 				)
 			)
 		)
-		(property "Description" "Ties RJ45 pins 3/6 (CAN_GND, shield) to GND. Ships bridged. The TN-9.7.1.1 alternative is 10 Ohm plus a ferrite bead in its place"
+		(property "Description" "Ties the Blue button (SW302, through R312) to GP14 (D_RST, the display reset). Ships bridged"
 			(at 130.81 50.8 0)
 			(hide yes)
 			(show_name no)
