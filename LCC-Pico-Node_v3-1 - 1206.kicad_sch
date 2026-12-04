@@ -16547,7 +16547,7 @@
 				)
 			)
 		)
-		(property "Value" "MTJ-880X1"
+		(property "Value" "MTJ-881X1"
 			(at 232.41 170.434 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16569,7 +16569,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://app.adam-tech.com/products/download/data_sheet/203795/mtj-880x1-data-sheet.pdf"
+		(property "Datasheet" "https://app.adam-tech.com/products/download/data_sheet/203793/mtj-881x1-data-sheet.pdf"
 			(at 226.06 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -16604,7 +16604,7 @@
 				(justify left)
 			)
 		)
-		(property "Height" "12.9794"
+		(property "Height" "16"
 			(at 226.06 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -16616,7 +16616,7 @@
 				(justify left)
 			)
 		)
-		(property "Mouser Part Number" "737-MTJ-880X1"
+		(property "Mouser Part Number" "737-MTJ-881X1"
 			(at 226.06 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -16628,7 +16628,7 @@
 				(justify left)
 			)
 		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Adam-Tech/MTJ-880X1?qs=TTVbHWoAP%2FTHQFSSStritA%3D%3D"
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Adam-Tech/MTJ-881X1"
 			(at 226.06 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -16652,7 +16652,7 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer_Part_Number" "MTJ-880X1"
+		(property "Manufacturer_Part_Number" "MTJ-881X1"
 			(at 226.06 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -16664,7 +16664,7 @@
 				(justify left)
 			)
 		)
-		(property "LCSC Part #" "C7235899"
+		(property "LCSC Part #" "C6917143"
 			(at 232.156 158.496 0)
 			(hide yes)
 			(show_name no)
@@ -16675,7 +16675,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C7235899"
+		(property "LCSC" "C6917143"
 			(at 232.156 155.194 0)
 			(hide yes)
 			(show_name no)
@@ -16977,7 +16977,7 @@
 				)
 			)
 		)
-		(property "Value" "MTJ-880X1"
+		(property "Value" "MTJ-881X1"
 			(at 232.41 151.384 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16999,7 +16999,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://app.adam-tech.com/products/download/data_sheet/203795/mtj-880x1-data-sheet.pdf"
+		(property "Datasheet" "https://app.adam-tech.com/products/download/data_sheet/203793/mtj-881x1-data-sheet.pdf"
 			(at 226.06 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -17034,7 +17034,7 @@
 				(justify left)
 			)
 		)
-		(property "Height" "12.9794"
+		(property "Height" "16"
 			(at 226.06 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -17046,7 +17046,7 @@
 				(justify left)
 			)
 		)
-		(property "Mouser Part Number" "737-MTJ-880X1"
+		(property "Mouser Part Number" "737-MTJ-881X1"
 			(at 226.06 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -17058,7 +17058,7 @@
 				(justify left)
 			)
 		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Adam-Tech/MTJ-880X1?qs=TTVbHWoAP%2FTHQFSSStritA%3D%3D"
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Adam-Tech/MTJ-881X1"
 			(at 226.06 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -17082,7 +17082,7 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer_Part_Number" "MTJ-880X1"
+		(property "Manufacturer_Part_Number" "MTJ-881X1"
 			(at 226.06 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -17094,7 +17094,7 @@
 				(justify left)
 			)
 		)
-		(property "LCSC Part #" "C7235899"
+		(property "LCSC Part #" "C6917143"
 			(at 232.41 139.192 0)
 			(hide yes)
 			(show_name no)
@@ -17105,7 +17105,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C7235899"
+		(property "LCSC" "C6917143"
 			(at 232.41 135.89 0)
 			(hide yes)
 			(show_name no)

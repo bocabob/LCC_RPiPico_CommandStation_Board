@@ -689,6 +689,43 @@ Booster up to this board).**
 - **In KiCad:** nothing on the copper changes. Update PCB from Schematic would carry the two
   descriptions to the board file; the ordered boards are not affected.
 
+**The LCC jacks J301/J302 are Adam Tech MTJ-881X1 (the user, 2026-12-04; by script, fields only, both
+v2 boards).** Adam Tech has replaced the MTJ-880X1 with the MTJ-881X1. The user has pre-ordered
+C6917143 into the JLC parts library.
+- **Changed** on the placed symbols, the board's footprints and `jlcpcb/project.db`:
+  - Value and Manufacturer_Part_Number: MTJ-881X1;
+  - LCSC and LCSC Part #: C6917143 (was C7235899);
+  - Datasheet: Adam Tech's MTJ-881X1 drawing (rev C, 2015-03-23);
+  - Height: 16 (mm);
+  - Mouser: 737-MTJ-881X1, in Adam Tech's pattern on Mouser (not checked), with its link.
+
+  The footprint stays `SamacSys_Parts:MTJ880X1`, and the symbol stays the library's MTJ-880X1.
+- **The two drawings compared** (MTJ-880X1 rev E, MTJ-881X1 rev C). The hole pattern is the same:
+  - eight 0.90 mm pins at 1.27 mm pitch, in two rows 2.54 mm apart, with pin 1's row nearer the pegs;
+  - two pegs 11.43 mm apart, 8.89 mm from the far row;
+  - tab down, with pin 1 on the left seen from the front.
+- **The differences:**
+  - **The peg hole:** 3.25 mm recommended, against the footprint's 3.17 mm. The MTJ-881X1's pegs are
+    split and barbed, 3.60 mm across the barbs; the MTJ-880X1's were 3.10 mm.
+  - **Height:** 16.00 mm, against 12.60 mm.
+  - **Further forward:** its front is 10.50 mm ahead of the pegs, against 8.00 mm. Its back is about
+    where the old one's was (10.07 mm behind the pegs, against 10.26 mm). Here the jacks already
+    overhung the board edge by 3.36 mm; now it is 5.86 mm, and the body passes the footprint's
+    courtyard by about 1.4 mm, out beyond the edge.
+- **The peg holes opened to 3.25 mm** (the user's choice, the same day; by script, both boards). J301's
+  and J302's four NPTH holes went from 3.17 to 3.25 mm, in the board's copies of the footprint.
+  - The library's `SamacSys_Parts:MTJ880X1` still has 3.17 mm, since int_v1 uses it.
+  - Update Footprints from Library would put 3.17 mm back. The project ignores library-footprint
+    differences in DRC, so nothing would flag it.
+- **Left as it was:** the 3D model, still the MTJ-880X1's.
+- **Checked:**
+  - Netlist: only J301's and J302's fields differ, and the nets are identical.
+  - ERC and DRC with parity: exactly the entries before, holes included.
+  - `project.db`: J301/J302 are C6917143, and no row has the old number.
+  - The NPTH drill file has a 3.25 mm tool for the pegs.
+- **Make the JLCPCB files again:** the BOM of 12-01 still has C7235899. The value is printed on the
+  front silkscreen, and the peg holes are larger, so the gerbers and drill files change too.
+
 ## Planned for v2
 
 - Whatever int_v1's bring-up finds.

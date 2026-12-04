@@ -42003,7 +42003,7 @@
 				)
 			)
 		)
-		(property "Value" "MTJ-880X1"
+		(property "Value" "MTJ-881X1"
 			(at 4.445 5.22 0)
 			(layer "F.SilkS")
 			(uuid "64195446-1106-4758-b300-3c28b8f901ac")
@@ -42014,7 +42014,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://app.adam-tech.com/products/download/data_sheet/203795/mtj-880x1-data-sheet.pdf"
+		(property "Datasheet" "https://app.adam-tech.com/products/download/data_sheet/203793/mtj-881x1-data-sheet.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -42051,7 +42051,7 @@
 				)
 			)
 		)
-		(property "Height" "12.9794"
+		(property "Height" "16"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -42064,7 +42064,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "737-MTJ-880X1"
+		(property "Mouser Part Number" "737-MTJ-881X1"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -42077,7 +42077,7 @@
 				)
 			)
 		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Adam-Tech/MTJ-880X1?qs=TTVbHWoAP%2FTHQFSSStritA%3D%3D"
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Adam-Tech/MTJ-881X1"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -42103,7 +42103,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "MTJ-880X1"
+		(property "Manufacturer_Part_Number" "MTJ-881X1"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -42116,7 +42116,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C7235899"
+		(property "LCSC" "C6917143"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -42129,7 +42129,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C7235899"
+		(property "LCSC Part #" "C6917143"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -42328,15 +42328,15 @@
 		)
 		(pad "" np_thru_hole circle
 			(at -1.27 6.35 180)
-			(size 3.17 3.17)
-			(drill 3.17)
+			(size 3.25 3.25)
+			(drill 3.25)
 			(layers "*.Cu" "*.Mask")
 			(uuid "f55d81cd-baa6-4ebc-b8ae-5c40261856f0")
 		)
 		(pad "" np_thru_hole circle
 			(at 10.16 6.35 180)
-			(size 3.17 3.17)
-			(drill 3.17)
+			(size 3.25 3.25)
+			(drill 3.25)
 			(layers "*.Cu" "*.Mask")
 			(uuid "08f20434-ea3c-48c6-9b8f-e3b85f4e1c5a")
 		)
@@ -59126,7 +59126,7 @@
 				)
 			)
 		)
-		(property "Value" "MTJ-880X1"
+		(property "Value" "MTJ-881X1"
 			(at 4.445 5.22 0)
 			(layer "F.SilkS")
 			(uuid "3ad0cff2-5406-4dd4-b3bd-e06f657cc705")
@@ -59137,7 +59137,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://app.adam-tech.com/products/download/data_sheet/203795/mtj-880x1-data-sheet.pdf"
+		(property "Datasheet" "https://app.adam-tech.com/products/download/data_sheet/203793/mtj-881x1-data-sheet.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -59174,7 +59174,7 @@
 				)
 			)
 		)
-		(property "Height" "12.9794"
+		(property "Height" "16"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -59187,7 +59187,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "737-MTJ-880X1"
+		(property "Mouser Part Number" "737-MTJ-881X1"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -59200,7 +59200,7 @@
 				)
 			)
 		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Adam-Tech/MTJ-880X1?qs=TTVbHWoAP%2FTHQFSSStritA%3D%3D"
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Adam-Tech/MTJ-881X1"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -59226,7 +59226,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "MTJ-880X1"
+		(property "Manufacturer_Part_Number" "MTJ-881X1"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -59239,7 +59239,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C7235899"
+		(property "LCSC" "C6917143"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -59252,7 +59252,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C7235899"
+		(property "LCSC Part #" "C6917143"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -59451,15 +59451,15 @@
 		)
 		(pad "" np_thru_hole circle
 			(at -1.27 6.35 180)
-			(size 3.17 3.17)
-			(drill 3.17)
+			(size 3.25 3.25)
+			(drill 3.25)
 			(layers "*.Cu" "*.Mask")
 			(uuid "9c2395ef-a739-4c66-9bb2-ec144123e65b")
 		)
 		(pad "" np_thru_hole circle
 			(at 10.16 6.35 180)
-			(size 3.17 3.17)
-			(drill 3.17)
+			(size 3.25 3.25)
+			(drill 3.25)
 			(layers "*.Cu" "*.Mask")
 			(uuid "f0d272de-3650-4ecb-90e1-39eb07463145")
 		)
