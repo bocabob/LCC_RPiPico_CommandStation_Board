@@ -12,6 +12,16 @@ This is the next spin of `RPiPico_CS_int_v1`, the LCC/DCC command station on one
 The firmware is `LCC_RPiPico_CommandStation`, built with `CS_BOARD_INT_V2` and `CS_TRACK_HW_ALT_V2`
 in its `BoardSettings.h` (written 2026-11-13, not tried on hardware).
 
+**Revisions (2026-12-04).** This repository, `bocabob/LCC_RPiPico_CommandStation_Board` (until then
+`RPiPico_CS_int_v2`), holds the board's revisions: `master` is the latest, int_v2, and each built
+revision is a tag.
+- `int_v1`: the board as built (a563d3a, 2026-11-21), the last commit of `bocabob/RPiPico_CS_int_v1`,
+  now archived.
+- `int_v1-as-ordered`: the board as ordered on 2026-11-02 (7aea94e).
+
+int_v2 gets its tag at the commit that is ordered. The local folder and the KiCad project keep the
+name `RPiPico_CS_int_v2`.
+
 **State (2026-12-01): the board is redrawn, and every schematic change below is on it.**
 - **The start, 2026-11-13:** a copy of `RPiPico_CS_int_v1` as ordered, from the repo
   `bocabob/RPiPico_CS_int_v1` at commit 780be43, with only the project renamed. The netlist was
