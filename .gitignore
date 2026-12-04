@@ -13,3 +13,7 @@ _autosave-*
 tmp*.rpt
 __pycache__/
 ~$*
+
+# The JLCPCB plugin's loose gerbers and drill files: the same files are in
+# jlcpcb/production_files/GERBER-*.zip, which is tracked
+jlcpcb/gerber/
