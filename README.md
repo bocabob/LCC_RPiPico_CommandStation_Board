@@ -63,6 +63,7 @@ int_v2 gets its tag at the commit that is ordered. Until 2026-12-04 the reposito
 | `jlcpcb/project.db` | The JLCPCB plugin's part assignments: the LCSC number of every assembled part |
 | `jlcpcb/production_files/` | The files for a JLCPCB order: `GERBER-RPiPico_CS_int_v2.zip` (gerbers and drill files), `BOM-RPiPico_CS_int_v2.csv` and `CPL-RPiPico_CS_int_v2.csv` (the placement file) |
 | `silkscreenvalues.py` | Puts R and C values on the silkscreen; run it from the PCB editor's scripting console |
+| `enclosure/` | A 3D-printed top cover with a 40 mm fan: a Fusion 360 script that builds it, the plan `make_cover.py` makes from the board, and a drawing of the fit. Its `README.md` says how to make, print and fit it |
 | `sexp_util.py`, `check_balance.py` | Helpers for editing the schematics by script |
 | `v3-1_isolation_and_power_modes.md` | The v3.1 node's notes on LCC grounds, CAN protection and the power select |
 

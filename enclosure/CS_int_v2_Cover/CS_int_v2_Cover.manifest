@@ -1,0 +1,10 @@
+{
+	"autodeskProduct":	"Fusion360",
+	"type":	"script",
+	"author":	"Bob Gamble",
+	"description":	{
+		"":	"Builds the RPiPico_CS_int_v2 board's top cover from cover_plan.json"
+	},
+	"supportedOS":	"windows|mac",
+	"editEnabled":	true
+}

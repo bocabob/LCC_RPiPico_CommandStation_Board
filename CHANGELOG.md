@@ -724,6 +724,13 @@ C6917143 into the JLC parts library.
 - `jlcpcb/production_files/` is tracked from now on. `jlcpcb/gerber/`, the same gerbers unzipped, is
   not.
 
+**2026-12-05: a top cover (the user asked), in `enclosure/`.** A Fusion 360 script builds it from a plan
+that `make_cover.py` makes from the board, with each part's height from KiCad's 3D models. The cover
+stands on the board at H1-H4, with openings for J301/J302, J2, J6, J1 and J311's flat cable, a
+40 x 40 x 10 mm fan on the lid over the track driver, vents in all four walls, windows over the LEDs not
+under the fan, and plungers for the three buttons. Nothing on the board changed. Not yet run in Fusion,
+printed or fitted (`enclosure/README.md`).
+
 ## Planned for v2
 
 - Whatever int_v1's bring-up finds.
