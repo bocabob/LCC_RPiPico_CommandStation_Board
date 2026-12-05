@@ -14,6 +14,9 @@ tmp*.rpt
 __pycache__/
 ~$*
 
+# Fusion 360 puts its editor's settings in each script folder it runs
+.vscode/
+
 # The JLCPCB plugin's loose gerbers and drill files: the same files are in
 # jlcpcb/production_files/GERBER-*.zip, which is tracked
 jlcpcb/gerber/
