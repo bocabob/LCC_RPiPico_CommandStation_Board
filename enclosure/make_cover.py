@@ -7,8 +7,13 @@ Reads the settings (cover_settings.json next to this file by default) and the bo
 name. kicad-cli exports the board's 3D model, which gives each part's height; parts without
 a model take their height from the settings. Writes, next to the settings:
   <script>/cover_plan.json   every solid and cut, in mm, for <script>/<script>.py in Fusion 360
-  cover_check.svg            the cover over the board: a top view and the four walls
-and prints what it checked. It stops if anything under the lid would hit a part.
+  cover_check.svg            the cover over the board: a top view and the four walls (the
+                             settings' check_svg names it otherwise)
+and prints what it checked. It stops if anything under the lid would hit a part, or two
+things under it would be in the same place.
+
+The fan goes on the lid, or under it (fan.mount "inside"). A display (the settings' display)
+hangs under the lid, its face against the lid's underside, behind a window.
 
 The plan's frame: x to the right and y up as the board is seen from above (KiCad's y turned
 over), z up, origin at the board's left and bottom edges (KiCad view) on its top face.
@@ -278,6 +283,18 @@ def rects_overlap(a, b, gap=0.0):
     return a[0] < b[2] + gap and b[0] < a[2] + gap and a[1] < b[3] + gap and b[1] < a[3] + gap
 
 
+def plan_overlap(a, b, gap=0.0):
+    """Whether two solids' outlines seen from above come within gap of each other. Each has
+    'circle' (x, y, r) or 'rect' (x0, y0, x1, y1)."""
+    if 'circle' in a and 'circle' in b:
+        (ax, ay, ar), (bx, by, br) = a['circle'], b['circle']
+        return math.hypot(ax - bx, ay - by) < ar + br + gap
+    if 'circle' in a or 'circle' in b:
+        c, r = (a, b) if 'circle' in a else (b, a)
+        return circle_hits_rect(c['circle'][0], c['circle'][1], c['circle'][2] + gap, r['rect'])
+    return rects_overlap(a['rect'], b['rect'], gap)
+
+
 def subtract(intervals, a, b):
     out = []
     for s, e in intervals:
@@ -346,23 +363,50 @@ def make_plan(cfg, cfg_dir):
             sorted(set(os.path.basename(m.replace(BS, '/')) for m in missing))))
 
     sh = cfg['shell']
-    c, w, lid = sh['clearance'], sh['wall'], sh['lid']
+    w, lid = sh['wall'], sh['lid']
+    cs = sh['clearance']  # one number for every side, or each side's own
+    if isinstance(cs, dict):
+        clr = {k: cs.get(k, cs.get('default', 0.5)) for k in ('left', 'right', 'bottom', 'top')}
+    else:
+        clr = {k: cs for k in ('left', 'right', 'bottom', 'top')}
+    ix0, iy0, ix1, iy1 = -clr['left'], -clr['bottom'], W + clr['right'], H + clr['top']  # the walls' inside faces
     ignore = set(sh.get('ignore_for_height', []))
     tallest = max((p for p in parts if p['ref'] not in ignore), key=lambda p: p['top'])
     z_in = sh.get('inner_height') or math.ceil((tallest['top'] + sh['headroom']) * 2) / 2
     z_bot = -t - sh.get('skirt', 0.0)
     z_top = z_in + lid
     r_out = sh['corner_radius']
-    ox0, oy0, ox1, oy1 = -c - w, -c - w, W + c + w, H + c + w
+    ox0, oy0, ox1, oy1 = ix0 - w, iy0 - w, ix1 + w, iy1 + w
     report.append('Board %.2f x %.2f x %.2f mm; cover outside %.2f x %.2f x %.2f mm (%.2f above the board top)' % (
         W, H, t, ox1 - ox0, oy1 - oy0, z_top - z_bot, z_top))
+    if len(set(clr.values())) > 1:
+        report.append('Walls clear of the board\'s edges by %s' % ', '.join('%g mm at the %s' % (clr[k], k) for k in clr))
     report.append('Inside height %.1f mm over the board: the tallest part is %s, %.2f mm' % (z_in, tallest['ref'], tallest['top']))
 
     cover = {'name': 'Cover', 'print': True,
              'start': rbox(ox0, oy0, z_bot, ox1, oy1, z_top, r_out),
-             'ops': [{'op': 'cut', 'shape': rbox(-c, -c, z_bot - 1, W + c, H + c, z_in, max(r_out - w, 0.5))}]}
-    joins, cuts, under_lid, features = [], [], [], {'posts': [], 'notches': [], 'vents': [], 'leds': [], 'buttons': []}
+             'ops': [{'op': 'cut', 'shape': rbox(ix0, iy0, z_bot - 1, ix1, iy1, z_in, max(r_out - w, 0.5))}]}
+    joins, cuts, features = [], [], {'posts': [], 'notches': [], 'vents': [], 'leds': [], 'buttons': []}
     extra = []
+    solids = []  # what is under the lid, for the checks: a circle or a rectangle seen from above, from z0 to z1
+
+    def solid(name, group, z0, z1, circle=None, rect=None, loose=False):
+        # loose: not part of the cover (the fan under the lid, the display), so it must not meet anything
+        s = {'name': name, 'group': group, 'z0': z0, 'z1': z1, 'loose': loose}
+        if circle:
+            s['circle'] = circle
+        else:
+            s['rect'] = tuple(rect)
+        solids.append(s)
+
+    def wall_cut(side, a0, a1, z0, z1):  # a slot through one wall, from a0 to a1 along it
+        if side == 'bottom':
+            return box(a0, oy0 - 1, z0, a1, iy0 + 1, z1)
+        if side == 'top':
+            return box(a0, iy1 - 1, z0, a1, oy1 + 1, z1)
+        if side == 'left':
+            return box(ox0 - 1, a0, z0, ix0 + 1, a1, z1)
+        return box(ix1 - 1, a0, z0, ox1 + 1, a1, z1)
 
     # posts at the mounting holes: they rest on the board, a screw goes down through each into a standoff
     po = cfg['posts']
@@ -372,7 +416,7 @@ def make_plan(cfg, cfg_dir):
         joins.append(cyl(x, y, po['od'], 0.0, z_in + 0.2))
         cuts.append(cyl(x, y, po['hole'], z_bot - 1, z_top + 1))
         cuts.append(cyl(x, y, po['head_bore'], po['floor'], z_top + 1))
-        under_lid.append(('post ' + ref, x, y, po['od'] / 2, 0.0))
+        solid('post ' + ref, 'post ' + ref, 0.0, z_in, circle=(x, y, po['od'] / 2))
         post_keep.append((x, y, po['od'] / 2))
         features['posts'].append({'ref': ref, 'x': round(x, 2), 'y': round(y, 2)})
 
@@ -390,15 +434,7 @@ def make_plan(cfg, cfg_dir):
         top = e['top'] if 'top' in e else ptop + e.get('above', 1.0)
         m = e.get('margin', 1.0)
         a0, a1 = (rect[0] - m, rect[2] + m) if side in ('top', 'bottom') else (rect[1] - m, rect[3] + m)
-        z0 = z_bot - 1
-        if side == 'bottom':
-            cuts.append(box(a0, oy0 - 1, z0, a1, -c + 1, top))
-        elif side == 'top':
-            cuts.append(box(a0, H + c - 1, z0, a1, oy1 + 1, top))
-        elif side == 'left':
-            cuts.append(box(ox0 - 1, a0, z0, -c + 1, a1, top))
-        else:
-            cuts.append(box(W + c - 1, a0, z0, ox1 + 1, a1, top))
+        cuts.append(wall_cut(side, a0, a1, z_bot - 1, top))
         notches.append((side, a0, a1, top))
         features['notches'].append({'refs': e['refs'], 'wall': side, 'from': round(a0, 2), 'to': round(a1, 2),
                                     'top': round(top, 2), 'note': e.get('note', '')})
@@ -408,29 +444,43 @@ def make_plan(cfg, cfg_dir):
     # parts that reach past the inside of a wall need an opening
     for p in parts:
         r = p['rect']
-        out = r[0] < -c or r[1] < -c or r[2] > W + c or r[3] > H + c
+        out = r[0] < ix0 or r[1] < iy0 or r[2] > ix1 or r[3] > iy1
         if out and not any(p['ref'] in e['refs'] for e in cfg.get('edge_openings', [])):
             problems.append('%s reaches past the inside of the %s wall and has no opening' % (p['ref'], wall_of(r)))
 
-    # the fan, on top of the lid, blowing down through a grille; nuts held in bosses under the lid
+    # the fan, blowing down through a grille in the lid: on top of the lid, its nuts held in bosses
+    # under it; or under the lid ("mount": "inside"), its screws through the lid and the fan into nuts
+    # under the fan
     fan = cfg.get('fan')
     fan_rect = None
+    inside = bool(fan) and fan.get('mount', 'lid') == 'inside'
     if fan:
         fx, fy = P(*fan['center'])
         s, hs = fan['size'], fan['hole_spacing'] / 2
         fan_rect = (fx - s / 2, fy - s / 2, fx + s / 2, fy + s / 2)
-        if fan_rect[0] < ox0 + 1 or fan_rect[2] > ox1 - 1 or fan_rect[1] < oy0 + 1 or fan_rect[3] > oy1 - 1:
-            problems.append('The fan does not fit on the lid')
-        zb = z_in - fan['boss_h']
-        for dx in (-hs, hs):
-            for dy in (-hs, hs):
-                x, y = fx + dx, fy + dy
-                joins.append(cyl(x, y, fan['boss_od'], zb, z_in + 0.2))
-                cuts.append(cyl(x, y, fan['hole'], zb - 1, z_top + 1))
-                cuts.append(hexagon(x, y, fan['nut_af'], zb - 1, zb + fan['nut_depth'], 0.0))
-                under_lid.append(('fan screw boss', x, y, fan['boss_od'] / 2, zb - fan.get('screw_below', 2.0)))
+        if inside:
+            fz0 = z_in - fan['thickness']
+            solid('fan', 'fan', fz0, z_in, rect=fan_rect, loose=True)
+            for dx in (-hs, hs):
+                for dy in (-hs, hs):
+                    x, y = fx + dx, fy + dy
+                    cuts.append(cyl(x, y, fan['hole'], z_in - 1, z_top + 1))
+                    solid('fan\'s nut', 'fan', fz0 - fan.get('screw_below', 3.5), fz0,
+                          circle=(x, y, fan['nut_af'] / math.sqrt(3)), loose=True)
+        else:
+            if fan_rect[0] < ox0 + 1 or fan_rect[2] > ox1 - 1 or fan_rect[1] < oy0 + 1 or fan_rect[3] > oy1 - 1:
+                problems.append('The fan does not fit on the lid')
+            zb = z_in - fan['boss_h']
+            for dx in (-hs, hs):
+                for dy in (-hs, hs):
+                    x, y = fx + dx, fy + dy
+                    joins.append(cyl(x, y, fan['boss_od'], zb, z_in + 0.2))
+                    cuts.append(cyl(x, y, fan['hole'], zb - 1, z_top + 1))
+                    cuts.append(hexagon(x, y, fan['nut_af'], zb - 1, zb + fan['nut_depth'], 0.0))
+                    solid('fan screw boss', 'fan', zb - fan.get('screw_below', 2.0), z_in,
+                          circle=(x, y, fan['boss_od'] / 2))
         cuts += grille(fx, fy, fan['grille_d'], fan['slot'], fan['rib'], z_in - 0.01, z_top + 1, fan.get('slots_along', 'x'))
-        ch = fan.get('cable_hole')
+        ch = None if inside else fan.get('cable_hole')
         if ch:
             tx, ty = P(*fps[ch['toward']]['at'][:2])
             dx, dy = tx - fx, ty - fy
@@ -445,8 +495,9 @@ def make_plan(cfg, cfg_dir):
             for (px, py, pr) in post_keep:
                 if circle_hits_rect(px, py, pr + 1, (hx - hw / 2, hy - hh / 2, hx + hw / 2, hy + hh / 2)):
                     problems.append('The fan cable hole is on a post')
-        features['fan'] = {'x': round(fx, 2), 'y': round(fy, 2), 'size': s, 'thickness': fan['thickness']}
-        if fan.get('guard'):
+        features['fan'] = {'x': round(fx, 2), 'y': round(fy, 2), 'size': s, 'thickness': fan['thickness'],
+                           'mount': 'inside' if inside else 'lid'}
+        if fan.get('guard') and not inside:
             g = fan['guard']
             gz0 = z_top + fan['thickness']
             body = {'name': 'Fan guard', 'print': True,
@@ -468,13 +519,79 @@ def make_plan(cfg, cfg_dir):
             zs = bt['actuator_top'] + bt['sleeve_gap']
             joins.append(cyl(x, y, bt['sleeve_od'], zs, z_in + 0.2))
             cuts.append(cyl(x, y, bt['bore'], zs - 1, z_top + 1))
-            under_lid.append(('sleeve ' + b['ref'], x, y, bt['sleeve_od'] / 2, zs))
+            solid('sleeve ' + b['ref'], 'sleeve ' + b['ref'], zs, z_in, circle=(x, y, bt['sleeve_od'] / 2))
             button_keep.append((x, y, bt['sleeve_od'] / 2))
             features['buttons'].append({'ref': b['ref'], 'label': b['label'], 'x': round(x, 2), 'y': round(y, 2)})
             hz = z_top + bt['head_gap']
             extra.append({'name': 'Plunger %s %s' % (b['ref'], b['label']), 'print': True,
                           'start': cyl(x, y, bt['plunger_d'], bt['actuator_top'], hz + 0.2),
                           'ops': [{'op': 'join', 'shape': cyl(x, y, bt['head_d'], hz, hz + bt['head_h'])}]})
+
+    # a display under the lid: its face against the lid's underside, seen through a window; four
+    # bosses down from the lid to its board, and screws from behind through its board into them
+    dp = cfg.get('display')
+    window = None
+    display_ref = []
+    if dp:
+        dcx, dcy = P(*dp['center'])
+        rot = int(dp.get('rotation', 0)) % 360
+        if rot not in (0, 90, 180, 270):
+            sys.exit('display.rotation must be 0, 90, 180 or 270')
+        rc, rs = {0: (1, 0), 90: (0, 1), 180: (-1, 0), 270: (0, -1)}[rot]
+
+        def D(dx, dy):  # the display's own frame (x right, y up on its face, its board's centre the origin) -> plan
+            return dcx + dx * rc - dy * rs, dcy + dx * rs + dy * rc
+
+        def DR(off, size):  # a rectangle on the display, by its centre and size -> plan rectangle
+            pts = [D(off[0] + sx * size[0] / 2, off[1] + sy * size[1] / 2) for sx in (-1, 1) for sy in (-1, 1)]
+            return (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
+
+        pw, ph, pt = dp['pcb']
+        fr, vw, hl, bo = dp['frame'], dp['view'], dp['holes'], dp['boss']
+        z_front = z_in - fr['height']  # the display's board, its front face
+        z_back = z_front - pt
+        pcb_rect = DR((0, 0), (pw, ph))
+        frame_rect = DR(fr.get('offset', (0, 0)), fr['size'])
+        m = vw.get('margin', 1.0)
+        window = DR(vw.get('offset', (0, 0)), (vw['size'][0] + 2 * m, vw['size'][1] + 2 * m))
+        cuts.append(box(window[0], window[1], z_in - 1, window[2], window[3], z_top + 1))
+        solid('display\'s board', 'display', z_back - dp.get('behind', 0.0), z_front, rect=pcb_rect, loose=True)
+        solid('display\'s face', 'display', z_front, z_in, rect=frame_rect, loose=True)
+        holes = []
+        ho = hl.get('offset', (0, 0))
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                x, y = D(ho[0] + sx * hl['spacing'][0] / 2, ho[1] + sy * hl['spacing'][1] / 2)
+                joins.append(cyl(x, y, bo['od'], z_front, z_in + 0.2))
+                cuts.append(cyl(x, y, bo['pilot'], z_front - 1, z_top - bo.get('skin', 1.0)))
+                solid('display\'s boss', 'display boss', z_front, z_in, circle=(x, y, bo['od'] / 2))
+                holes.append([round(x, 2), round(y, 2)])
+        extras = []
+        for e in dp.get('extras', []):
+            r = e['rect']
+            rr = DR(((r[0] + r[2]) / 2, (r[1] + r[3]) / 2), (r[2] - r[0], r[3] - r[1]))
+            solid('display\'s ' + e['name'], 'display', z_back - e['depth'], z_back, rect=rr, loose=True)
+            extras.append({'name': e['name'], 'rect': [round(v, 2) for v in rr], 'z0': round(z_back - e['depth'], 2)})
+            display_ref.append({'name': 'Display ' + e['name'], 'shape': box(rr[0], rr[1], z_back - e['depth'], rr[2], rr[3], z_back)})
+        display_ref = [{'name': 'Display board', 'shape': box(*pcb_rect[:2], z_back, *pcb_rect[2:], z_front)},
+                       {'name': 'Display face', 'shape': box(*frame_rect[:2], z_front, *frame_rect[2:], z_in)}] + display_ref
+        for s2 in solids:
+            if s2['group'].startswith(('post', 'sleeve')) and plan_overlap(s2, {'rect': window}, 1.0):
+                problems.append('The display\'s window is on the %s' % s2['name'])
+        if fan_rect and rects_overlap(window, fan_rect, 1.0):
+            problems.append('The display\'s window is on the fan')
+        features['display'] = {'name': dp.get('name', 'display'), 'x': round(dcx, 2), 'y': round(dcy, 2), 'rotation': rot,
+                               'pcb': [round(v, 2) for v in pcb_rect], 'face': [round(v, 2) for v in frame_rect],
+                               'window': [round(v, 2) for v in window], 'holes': holes, 'extras': extras,
+                               'board_front': round(z_front, 2), 'board_back': round(z_back, 2)}
+        report.append('Display: %s. Its face is against the lid\'s underside, behind a %.1f x %.1f mm window; its board, '
+                      '%.1f mm under the lid, is held by four screws from behind into bosses (%.1f mm pilot holes, '
+                      '%.1f mm deep from the board)' % (
+                          dp.get('name', 'display'), window[2] - window[0], window[3] - window[1], fr['height'],
+                          bo['pilot'], z_top - bo.get('skin', 1.0) - z_front))
+    if inside:
+        report.append('Fan under the lid, %.1f to %.1f mm over the board; its nuts reach down to %.1f mm' % (
+            z_in - fan['thickness'], z_in, z_in - fan['thickness'] - fan.get('screw_below', 3.5)))
 
     # windows over the LEDs
     lw = cfg.get('led_windows')
@@ -485,8 +602,12 @@ def make_plan(cfg, cfg_dir):
                 continue
             x, y = P(*fps[ref]['at'][:2])
             why = None
+            seen = {'circle': (x, y, lw['d'] / 2 + 1)}
+            covered = [s2 for s2 in solids if s2['group'] in ('fan', 'display', 'display boss') and plan_overlap(s2, seen)]
             if fan_rect and circle_hits_rect(x, y, lw['d'] / 2 + 1, fan_rect):
                 why = 'under the fan'
+            elif covered:
+                why = 'under the ' + ('fan' if covered[0]['group'] == 'fan' else 'display')
             elif any(math.hypot(x - px, y - py) < pr + lw['d'] / 2 + 1 for px, py, pr in post_keep + button_keep):
                 why = 'on a post or sleeve'
             if why:
@@ -510,14 +631,14 @@ def make_plan(cfg, cfg_dir):
         z0, z1 = v['z0'], z_in - v['top_margin']
         for side in v['walls']:
             along_x = side in ('top', 'bottom')
-            lo, hi = (-c, W + c) if along_x else (-c, H + c)
+            lo, hi = (ix0, ix1) if along_x else (iy0, iy1)
             free = [(lo + v['end_margin'], hi - v['end_margin'])]
             for (s2, a0, a1, top) in notches:
                 if s2 == side:
                     free = subtract(free, a0 - v['keepout'], a1 + v['keepout'])
             for (px, py, pr) in post_keep:
                 near = {'left': px, 'right': W - px, 'bottom': py, 'top': H - py}[side]
-                if near < pr + c + v['keepout']:
+                if near < pr + clr[side] + v['keepout']:
                     a = px if along_x else py
                     free = subtract(free, a - pr - v['keepout'], a + pr + v['keepout'])
             for s2, e in free:
@@ -527,28 +648,34 @@ def make_plan(cfg, cfg_dir):
                 start = (s2 + e) / 2 - (n - 1) * v['pitch'] / 2
                 for k in range(n):
                     a = start + k * v['pitch']
-                    if side == 'bottom':
-                        cuts.append(box(a - v['slot'] / 2, oy0 - 1, z0, a + v['slot'] / 2, -c + 1, z1))
-                    elif side == 'top':
-                        cuts.append(box(a - v['slot'] / 2, H + c - 1, z0, a + v['slot'] / 2, oy1 + 1, z1))
-                    elif side == 'left':
-                        cuts.append(box(ox0 - 1, a - v['slot'] / 2, z0, -c + 1, a + v['slot'] / 2, z1))
-                    else:
-                        cuts.append(box(W + c - 1, a - v['slot'] / 2, z0, ox1 + 1, a + v['slot'] / 2, z1))
+                    cuts.append(wall_cut(side, a - v['slot'] / 2, a + v['slot'] / 2, z0, z1))
                     features['vents'].append({'wall': side, 'at': round(a, 2)})
         area = len(features['vents']) * v['slot'] * (z1 - z0)
         report.append('%d vents, %.0f mm2 open in the walls' % (len(features['vents']), area))
 
-    # what hangs under the lid must clear every part
-    worst = math.inf
-    for name, x, y, r, zlow in under_lid:
+    # what is under the lid must clear every part, the walls and everything else under the lid
+    worst, worst_at = math.inf, ''
+    for s2 in solids:
         for p in parts:
-            if circle_hits_rect(x, y, r, p['rect']):
-                gap = zlow - p['top']
-                worst = min(worst, gap)
+            if plan_overlap(s2, {'rect': p['rect']}):
+                gap = s2['z0'] - p['top']
+                if gap < worst:
+                    worst, worst_at = gap, '%s over %s' % (s2['name'], p['ref'])
                 if gap < cfg.get('min_gap', 0.5):
-                    problems.append('The %s (down to %.1f mm) is over %s (%.1f mm tall)' % (name, zlow, p['ref'], p['top']))
-    report.append('Least gap under a post, sleeve or boss: %.1f mm' % worst)
+                    problems.append('The %s (down to %.1f mm) is over %s (%.1f mm tall)' % (s2['name'], s2['z0'], p['ref'], p['top']))
+        if 'rect' in s2:
+            r = s2['rect']
+            for side, near in (('left', r[0] - ix0), ('right', ix1 - r[2]), ('bottom', r[1] - iy0), ('top', iy1 - r[3])):
+                if near < 0.5:
+                    problems.append('The %s is %.1f mm from the inside of the %s wall' % (s2['name'], near, side))
+    for i, a in enumerate(solids):
+        for b in solids[i + 1:]:
+            if a['group'] == b['group'] or not (a['loose'] or b['loose']) or min(a['z1'], b['z1']) <= max(a['z0'], b['z0']):
+                continue  # the cover's own posts, sleeves and bosses may merge
+            gap = 0.0 if {a['group'], b['group']} == {'display', 'display boss'} else 0.5
+            if plan_overlap(a, b, gap):
+                problems.append('The %s and the %s are within %.1f mm of each other' % (a['name'], b['name'], gap))
+    report.append('Least gap between a part and what is over it under the lid: %.1f mm (%s)' % (worst, worst_at))
     report.append('Least gap between a part and the lid: %.1f mm (%s)' % (z_in - tallest['top'], tallest['ref']))
 
     cover['ops'] += [{'op': 'join', 'shape': s} for s in joins] + [{'op': 'cut', 'shape': s} for s in cuts]
@@ -565,8 +692,10 @@ def make_plan(cfg, cfg_dir):
     if fan:
         fx, fy = features['fan']['x'], features['fan']['y']
         s = fan['size']
+        fz = z_in - fan['thickness'] if inside else z_top
         reference.append({'name': 'Fan %gx%gx%g' % (s, s, fan['thickness']),
-                          'shape': box(fx - s / 2, fy - s / 2, z_top, fx + s / 2, fy + s / 2, z_top + fan['thickness'])})
+                          'shape': box(fx - s / 2, fy - s / 2, fz, fx + s / 2, fy + s / 2, fz + fan['thickness'])})
+    reference += display_ref
 
     plan = {
         'name': cfg['name'], 'title': cfg.get('title', cfg['name']),
@@ -636,8 +765,19 @@ def svg(plan, parts, cfg):
         s = fa['size']
         out.append(rect(fa['x'] - s / 2, fa['y'] - s / 2, fa['x'] + s / 2, fa['y'] + s / 2, fill='none', stroke='#1f5fbf',
                         stroke_dasharray='5 3', stroke_width='1.5'))
-        out.append('<text x="%.1f" y="%.1f" fill="#1f5fbf">fan %gx%gx%g on the lid</text>' % (
-            X(fa['x'] - s / 2), Y(fa['y'] + s / 2) - 3, s, s, fa['thickness']))
+        out.append('<text x="%.1f" y="%.1f" fill="#1f5fbf">fan %gx%gx%g %s the lid</text>' % (
+            X(fa['x'] - s / 2), Y(fa['y'] + s / 2) - 3, s, s, fa['thickness'],
+            'under' if fa.get('mount') == 'inside' else 'on'))
+    if 'display' in f:
+        d = f['display']
+        for r, dash, wid in [(d['pcb'], '5 3', '1.5'), (d['face'], 'none', '0.8')] + [(e['rect'], '2 2', '1') for e in d['extras']]:
+            out.append(rect(r[0], r[1], r[2], r[3], fill='none', stroke='#8a2be2', stroke_dasharray=dash, stroke_width=wid))
+        for e in d['extras']:
+            r = e['rect']
+            out.append('<text x="%.1f" y="%.1f" fill="#8a2be2" font-size="7">%s</text>' % (X(r[0]) + 2, Y(r[1]) - 3, e['name']))
+        r = d['pcb']
+        out.append('<text x="%.1f" y="%.1f" fill="#8a2be2" font-weight="bold" text-anchor="middle">%s, under the lid</text>' % (
+            (X(r[0]) + X(r[2])) / 2, Y(r[1]) - 5, d['name']))
     for op in cover['ops'][1:]:
         sh = op['shape']
         if op['op'] == 'join' and sh['type'] == 'cyl':
@@ -670,8 +810,13 @@ def svg(plan, parts, cfg):
             x0, x1 = (o['x0'], inner['x0']) if side == 'left' else (inner['x1'], o['x1'])
             out.append(rect(x0, a - 1, x1, a + 1, fill='#40a040'))
     yy = top_h
-    out.append('<text x="%d" y="%.0f" font-size="10">Legend: grey parts (darker = taller, mm), orange posts, sleeves and '
-               'bosses under the lid, blue holes and slots through the lid, red wall openings, green wall vents.</text>' % (M, yy - 8))
+    legend = ['Legend: grey parts (darker = taller, mm), orange posts, sleeves and bosses under the lid, blue holes and slots '
+              'through the lid, red wall openings, green wall vents.']
+    if 'display' in f:
+        legend.append('Purple: the display, its board dashed, its face solid, what is behind it dotted.')
+        yy += 13
+    for k, line in enumerate(legend):
+        out.append('<text x="%d" y="%.0f" font-size="10">%s</text>' % (M, yy - 8 - 13 * (len(legend) - 1 - k), line))
 
     # the walls, each seen from outside
     for side in walls:
@@ -742,15 +887,16 @@ def main():
     with open(os.path.join(out_dir, 'cover_plan.json'), 'w', encoding='utf-8', newline='\n') as fh:
         json.dump(plan, fh, indent=1)
         fh.write('\n')
-    with open(os.path.join(cfg_dir, 'cover_check.svg'), 'w', encoding='utf-8', newline='\n') as fh:
+    check = cfg.get('check_svg', 'cover_check.svg')
+    with open(os.path.join(cfg_dir, check), 'w', encoding='utf-8', newline='\n') as fh:
         fh.write(svg(plan, parts, cfg) + '\n')
     for line in plan['report']:
         print(line)
     for p in plan['problems']:
         print('PROBLEM:', p)
     n = sum(len(b['ops']) + 1 for b in plan['bodies'])
-    print('Wrote %s (%d bodies, %d shapes) and cover_check.svg' % (os.path.relpath(os.path.join(out_dir, 'cover_plan.json'), cfg_dir),
-                                                                   len(plan['bodies']), n))
+    print('Wrote %s (%d bodies, %d shapes) and %s' % (os.path.relpath(os.path.join(out_dir, 'cover_plan.json'), cfg_dir),
+                                                      len(plan['bodies']), n, check))
     return 1 if plan['problems'] else 0
 
 

@@ -731,6 +731,10 @@ stands on the board at H1-H4, with openings for J301/J302, J2, J6, J1 and J311's
 under the fan, and plungers for the three buttons. Nothing on the board changed. Not yet run in Fusion,
 printed or fitted (`enclosure/README.md`).
 
+**2026-12-05: the cover built in Fusion 360** (the user). `make_cover.py`, shared with the Booster's
+repository, gained a display under the lid, a fan under the lid and a clearance for each wall, for
+the Booster's covers with a display. This cover came out the same; only a line of its report changed.
+
 ## Planned for v2
 
 - Whatever int_v1's bring-up finds.

@@ -91,17 +91,22 @@ the Fusion script again.
 
 | Key | What it sets |
 |---|---|
+| `name`, `title`, `check_svg` | The script folder, the title, and the drawing's file name (`cover_check.svg` if not given) |
 | `board`, `kicad_cli` | The board, and where `kicad-cli` is |
 | `model_search_dirs` | Where to find a 3D model the board names by a path that does not exist here (the board's SamacSys models name an `H:` drive) |
 | `part_heights` | Heights for parts with no 3D model |
 | `part_adjust` | Parts whose real size differs from the model: a height, or the box grown toward an edge |
-| `shell` | Clearance to the board, wall and lid thickness, room above the tallest part, corner radius. `inner_height` there overrides the room |
+| `shell` | Clearance to the board (one number, or each side's: `left`, `right`, `bottom`, `top`), wall and lid thickness, room above the tallest part, corner radius. `inner_height` there overrides the room |
 | `posts` | The mounting holes the posts stand on; post, hole and counterbore sizes; the counterbore's floor |
 | `edge_openings` | The parts that need an opening in a wall, and its height (`top`, or `above` the part) |
-| `fan` | Its centre (KiCad mm), size, screw pattern, bosses and nut pockets, grille, cable hole, guard |
+| `fan` | Its centre (KiCad mm), size, screw pattern, grille. On the lid: bosses and nut pockets, cable hole, guard. `mount` `inside` puts it under the lid instead |
+| `display` | Not used here: a display under the lid, as in the Booster's covers with a display |
 | `buttons` | The buttons with sleeves and plungers, and their sizes |
 | `led_windows` | The windows' size; `skip` leaves out an LED |
 | `vents` | Which walls, slot width and pitch, how high, and how far from corners, posts and openings |
+
+`make_cover.py` and the Fusion script are the same files as in the Booster's board repository, whose
+`enclosure/README.md` describes the fan under the lid and the display.
 
 ## What was checked, and what was not
 
@@ -114,5 +119,5 @@ the Fusion script again.
   front 2.5 mm further out (5.9 mm past the board's edge; it passes the wall's outside by 3 mm).
 - The openings for the plugs of J1, J2 and J6 are sized from the headers' models plus room for the
   plugs; the plugs themselves were not measured.
-- The Fusion script was checked against Fusion's API reference and run against a stand-in for it; not
-  yet in Fusion itself. Nothing has been printed or fitted yet.
+- The Fusion script built the cover in Fusion 360 (the user, 2026-12-05). Nothing has been printed or
+  fitted yet.

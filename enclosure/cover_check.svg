@@ -477,6 +477,6 @@
 <text x="30" y="1370" font-size="10">No window over D102: under the fan</text>
 <text x="30" y="1383" font-size="10">No window over D201: under the fan</text>
 <text x="30" y="1396" font-size="10">50 vents, 2000 mm2 open in the walls</text>
-<text x="30" y="1409" font-size="10">Least gap under a post, sleeve or boss: 2.5 mm</text>
+<text x="30" y="1409" font-size="10">Least gap between a part and what is over it under the lid: 2.5 mm (sleeve SW301 over SW301)</text>
 <text x="30" y="1422" font-size="10">Least gap between a part and the lid: 2.0 mm (R4)</text>
 </svg>

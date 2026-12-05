@@ -1,11 +1,12 @@
 """Builds the board's top cover in Fusion 360 from cover_plan.json, in this script's folder.
 
 In Fusion: Utilities > Add-Ins > Scripts and Add-Ins, the "+" beside My Scripts, pick this
-folder, then Run. It opens a new design, in mm, with these components:
+folder, then Run. It opens a new design, in mm, with these components (those the plan has):
   Cover            the cover, printed lid down
-  Fan guard        printed on its own; it goes on top of the fan
+  Fan guard        printed on its own; it goes on top of a fan on the lid
   Plungers         the loose pins for the buttons, printed on their own
-  Board reference  the board and its taller parts, to check the fit; not for printing
+  Board reference  the board and its taller parts, the fan and any display, to check the
+                   fit; not for printing
 Every body is placed as it is when assembled. To print one, right-click it and Save As Mesh
 (or Utilities > 3D Print), and lay it flat in the slicer.
 

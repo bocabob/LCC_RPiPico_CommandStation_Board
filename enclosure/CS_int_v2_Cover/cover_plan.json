@@ -2157,7 +2157,8 @@
    "x": 66.93,
    "y": 37.04,
    "size": 40,
-   "thickness": 10
+   "thickness": 10,
+   "mount": "lid"
   }
  },
  "report": [
@@ -2168,7 +2169,7 @@
   "No window over D102: under the fan",
   "No window over D201: under the fan",
   "50 vents, 2000 mm2 open in the walls",
-  "Least gap under a post, sleeve or boss: 2.5 mm",
+  "Least gap between a part and what is over it under the lid: 2.5 mm (sleeve SW301 over SW301)",
   "Least gap between a part and the lid: 2.0 mm (R4)"
  ],
  "problems": []
