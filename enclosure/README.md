@@ -52,6 +52,18 @@ The script builds the bodies from `CS_int_v2_Cover/cover_plan.json`. It has no h
 the cover, change `cover_settings.json`, make the plan again, and run the script again. Or edit the
 bodies in Fusion.
 
+**Already made** (the user, 2026-12-06), in `CS_int_v2_Cover/`:
+
+- `Command Station v2 Cover.f3d`, the design as the script built it;
+- `Command Station v2 Cover.stl`, the cover alone, ready for the slicer;
+- `Command Station v2 Cover Plungers.stl`, the three plungers.
+
+The meshes are placed as assembled, lid up and heads up: turn them over in the slicer
+([Printing](#printing)). Fusion exported the whole design, Board reference included; the cover and the
+plungers were split from that file, Fusion's triangles unchanged, each shell closed. After any change
+to the cover, export them again: right-click the Cover component and Save As Mesh, then the Plungers
+component, leaving out the Board reference.
+
 ## Printing
 
 - **PETG or ASA, not PLA.** The track driver warms the air under the cover, and PLA softens near
@@ -63,7 +75,8 @@ bodies in Fusion.
 ### In resin
 
 Not tried yet. The cover fits a 10-inch MSLA printer: the Elegoo Saturn 4 Ultra's plate is
-218.9 x 122.9 mm. It takes roughly 65-75 mL of resin before supports.
+218.9 x 122.9 mm. It is 66 mL of resin before supports (the STL's volume), and the plungers about
+1 mL.
 
 - **A tough resin with a heat deflection near PETG's,** such as Siraya Tech Blu: 70 °C at 0.455 MPa
   and 32 % elongation at break, from its data sheet.

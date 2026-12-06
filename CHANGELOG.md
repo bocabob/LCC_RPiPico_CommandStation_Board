@@ -763,6 +763,13 @@ was 30, with the fan and its guard on top.
 
 **2026-12-06: built in Fusion 360** (the user), 27 mm high with the fan under the lid, as above.
 
+**2026-12-06: the cover's Fusion design and STLs (the user).** Exported into `CS_int_v2_Cover/`:
+`Command Station v2 Cover.f3d` and an STL. Fusion's STL held the whole design: the cover, the plungers
+in place and the Board reference, so as it was a slicer would have printed the board's part boxes too.
+It was split into the cover alone (the same file name, 66 mL) and `Command Station v2 Cover
+Plungers.stl` (1.2 mL), Fusion's triangles unchanged, every shell closed; the README's resin figure is
+now these.
+
 ## Planned for v2
 
 - Whatever int_v1's bring-up finds.
