@@ -160,6 +160,6 @@ the Fusion script again.
   front 2.5 mm further out (5.9 mm past the board's edge; it passes the wall's outside by 3 mm).
 - The openings for the plugs of J1, J2 and J6 are sized from the headers' models plus room for the
   plugs; the plugs themselves were not measured.
-- The Fusion script built the cover in Fusion 360 (the user, 2026-12-05). It was remade on
-  2026-12-06, 27 mm high with the fan under the lid and light pipes, and has not been built in Fusion
-  since. Nothing has been printed or fitted yet.
+- The Fusion script built the cover in Fusion 360 (the user, 2026-12-05), and again on 2026-12-06,
+  remade 27 mm high with the fan under the lid and light pipes (the user). Nothing has been printed
+  or fitted yet.

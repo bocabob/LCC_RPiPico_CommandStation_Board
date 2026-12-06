@@ -761,6 +761,8 @@ was 30, with the fan and its guard on top.
 - R4 standing up, as KiCad's model has it, no longer fits under the fan.
 - Remade and checked by the script only; not yet built in Fusion (`enclosure/README.md`).
 
+**2026-12-06: built in Fusion 360** (the user), 27 mm high with the fan under the lid, as above.
+
 ## Planned for v2
 
 - Whatever int_v1's bring-up finds.
