@@ -746,6 +746,21 @@ than `merge` share one pipe, as D103/D104 here would. This cover does not use th
 the same. The README notes that R4 is fitted lying flat, 7 mm high (the user, 2026-12-06), so this
 cover could come down from 30 mm to about 23.5; it still allows for KiCad's 24 mm.
 
+**2026-12-06: the fan under the lid, and light pipes (the user asked).** The cover is 27 mm high: it
+was 30, with the fan and its guard on top.
+- R4 at 7 mm, as fitted.
+- The fan under the lid, as in the Booster's display covers (the user: cleaner): no bosses, nut
+  pockets, cable hole or guard; M3 x 16 screws through the lid and the fan into nuts under it, and its
+  plug onto J402 inside.
+- Inside 23 mm, the fan 13 mm above the board and 6 mm over R4. The cover would pass at 20 mm, but the
+  fan would then be 3 mm over R4, too close for its air to get out; 23 mm also matches the Booster's
+  plain cover, where the fan's nuts over J1/J6 set it. With the fan left on the lid it could have
+  been 23.5 mm, set by the LCC jacks' wall opening.
+- Light pipes instead of windows, over D2, D103/D104 (one pipe between them), D304, D307 and D308; the
+  rods 23.8 mm.
+- R4 standing up, as KiCad's model has it, no longer fits under the fan.
+- Remade and checked by the script only; not yet built in Fusion (`enclosure/README.md`).
+
 ## Planned for v2
 
 - Whatever int_v1's bring-up finds.

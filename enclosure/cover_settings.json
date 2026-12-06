@@ -10,14 +10,17 @@
   "part_adjust": {
     "J301": {"top": 16.0, "extend": {"top": 2.5},
              "note": "MTJ-881X1: 16 mm tall, its front 2.5 mm ahead of the MTJ-880X1 model's (CHANGELOG, 2026-12-04)"},
-    "J302": {"top": 16.0, "extend": {"top": 2.5}, "note": "as J301"}
+    "J302": {"top": 16.0, "extend": {"top": 2.5}, "note": "as J301"},
+    "J402": {"top": 10.0, "note": "with the fan's plug on it"},
+    "R4": {"top": 7.0, "note": "lies flat, its leads bent down: 7 mm above the board as fitted on int_v1 (the user, 2026-12-06). KiCad's model stands it up, 24 mm"}
   },
   "default_height": 3.0,
   "min_gap": 0.5,
   "reference_min_height": 2.0,
   "elevation_depth": 12.0,
 
-  "shell": {"clearance": 0.5, "wall": 2.4, "lid": 2.4, "headroom": 2.0, "corner_radius": 4.0, "skirt": 0.0},
+  "shell": {"clearance": 0.5, "wall": 2.4, "lid": 2.4, "headroom": 2.0, "inner_height": 23.0,
+            "corner_radius": 4.0, "skirt": 0.0},
   "posts": {"holes": ["H1", "H2", "H3", "H4"], "od": 9.0, "hole": 3.4, "head_bore": 6.4, "floor": 3.0},
   "edge_openings": [
     {"refs": ["J301", "J302"], "above": 1.0, "margin": 0.8, "note": "the LCC jacks"},
@@ -26,16 +29,17 @@
     {"refs": ["J1"], "top": 16.0, "note": "the main track's plug"},
     {"refs": ["J311"], "wall": "right", "top": 5.0, "margin": 0.5, "note": "the display's flat cable"}
   ],
-  "fan": {"center": [164.0, 110.0], "size": 40, "thickness": 10, "hole_spacing": 32, "hole": 3.4,
-          "boss_od": 9.0, "boss_h": 4.0, "nut_af": 5.8, "nut_depth": 2.8, "screw_below": 2.0,
+  "fan": {"mount": "inside", "center": [164.0, 110.0], "size": 40, "thickness": 10, "hole_spacing": 32,
+          "hole": 3.4, "nut_af": 5.8, "screw_below": 3.5,
           "grille_d": 36, "slot": 2.4, "rib": 1.6, "slots_along": "x",
-          "cable_hole": {"toward": "J402", "w": 7, "l": 10, "gap": 2, "along": 0.0},
-          "guard": {"thickness": 2.0}},
+          "note": "under the lid, blowing down through the grille: M3 x 16 screws through the lid and the fan into nuts under it"},
   "buttons": {"parts": [{"ref": "SW301", "label": "Reset"}, {"ref": "SW302", "label": "Blue"},
                         {"ref": "SW303", "label": "Gold"}],
               "actuator_top": 1.5, "sleeve_gap": 2.5, "sleeve_od": 8.0, "bore": 4.6,
               "plunger_d": 4.0, "head_d": 8.0, "head_h": 1.6, "head_gap": 1.0},
-  "led_windows": {"d": 3.5},
+  "led_windows": {"d": 3.5,
+                  "pipes": {"bore": 3.3, "wall": 1.2, "gap": 1.0, "rod_gap": 0.5, "merge": 3.0, "proud": 0.0,
+                            "note": "a sleeve from the lid to just over each LED, for a clear acrylic rod, 3 mm or 1/8 inch"}},
   "vents": {"walls": ["top", "right", "bottom", "left"], "slot": 2.0, "pitch": 5.0, "z0": 2.0,
             "top_margin": 4.0, "end_margin": 6.0, "keepout": 3.0}
 }
