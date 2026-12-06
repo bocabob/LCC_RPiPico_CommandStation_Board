@@ -1,0 +1,73 @@
+{
+  "name": "CS_int_v2_Case_7in",
+  "title": "RPiPico_CS_int_v2 behind a 7-inch display",
+  "check_svg": "case_check_7in.svg",
+  "board": "../RPiPico_CS_int_v2.kicad_pcb",
+  "kicad_cli": "C:/Program Files/KiCad/10.0/bin/kicad-cli.exe",
+  "model_search_dirs": ["C:/GdriveBG/KiCad/SamacSys_Parts.3dshapes", "C:/GdriveBG/KiCad"],
+
+  "part_heights": {"J311": 2.5, "SW301": 1.5, "SW302": 1.5, "SW303": 1.5, "U201": 1.0,
+                   "U401": 1.7, "U402": 1.7, "IC305": 1.75},
+  "part_adjust": {
+    "J301": {"top": 16.0, "extend": {"top": 2.5},
+             "note": "MTJ-881X1: 16 mm tall, its front 2.5 mm ahead of the MTJ-880X1 model's (CHANGELOG, 2026-12-04)"},
+    "J302": {"top": 16.0, "extend": {"top": 2.5}, "note": "as J301"},
+    "J1": {"top": 16.0, "note": "with its plug, as the cover's opening"},
+    "J6": {"top": 16.0, "note": "with its plug"},
+    "J2": {"top": 12.0, "note": "with its plug"},
+    "J402": {"top": 10.0, "note": "with the fan's plug on it"},
+    "R4": {"top": 7.0, "note": "lies flat, its leads bent down: 7 mm above the board as fitted on int_v1 (the user, 2026-12-06). KiCad's model stands it up, 24 mm"}
+  },
+  "default_height": 3.0,
+  "min_gap": 0.5,
+  "reference_min_height": 2.0,
+
+  "display": {
+    "name": "EastRising ER-TFTM070-6, capacitive touch, flat cable",
+    "note": "All from the datasheet's drawing (p.10), in mm from the display board's left and bottom edges seen from the front. CON1's mouth and the cable's place are read off the drawing (+-0.5)",
+    "pcb": [180.0, 104.0, 1.6],
+    "glass_to_pcb": 5.2, "glass_to_pcb_tolerance": 0.3,
+    "behind": 3.2,
+    "behind_note": "the parts on the display board's back: 10.0 at most from the glass's front, less 5.2 and the board's 1.6",
+    "glass": [7.57, 2.02, 172.43, 101.98],
+    "glass_note": "the TFT, 164.86 x 99.96, the larger of it and the touch glass (164.5 x 99.6)",
+    "view": [14.17, 6.37, 169.05, 93.09],
+    "view_note": "the touch panel's visible area, 154.88 x 86.72, about the active area's centre (91.60, 49.73); the window is this",
+    "holes": [[3.0, 3.0], [177.0, 3.0], [3.0, 101.0], [177.0, 101.0]],
+    "hole_d": 1.6,
+    "flex_top": 2.0,
+    "flex_note": "the TFT's and the touch panel's flex tails wrap round the board's top edge",
+    "con1": {"mouth_from_right": 9.6, "cable_center_from_bottom": 43.13, "height": 2.4,
+             "note": "the 40-way ZIF on the board's back near its right edge, its mouth outward; pin 1 at the top"}
+  },
+
+  "ffc": {"length": 51.0, "tolerance": 1.5, "stiffener": 8.0, "insert": 3.5, "width": 41.0,
+          "note": "40-way, 1.0 mm pitch, 51 mm (2 in), contacts on the same sides as the cable that works on the bench: one U-bend does not change how either end sits in its connector"},
+
+  "shell": {"clearance": 0.5, "wall": 2.4, "corner_radius": 4.0, "back": 2.4, "plate": 2.5,
+            "joint": 17.0, "lip": {"height": 2.0, "thickness": 1.0, "clearance": 0.2},
+            "joint_note": "where the Front's walls meet the Back's, in mm over the board's parts side: over the plugs at the Back's walls (16 mm with theirs), so their openings are closed by the Front's walls above. A fascia can be as thick as the Front's walls are deep, the bezel's back less this (2026-12-06)"},
+  "bezel": {"cutout_clearance": 0.5, "lip_sides": 3.0, "lip_top_bottom": 12.0, "corner_radius": 5.0,
+            "land": 0.8, "center_on_window": true,
+            "screws": {"per_lip": 2, "hole": 3.8, "head": 7.4,
+                       "note": "No. 6 or 3.5 mm flat-head wood screws through the top and bottom lips into the fascia"}},
+  "display_bosses": {"od": 5.0, "pilot": 1.1, "skin": 1.0,
+                     "note": "M1.4 or No. 0 self-tapping screws, 6 mm, from behind through the display's 1.6 mm holes"},
+  "columns": {"od": 9.0, "pilot": 2.5, "depth": 8.0, "hole": 3.4, "counterbore": 6.4, "floor": 3.0,
+              "note": "in the Back's corners, in both parts: M3 x 10 thread-forming screws from behind, down counterbores in the Back's, through a 3 mm floor into the Front's"},
+  "posts": {"holes": ["H1", "H2", "H3", "H4"], "od": 8.0, "pilot": 2.5, "skin": 1.0,
+            "note": "the board hangs from the back panel on these: M3 x 8 thread-forming screws from the board's parts side"},
+  "fan": {"size": 40, "thickness": 10, "hole_spacing": 32, "hole": 3.4, "nut_af": 5.8, "screw_below": 3.5,
+          "grille_d": 36, "slot": 2.4, "rib": 1.6, "slots_along": "y", "gap_to_board": 1.0, "center_y": 30.8,
+          "note": "beside the board's left edge, under the back panel, blowing in: the air turns into the gap between the board's parts and the display and leaves by the vents on the far side, across D5/D6. M3 x 16 screws through the panel and the fan into nuts"},
+  "openings": [
+    {"refs": ["J6"], "wall": "bottom", "margin": 1.0, "note": "the supply's plug"},
+    {"refs": ["J1"], "wall": "bottom", "margin": 1.0, "note": "the main track's plug"},
+    {"refs": ["RPiPico301"], "wall": "bottom", "width": 12.0, "bottom": "panel", "top": -2.0, "note": "the Pico's USB: a window under the board"},
+    {"refs": ["J2"], "wall": "top", "margin": 1.0, "note": "the programming track's plug"},
+    {"refs": ["J301", "J302"], "wall": "top", "margin": 1.0, "note": "the LCC jacks, standing 3 mm out of the wall; their plugs' latches are on the board's side (tab down), reached from behind"}
+  ],
+  "vents": {"walls": {"right": [[-1000, 1000]], "top": [[60, 1000]], "bottom": [[60, 1000]]},
+            "slot": 2.0, "pitch": 5.0, "z0": 2.0, "z1": 15.0, "end_margin": 7.0, "keepout": 3.0,
+            "note": "only in the gap between the board's parts and the display, and only on the far side from the fan"}
+}

@@ -770,6 +770,58 @@ It was split into the cover alone (the same file name, 66 mL) and `Command Stati
 Plungers.stl` (1.2 mL), Fusion's triangles unchanged, every shell closed; the README's resin figure is
 now these.
 
+**2026-12-06: a case behind a 7-inch display (the user asked), in `enclosure/`:** `make_case.py`,
+`case_settings_7in.json` and the Fusion script `CS_int_v2_Case_7in/`.
+- **The arrangement:** the ER-TFTM070-6 in a bezel on the layout's fascia, and the board behind it on
+  the back panel.
+- **The board's parts face the display's back** (the user's choice), as with the display folded over
+  the board on the bench. A 51 mm flat cable then makes one U past the board's right edge, pin 1 to
+  pin 1. With the parts toward the back, pin 1 would meet pin 40, and an A-B cable does not change
+  that.
+- **The fan:** a 40 mm fan inside the back panel beside the board, blowing in across the board to
+  vents on the far side.
+- **The size:** 40.2 mm deep, 37.7 of it behind the fascia's face, and a bezel of 221 x 143 mm. Cut
+  the fascia 210.7 x 119.0 mm.
+- **The picture's way up:** the case holds the display with its cable on the right, the other way
+  round from a display folded over int_v1, and the display library cannot turn the picture. On the
+  bench the picture is upright with the cable on the right (the user, 2026-12-06), so the case is
+  right.
+- **Still to do:** checked by script only. Not yet built in Fusion, printed or fitted
+  (`enclosure/CASE_7IN.md`).
+
+**2026-12-06: the 7-inch case split (the user asked).** The user built the case in Fusion 360 and found
+the plugs on the board's top edge 6.8 mm inside the top wall, where an LCC plug could not be unlatched.
+The walls round the board are now on the Back, the walls round the display on the Front.
+- **Back:** the panel and walls 27.9 mm deep, its top wall 0.5 mm from the board's top edge, so the LCC
+  jacks stand 3 mm out of it, as on the top cover. The plugs' openings are open at the joint, so the
+  board goes in with the jacks.
+- **Front:** the bezel and a collar 9.8 mm deep, its top wall following the display, 12.2 mm further
+  out than the Back's. Between the two the case is open at the back, under the display: the LCC and
+  programming plugs go in there. The jacks are tab down, so a latch is pressed from behind.
+- **The joint** is 17 mm over the board's parts side. A 1.0 mm lip on the Back's left, right and bottom
+  walls fits inside the Front's. Four M3 x 10 screws go from behind, down counterbores in the Back's
+  corner columns, into the Front's. The fascia can be up to 9.8 mm thick.
+- **Unchanged:** the outline, the bezel, the fascia cutout, the display, the cable and the fan.
+- **Still to do:** checked by script only. Not yet built in Fusion, printed or fitted
+  (`enclosure/CASE_7IN.md`).
+
+**2026-12-06: a Front for the 10.1-inch display on the 7-inch case's Back (the user asked),** in
+`enclosure/`: `case_settings_10in.json`, the Fusion script `CS_int_v2_Case_10in/` and `CASE_10IN.md`.
+- **The Back is common:** `make_case.py` builds the 7-inch case's plan first and takes its Back as it
+  is (`back_from`). The two plans' Back bodies are identical.
+- **The display (ER-TFT101B4-1-5553)** covers the Back on every side but the right and stands 3.2 mm
+  higher, over the Back's lip and corner columns. A 60 mm flat cable makes the U past the Back's right
+  wall, which stays where it is.
+- **The Front:** a bezel 288.9 x 178.3 mm and walls 270.9 x 153.3 mm, 14.8 mm deep. It meets the Back
+  on the right wall only, over the lip. Cut the fascia 271.9 x 154.3 mm. The case is 45.2 mm deep.
+- **Holding the Back:** two screws at its right corner columns; the display covers the left two. On the
+  left a Bracket, screwed with the display's three left holes to the Front on spacers, rests on the
+  Back's left wall, and two catches on its posts turn over the Back's panel edge.
+- **Printing:** the Front needs a bed at least 289 x 179 mm (277.9 mm wide with the window off
+  centre); a 220 to 256 mm bed cannot print it whole.
+- **Still to do:** checked by script only. Not yet built in Fusion, printed or fitted
+  (`enclosure/CASE_10IN.md`).
+
 ## Planned for v2
 
 - Whatever int_v1's bring-up finds.

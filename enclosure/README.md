@@ -3,6 +3,10 @@
 A cover for the board's top side, printed with FDM, or in resin (not tried yet). It goes over the
 board, which stands on standoffs, and is held by the board's four mounting screws.
 
+For a case in a layout's fascia, the 7-inch display in front and the board behind it, see
+[CASE_7IN.md](CASE_7IN.md). [CASE_10IN.md](CASE_10IN.md) is a Front for the 10.1-inch display on the
+same Back.
+
 ![The cover over the board, and its four walls](cover_check.svg)
 
 `cover_check.svg` is drawn from the same plan as the cover: the board's parts in grey (darker is

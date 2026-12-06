@@ -1,0 +1,10 @@
+{
+	"autodeskProduct":	"Fusion360",
+	"type":	"script",
+	"author":	"Bob Gamble",
+	"description":	{
+		"":	"Builds a Front for a 10.1-inch display on the 7-inch case's Back for the RPiPico_CS_int_v2 board, from case_plan.json"
+	},
+	"supportedOS":	"windows|mac",
+	"editEnabled":	true
+}

@@ -1,0 +1,43 @@
+{
+  "name": "CS_int_v2_Case_10in",
+  "title": "RPiPico_CS_int_v2 behind a 10.1-inch display",
+  "check_svg": "case_check_10in.svg",
+  "back_from": "case_settings_7in.json",
+  "back_note": "The Back is the 7-inch case's, unchanged, and so are the board, its parts, the shell, the columns, posts, fan, openings and vents: they are read from that file. This one gives the display, the cable, the bezel, the display's bosses, the Bracket and the catches (2026-12-06)",
+
+  "display": {
+    "name": "EastRising ER-TFT101B4-1-5553, capacitive touch, flat cable",
+    "note": "All from the datasheet's drawing (3.4, p.10), in mm from the display board's left and bottom edges seen from the front; the outlines from the drawing's own lines (1.0131 pt/mm), CON1's mouth from the back view's",
+    "pcb": [248.5, 145.5, 1.6],
+    "glass_to_pcb": 7.0, "glass_to_pcb_tolerance": 0.3,
+    "behind": 3.2,
+    "behind_note": "the parts on the display board's back: 11.8 at most from the touch panel's front, less 7.0 and the board's 1.6",
+    "glass": [6.75, 1.25, 241.75, 144.25],
+    "glass_note": "the TFT, 235 x 143, the larger of it and the touch glass (234.1 x 142.6)",
+    "view": [12.19, 8.0, 237.91, 137.28],
+    "view_note": "the touch panel's visible area, 225.72 x 129.28, 0.5 round its active area; the window is this",
+    "holes": [[3.0, 3.0], [245.5, 3.0], [3.0, 142.5], [245.5, 142.5], [3.0, 64.25]],
+    "hole_d": 3.4,
+    "holes_note": "5 holes, pads R2.5: the corners, 3 mm in, and one on the left edge 61.25 over the bottom corner's",
+    "flex_top": 2.0,
+    "flex_left": 2.0,
+    "flex_note": "the TFT's and the touch panel's flex tails wrap round the board's top edge, the backlight's round its left edge to CON5",
+    "con1": {"mouth_from_right": 10.4, "cable_center_from_bottom": 72.75, "height": 2.4,
+             "note": "the 40-way ZIF on the board's back near its right edge, its mouth outward, centred on the board's height; pin 1 at the top. The cable's plane is 1.2 mm under the board's back on the drawing's side view"}
+  },
+
+  "ffc": {"length": 60.0, "tolerance": 1.5, "stiffener": 8.0, "insert": 3.5, "width": 41.0, "wall_gap": 0.0, "press": 2.0,
+          "note": "40-way, 1.0 mm pitch, 60 mm, contacts on the same sides as the 7-inch case's. The display stands higher than the 7-inch over the Back, so the bend is taller, and the Back's right wall stays where it is: the bend may touch the wall, and a longer cable presses on it, up to 'press' mm. The display ships with an 86 mm cable fitted, too long here"},
+
+  "bezel": {"cutout_clearance": 0.5, "lip_sides": 3.0, "lip_top_bottom": 12.0, "corner_radius": 5.0,
+            "land": 0.8, "center_on_window": true,
+            "screws": {"per_lip": 3, "hole": 3.8, "head": 7.4,
+                       "note": "No. 6 or 3.5 mm flat-head wood screws through the top and bottom lips into the fascia"}},
+  "display_bosses": {"od": 6.0, "pilot": 2.5, "skin": 1.0,
+                     "note": "M3 thread-forming screws from behind through the display's holes: through the Bracket and a spacer on the left, straight into the boss on the right"},
+  "bracket": {"clearance": 0.5, "spacer": 4.0, "spacer_od": 6.0, "hole": 3.4, "min_thickness": 1.5,
+              "note": "a plate beside the Back, between the Front's left, top and bottom walls and the Back's left wall, under the display: the display's left holes screw through it and a 4 mm spacer each (M3 nylon, or the printed ones) into the Front's bosses"},
+  "catches": {"at": [25.0, 75.0], "post_od": 8.0, "pilot": 2.5, "depth": 10.0, "preload": 0.2, "rib": 2.4, "rib_height": 6.0,
+              "thickness": 3.0, "reach": 3.5, "hole": 3.4, "screw_head": 6.0,
+              "note": "turn buttons on two posts of the Bracket beside the Back's left wall, over the edge of its panel, clear of the fan's screws and the columns' counterbores: they hold the Back's left side, where the display covers its columns. 'preload' leaves the posts short of the panel's face so the screw presses the button on it"}
+}

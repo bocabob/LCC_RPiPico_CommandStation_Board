@@ -1,0 +1,10 @@
+{
+	"autodeskProduct":	"Fusion360",
+	"type":	"script",
+	"author":	"Bob Gamble",
+	"description":	{
+		"":	"Builds the case for the RPiPico_CS_int_v2 board behind a 7-inch display from case_plan.json"
+	},
+	"supportedOS":	"windows|mac",
+	"editEnabled":	true
+}
