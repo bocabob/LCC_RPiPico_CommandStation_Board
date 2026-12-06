@@ -123,19 +123,22 @@ the Fusion script again.
 | `fan` | Its centre (KiCad mm), size, screw pattern, grille. On the lid: bosses and nut pockets, cable hole, guard. `mount` `inside` puts it under the lid instead |
 | `display` | Not used here: a display under the lid, as in the Booster's covers with a display |
 | `buttons` | The buttons with sleeves and plungers, and their sizes |
-| `led_windows` | The windows' size; `skip` leaves out an LED |
+| `led_windows` | The windows' size; `skip` leaves out an LED. `pipes` makes them light pipes: the rod's `bore`, the sleeve's `wall`, the sleeve's `gap` over the LED, the rod's `rod_gap` over it and how far it stands `proud` of the lid, and `merge`, the distance under which two LEDs share one pipe between them (D103/D104 here, 2.2 mm apart). Not used here yet |
 | `vents` | Which walls, slot width and pitch, how high, and how far from corners, posts and openings |
 
 `make_cover.py` and the Fusion script are the same files as in the Booster's board repository, whose
-`enclosure/README.md` describes the fan under the lid and the display.
+`enclosure/README.md` describes the fan under the lid, the display and the light pipes (its OLED
+cover has them).
 
 ## What was checked, and what was not
 
 - The plan checks every post, sleeve and boss against every part's box (the least gap is 2.5 mm, over
   the buttons), and the lid against the tallest part (2.0 mm, R4). The heights are those of the KiCad
   3D models.
-- R4's model is KiCad's 12 x 8 mm radial power resistor, 24 mm tall. The PNP300JR-73-1R8 standing on
-  the board may be lower; if so, `inner_height` can bring the lid down to it plus 2 mm.
+- R4's model is KiCad's 12 x 8 mm radial power resistor standing up, 24 mm tall. The user fits the
+  PNP300JR-73-1R8 lying flat, its leads bent down, 7 mm above the board (2026-12-06, from int_v1). The
+  cover still allows for 24 mm. Taking R4 as 7 mm, it could come down to about 23.5 mm, where the LCC
+  jacks' wall openings would then set the height.
 - J301/J302's model is still the MTJ-880X1's. The settings give the MTJ-881X1's 16 mm height and its
   front 2.5 mm further out (5.9 mm past the board's edge; it passes the wall's outside by 3 mm).
 - The openings for the plugs of J1, J2 and J6 are sized from the headers' models plus room for the

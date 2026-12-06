@@ -593,28 +593,63 @@ def make_plan(cfg, cfg_dir):
         report.append('Fan under the lid, %.1f to %.1f mm over the board; its nuts reach down to %.1f mm' % (
             z_in - fan['thickness'], z_in, z_in - fan['thickness'] - fan.get('screw_below', 3.5)))
 
-    # windows over the LEDs
+    # windows over the LEDs; or, with "pipes", light pipes: a sleeve down from the lid to just over each
+    # LED, holding a clear rod that carries its light up through the lid
     lw = cfg.get('led_windows')
     if lw:
+        pp = lw.get('pipes')
         leds = [r for r, f in sorted(fps.items()) if f['side'] == 'top' and f['lib'].startswith(lw.get('library', 'LED_SMD:'))]
+        groups = []  # with pipes, LEDs closer than "merge" (an antiparallel pair) share one pipe, between them
         for ref in leds:
             if ref in lw.get('skip', []):
                 continue
             x, y = P(*fps[ref]['at'][:2])
+            near = [g for g in groups if pp and any(math.hypot(x - gx, y - gy) < pp.get('merge', 0.0) for gx, gy in g['at'])]
+            if near:
+                near[0]['refs'].append(ref)
+                near[0]['at'].append((x, y))
+            else:
+                groups.append({'refs': [ref], 'at': [(x, y)]})
+        rad = pp['bore'] / 2 + pp['wall'] if pp else lw['d'] / 2
+        rods = []
+        for g in groups:
+            ref = '/'.join(g['refs'])
+            x, y = sum(a[0] for a in g['at']) / len(g['at']), sum(a[1] for a in g['at']) / len(g['at'])
             why = None
-            seen = {'circle': (x, y, lw['d'] / 2 + 1)}
+            seen = {'circle': (x, y, rad + 1)}
             covered = [s2 for s2 in solids if s2['group'] in ('fan', 'display', 'display boss') and plan_overlap(s2, seen)]
-            if fan_rect and circle_hits_rect(x, y, lw['d'] / 2 + 1, fan_rect):
+            if fan_rect and circle_hits_rect(x, y, rad + 1, fan_rect):
                 why = 'under the fan'
             elif covered:
                 why = 'under the ' + ('fan' if covered[0]['group'] == 'fan' else 'display')
-            elif any(math.hypot(x - px, y - py) < pr + lw['d'] / 2 + 1 for px, py, pr in post_keep + button_keep):
+            elif any(math.hypot(x - px, y - py) < pr + rad + 1 for px, py, pr in post_keep + button_keep):
                 why = 'on a post or sleeve'
             if why:
-                report.append('No window over %s: %s' % (ref, why))
+                report.append('No %s over %s: %s' % ('light pipe' if pp else 'window', ref, why))
                 continue
-            cuts.append(cyl(x, y, lw['d'], z_in - 1, z_top + 1))
-            features['leds'].append({'ref': ref, 'value': fps[ref]['value'], 'x': round(x, 2), 'y': round(y, 2)})
+            led = {'ref': ref, 'value': fps[g['refs'][0]]['value'], 'x': round(x, 2), 'y': round(y, 2)}
+            if not pp:
+                cuts.append(cyl(x, y, lw['d'], z_in - 1, z_top + 1))
+            else:
+                led_top = max(part[r]['top'] for r in g['refs'])
+                od = 2 * rad
+                zs = led_top + pp.get('gap', 1.0)  # the sleeve's foot: over the LED, and clear of any part under its rim
+                for p in parts:
+                    if p['ref'] not in g['refs'] and circle_hits_rect(x, y, rad, p['rect']):
+                        zs = max(zs, p['top'] + cfg.get('min_gap', 0.5))
+                joins.append(cyl(x, y, od, zs, z_in + 0.2))
+                cuts.append(cyl(x, y, pp['bore'], zs - 1, z_top + 1))
+                solid('light pipe ' + ref, 'pipe ' + ref, zs, z_in, circle=(x, y, rad))
+                rod = z_top + pp.get('proud', 0.0) - led_top - pp.get('rod_gap', 0.5)
+                led.update({'sleeve_from': round(zs, 2), 'rod': round(rod, 1)})
+                rods.append('%s %.1f' % (ref, rod))
+            features['leds'].append(led)
+        if rods:
+            report.append('Light pipes: a %.1f mm bore in a %.1f mm sleeve, from the lid down to %.1f mm over each LED (higher '
+                          'where a part under its rim is taller). The rods, %s and %.1f mm over their LEDs: %s mm' % (
+                              pp['bore'], 2 * rad, pp.get('gap', 1.0),
+                              'flush with the lid' if not pp.get('proud') else '%.1f mm proud of the lid' % pp['proud'],
+                              pp.get('rod_gap', 0.5), ', '.join(rods)))
 
     # extra openings in the lid (a cable straight up from a header, say)
     for o in cfg.get('lid_openings', []):

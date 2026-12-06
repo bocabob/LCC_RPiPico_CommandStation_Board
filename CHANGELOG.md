@@ -740,6 +740,12 @@ the Booster's covers with a display. This cover came out the same; only a line o
 Siraya Tech Blu (70 °C, 32 % elongation, from its data sheet), since the screws clamp the resin;
 tilted with the supports inside; the resin's own cleaning and cure. Not tried yet.
 
+**2026-12-06: light pipes in `make_cover.py`** (for the Booster's OLED cover, the user asked):
+`led_windows.pipes` puts a sleeve from the lid to just over each LED, for a clear rod. LEDs closer
+than `merge` share one pipe, as D103/D104 here would. This cover does not use them yet and came out
+the same. The README notes that R4 is fitted lying flat, 7 mm high (the user, 2026-12-06), so this
+cover could come down from 30 mm to about 23.5; it still allows for KiCad's 24 mm.
+
 ## Planned for v2
 
 - Whatever int_v1's bring-up finds.
