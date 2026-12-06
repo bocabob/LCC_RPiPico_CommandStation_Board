@@ -735,6 +735,11 @@ printed or fitted (`enclosure/README.md`).
 repository, gained a display under the lid, a fan under the lid and a clearance for each wall, for
 the Booster's covers with a display. This cover came out the same; only a line of its report changed.
 
+**2026-12-06: the cover in resin (the user asked).** `enclosure/README.md`'s Printing has a section
+"In resin", for the user's MSLA printer: a tough resin with a heat deflection near PETG's, such as
+Siraya Tech Blu (70 °C, 32 % elongation, from its data sheet), since the screws clamp the resin;
+tilted with the supports inside; the resin's own cleaning and cure. Not tried yet.
+
 ## Planned for v2
 
 - Whatever int_v1's bring-up finds.

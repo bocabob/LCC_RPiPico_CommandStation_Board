@@ -1,7 +1,7 @@
 # Top cover
 
-A cover for the board's top side, printed with FDM. It goes over the board, which stands on
-standoffs, and is held by the board's four mounting screws.
+A cover for the board's top side, printed with FDM, or in resin (not tried yet). It goes over the
+board, which stands on standoffs, and is held by the board's four mounting screws.
 
 ![The cover over the board, and its four walls](cover_check.svg)
 
@@ -53,6 +53,27 @@ bodies in Fusion.
 - **The cover lid down** on the bed. It needs no supports: the wall openings open at the top of the
   print, and the counterbores' floors and the vents' ends are short bridges.
 - **The plungers** head down. **The guard** flat.
+
+### In resin
+
+Not tried yet. The cover fits a 10-inch MSLA printer: the Elegoo Saturn 4 Ultra's plate is
+218.9 x 122.9 mm. It takes roughly 70-80 mL of resin before supports.
+
+- **A tough resin with a heat deflection near PETG's,** such as Siraya Tech Blu: 70 °C at 0.455 MPa
+  and 32 % elongation at break, from its data sheet.
+  - The screws' heads clamp the posts' 3 mm floors, and the fan's screws clamp the lid. A standard
+    resin cracks there, and so does one made for heat: Siraya's Sculpt Ultra takes 250 °C but
+    stretches 1 %.
+  - The posts rest on the board, which the track driver warms (above).
+  - Daylight keeps curing resin, which yellows and turns brittle. Keep it out of the sun; a dark
+    colour (Blu's Obsidian Black) hides it.
+- **Tilted 30-45°, the open side toward the build plate,** with the supports inside, so the lid's top
+  comes out clean. Lid down, as for FDM, the walls and the lid would make a suction cup against the
+  vat's film until the vents begin, and a face that size is hard to get off the plate.
+- **As the resin's data sheet says.** Blu's: about 25 °C in the vat (Elegoo lists no resin heater for
+  the Saturn 4 Ultra), no more than 5 minutes in alcohol, dry, then about 15 minutes of UV cure.
+  Longer makes it brittle.
+- **A screw that binds:** drill its hole to size rather than force it.
 
 ## Fitting it
 
