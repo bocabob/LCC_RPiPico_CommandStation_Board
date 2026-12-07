@@ -11,6 +11,8 @@ board behind it, and a 40 mm fan.
   printed or fitted.
 - **Its Back is common** to a Front for the 10.1-inch ER-TFT101B4-1-5553 (the user, 2026-12-06):
   [CASE_10IN.md](CASE_10IN.md).
+- **A tabletop version** for the bench or travel (the user, 2026-12-07), with no wings, the fan in
+  its left wall and two stands: [CASE_7IN_TABLETOP.md](CASE_7IN_TABLETOP.md).
 
 ![The case from the front, the back and the side, and its four walls](case_check_7in.svg)
 
@@ -203,8 +205,9 @@ py make_case.py
 - **Outputs:** `CS_int_v2_Case_7in/case_plan.json` and `case_check_7in.svg`. It prints what it
   checked, and stops with a list if anything would hit.
 - **After a board change:** run it again, then the Fusion script.
-- **A change to this file changes the 10.1-inch case's Back too:** run
-  `py make_case.py case_settings_10in.json` as well.
+- **A change to this file changes the 10.1-inch case's Back and the tabletop case too:** run
+  `py make_case.py case_settings_10in.json` and `py make_case.py case_settings_7in_tabletop.json` as
+  well.
 
 `case_settings_7in.json` holds the choices, in mm:
 

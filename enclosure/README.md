@@ -5,7 +5,8 @@ board, which stands on standoffs, and is held by the board's four mounting screw
 
 For a case in a layout's fascia, the 7-inch display in front and the board behind it, see
 [CASE_7IN.md](CASE_7IN.md). [CASE_10IN.md](CASE_10IN.md) is a Front for the 10.1-inch display on the
-same Back.
+same Back. [CASE_7IN_TABLETOP.md](CASE_7IN_TABLETOP.md) is a case for a table, for the bench or travel,
+on two stands.
 
 ![The cover over the board, and its four walls](cover_check.svg)
 

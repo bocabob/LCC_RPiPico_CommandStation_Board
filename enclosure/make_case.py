@@ -38,6 +38,19 @@ columns, and the columns under it take no screw. Instead:
 The Front's walls meet the Back's only where they are in line (the right wall, over the cable's
 bend); elsewhere the Front is open at the back, as it is over the plugs in the 7-inch case.
 
+A case for a table (2026-12-07): settings with "settings_from" take every setting they do not give
+from another file (the fascia case's). Three of their own make it a tabletop case:
+  bezel.flush  no wings: the front plate is the walls' outline
+  fan.wall     "left": the fan stands in the left wall on the panel, beside the display's edge. Over
+               it the Back's wall rises to the front plate through a gap in the Front's, so the
+               fan, its grille and its screws are all in the Back; the Back is as deep as the fan
+               needs
+  stands       two printed wedges under the ends of the bottom wall: the case rests on their
+               ledges and leans back on their back supports, a peg of each in a corner column's
+               counterbore. Their outline is a convex polygon in y and z (a "prism" shape), and
+               the table is under them in the plan's frame
+The Fusion script for it has the two shapes this needs: "cylx" (a cylinder along x) and "prism".
+
 The plan's frame is the board's, as in make_cover.py: x to the right and y up as the board's parts
 side is seen (KiCad's view), z toward the parts, origin at the board's left and bottom edges on that
 side. The parts face the display, so z points out of the display's face: x and y are the case as
@@ -62,6 +75,61 @@ def frustum(x0, y0, x1, y1, z0, z1, grow):
             'z0': round(z0, 3), 'z1': round(z1, 3), 'grow': round(grow, 3)}
 
 
+def cylx(y, z, d, x0, x1):
+    """A cylinder along x: a hole through a side wall."""
+    return {'type': 'cylx', 'y': round(y, 3), 'z': round(z, 3), 'd': round(d, 3), 'x0': round(min(x0, x1), 3),
+            'x1': round(max(x0, x1), 3)}
+
+
+def prism(x0, x1, pts):
+    """A convex polygon in y and z, from x0 to x1: a stand's side outline."""
+    return {'type': 'prism', 'x0': round(min(x0, x1), 3), 'x1': round(max(x0, x1), 3),
+            'pts': [[round(a, 3), round(b, 3)] for a, b in pts]}
+
+
+def wall_grille(cy, cz, d, slot, rib, x0, x1, min_len=4.0):
+    """Slots through a side wall, inside a circle of diameter d: upright (along z), so each one's top is a short
+    bridge when the part is printed with its panel down."""
+    out, r, pitch = [], d / 2, slot + rib
+    n = int((d - slot) // pitch) + 1
+    for k in range(n):
+        o = (k - (n - 1) / 2) * pitch
+        far = max(abs(o - slot / 2), abs(o + slot / 2))
+        if far >= r:
+            continue
+        half = math.sqrt(r * r - far * far)
+        if 2 * half >= min_len:
+            out.append(box(x0, cy + o - slot / 2, cz - half, x1, cy + o + slot / 2, cz + half))
+    return out
+
+
+def clip(poly, planes):
+    """A convex polygon cut down to where n . p >= c for every (n, c) in planes."""
+    for (ny, nz), cval in planes:
+        out = []
+        for k in range(len(poly)):
+            a, b = poly[k], poly[(k + 1) % len(poly)]
+            da, db = ny * a[0] + nz * a[1] - cval, ny * b[0] + nz * b[1] - cval
+            if da >= 0:
+                out.append(a)
+            if (da >= 0) != (db >= 0):
+                t = da / (da - db)
+                out.append((a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])))
+        poly = out
+        if len(poly) < 3:
+            return []
+    return poly
+
+
+def convex(pts):
+    """Whether a polygon's corners all turn the same way."""
+    turns = []
+    for k in range(len(pts)):
+        (a0, b0), (a1, b1), (a2, b2) = pts[k], pts[(k + 1) % len(pts)], pts[(k + 2) % len(pts)]
+        turns.append((a1 - a0) * (b2 - b1) - (b1 - b0) * (a2 - a1))
+    return all(t < 0 for t in turns) or all(t > 0 for t in turns)
+
+
 def pad_centres(pcb, ref):
     for fp in mc.kids(pcb, 'footprint'):
         props = {p[1]: p[2] for p in mc.kids(fp, 'property')}
@@ -79,7 +147,16 @@ _GLB = {}  # kicad-cli's export, once per board
 
 def merged_settings(cfg, cfg_dir):
     """A Front for another case's Back: that case's settings for all but the Front's own. Returns the
-    settings, and the other case's settings and folder (None without back_from)."""
+    settings, and the other case's settings and folder (None without back_from).
+
+    "settings_from" names another case's settings, which give every key this file does not (the
+    tabletop case takes the fascia case's that way)."""
+    if cfg.get('settings_from'):
+        spath = os.path.normpath(os.path.join(cfg_dir, cfg['settings_from']))
+        merged = dict(json.load(open(spath, encoding='utf-8')))
+        merged.update(cfg)
+        del merged['settings_from']
+        cfg = merged
     if not cfg.get('back_from'):
         return cfg, None
     bpath = os.path.normpath(os.path.join(cfg_dir, cfg['back_from']))
@@ -250,14 +327,26 @@ def make_plan(cfg, cfg_dir):
     # ------------------------------------------------ the fan, beside the board's left edge
     fn = cfg['fan']
     s = fn['size']
-    fx1 = -fn['gap_to_board']
-    fx0 = fx1 - s
+    fan_wall = fn.get('wall')  # the tabletop case: standing in the left wall, blowing in through it
+    if fan_wall:
+        if fan_wall != 'left':
+            problems.append('The fan can stand only in the left wall, not the %s' % fan_wall)
+        fx1 = math.floor((drect[0] - gap - fn['screw_below']) * 10 - 1e-6) / 10  # its inner face: its nuts clear the display
+        fx0 = fx1 - fn['thickness']
+    else:
+        fx1 = -fn['gap_to_board']
+        fx0 = fx1 - s
     fy0, fy1 = fn['center_y'] - s / 2, fn['center_y'] + s / 2
+
+    # ------------------------------------------------ the stands' places (the tabletop case), under the ends of the bottom wall
+    st = None if base else cfg.get('stands')
 
     # ------------------------------------------------ the shell
     c, w = sh['clearance'], sh['wall']
     if not base:
-        ix0 = min(drect[0] - c, -c, fx0 - c)
+        ix0 = min(drect[0] - c, -c, fx0 if fan_wall else fx0 - c)
+        if fan_wall and ix0 < fx0:  # something else is further left: the fan still stands against the wall
+            fx0, fx1 = ix0, ix0 + fn['thickness']
         ix1 = max(drect[2] + c, W + c, A + c)
         iy0 = min(drect[1] - c, -c, fy0 - c)
         iy1 = max(drect[3] + dp['flex_top'] + c, H + c, fy1 + c)
@@ -276,28 +365,46 @@ def make_plan(cfg, cfg_dir):
     box0, boy0, box1, boy1 = bix0 - w, biy0 - w, bix1 + w, biy1 + w
     r_out = sh['corner_radius']
     r_in = max(r_out - w, 0.5)
+    stand_x = [(ox0, ox0 + st['width']), (ox1 - st['width'], ox1)] if st else []
 
-    low = min(below, key=lambda b: b['z0'])
-    z_bp = math.floor((low['z0'] - gap) * 10) / 10  # the back panel's inside
-    z_back = z_bp - sh['back']
     z_pf = z_db + pt  # the display board's front face
     z_glass = z_pf + dp['glass_to_pcb']
     z_pb = z_pf + dp['glass_to_pcb'] + dp['glass_to_pcb_tolerance']  # the bezel's back face, at the glass
     z_front = z_pb + sh['plate']
+    low = min(below, key=lambda b: b['z0'])
+    z_bp = math.floor((low['z0'] - gap) * 10) / 10  # the back panel's inside
+    if fan_wall:  # the fan stands on the panel, its top just under the front plate
+        z_bp = min(z_bp, math.floor((z_pb - gap - s) * 10) / 10)
+    z_back = z_bp - sh['back']
 
     bz = cfg['bezel']
-    cc = bz['cutout_clearance']
-    cut = (ox0 - cc, oy0 - cc, ox1 + cc, oy1 + cc)
+    flush = bz.get('flush')  # the tabletop case: no wings, the front plate the walls' outline
     vw = dp['view']
     window = (xd0 + vw[0], yd0 + vw[1], xd0 + vw[2], yd0 + vw[3])
     wcx, wcy = (window[0] + window[2]) / 2, (window[1] + window[3]) / 2
-    if bz.get('center_on_window'):
-        half = max(wcx - cut[0], cut[2] - wcx) + bz['lip_sides']
-        bez = [wcx - half, cut[1] - bz['lip_top_bottom'], wcx + half, cut[3] + bz['lip_top_bottom']]
+    if flush:
+        cut = (ox0, oy0, ox1, oy1)
+        bez = [ox0, oy0, ox1, oy1]
     else:
-        bez = [cut[0] - bz['lip_sides'], cut[1] - bz['lip_top_bottom'], cut[2] + bz['lip_sides'], cut[3] + bz['lip_top_bottom']]
+        cc = bz['cutout_clearance']
+        cut = (ox0 - cc, oy0 - cc, ox1 + cc, oy1 + cc)
+        if bz.get('center_on_window'):
+            half = max(wcx - cut[0], cut[2] - wcx) + bz['lip_sides']
+            bez = [wcx - half, cut[1] - bz['lip_top_bottom'], wcx + half, cut[3] + bz['lip_top_bottom']]
+        else:
+            bez = [cut[0] - bz['lip_sides'], cut[1] - bz['lip_top_bottom'], cut[2] + bz['lip_sides'],
+                   cut[3] + bz['lip_top_bottom']]
 
-    if not base:
+    if flush:
+        report.append('Board %.2f x %.2f x %.2f mm, its parts toward the display. Display board %g x %g, its back %.2f mm over the '
+                      'board\'s parts side, the tallest part under it %s (%.1f mm), %.1f mm left for the display\'s own parts' % (
+                          W, H, t, pw, ph, z_db, tall['ref'], tall['top'], dp['behind']))
+        report.append('Front: a %.1f mm plate %.1f x %.1f, flush with its walls, %.1f deep behind it. Back: %.1f x %.1f mm outside, '
+                      '%.1f deep, its top wall at the board\'s top edge, %.1f mm inside the Front\'s. They meet %.1f mm over the '
+                      'board\'s parts side. In all %.1f x %.1f x %.1f mm' % (
+                          sh['plate'], ox1 - ox0, oy1 - oy0, z_pb - z_j, box1 - box0, boy1 - boy0, z_j - z_back, oy1 - boy1, z_j,
+                          ox1 - ox0, oy1 - oy0, z_front - z_back))
+    elif not base:
         report.append('Board %.2f x %.2f x %.2f mm, its parts toward the display. Display board %g x %g, its back %.2f mm over the '
                       'board\'s parts side, the tallest part under it %s (%.1f mm), %.1f mm left for the display\'s own parts' % (
                           W, H, t, pw, ph, z_db, tall['ref'], tall['top'], dp['behind']))
@@ -335,7 +442,7 @@ def make_plan(cfg, cfg_dir):
     # the joint: the Back's walls keep their inner part for a lip above it, and the Front's are cut back to fit over it
     lip_top = z_j + lh + 1
     front = {'name': 'Front', 'print': True,
-             'start': rbox(bez[0], bez[1], z_pb, bez[2], bez[3], z_front, bz['corner_radius']),
+             'start': rbox(bez[0], bez[1], z_pb, bez[2], bez[3], z_front, r_out if flush else bz['corner_radius']),
              'ops': [{'op': 'join', 'shape': rbox(ox0, oy0, z_j, ox1, oy1, z_pb + 0.2, r_out)},
                      {'op': 'cut', 'shape': rbox(ix0, iy0, z_j - 1, ix1, iy1, z_pb, r_in)}]}
     if base:  # the other case's Back as it is; the Front's right wall cut back over its lip
@@ -412,8 +519,8 @@ def make_plan(cfg, cfg_dir):
         features['bosses'].append([round(x, 2), round(y, 2)])
 
     # the bezel's screws into the fascia, countersunk
-    sc = bz['screws']
-    n = sc['per_lip']
+    sc = bz.get('screws', {})
+    n = 0 if flush else sc['per_lip']
     bw = bez[2] - bez[0]
     for yy in ((bez[1] + cut[1]) / 2, (cut[3] + bez[3]) / 2):
         for k in range(n):
@@ -456,6 +563,10 @@ def make_plan(cfg, cfg_dir):
             near = {'bottom': cy - iy0, 'top': biy1 - cy, 'left': cx - ix0, 'right': ix1 - cx}[side]
             if near < rc + 1 and a0 - rc < a < a1 + rc:
                 problems.append('The opening for %s is on a corner column' % '/'.join(e['refs']))
+        if side == 'bottom':
+            for sx0, sx1 in stand_x:
+                if a0 < sx1 + st['opening_gap'] and sx0 - st['opening_gap'] < a1:
+                    problems.append('The opening for %s is within %.1f mm of a stand' % ('/'.join(e['refs']), st['opening_gap']))
     for p in ([] if base else parts):  # what stands past the Back's walls must be in an opening open at the joint
         q = p['rect']
         for side, past in (('left', q[0] < ix0), ('right', q[2] > ix1), ('bottom', q[1] < iy0), ('top', q[3] > biy1)):
@@ -484,6 +595,9 @@ def make_plan(cfg, cfg_dir):
             for (s2, a0, a1, top) in notches:
                 if s2 == side:
                     free = subtract(free, a0 - v['keepout'], a1 + v['keepout'])
+            if side == 'bottom':  # the stands' ledges cover the bottom wall at its ends
+                for sx0, sx1 in stand_x:
+                    free = subtract(free, sx0 - v['keepout'], sx1 + v['keepout'])
             for cx, cy in features['columns']:  # and the corner columns, with their counterbores
                 near = {'bottom': cy - iy0, 'top': biy1 - cy, 'left': cx - ix0, 'right': ix1 - cx}[side]
                 if near < rc + 1:
@@ -509,20 +623,56 @@ def make_plan(cfg, cfg_dir):
         bcut.append(cyl(x, y, po['pilot'], z_back + po['skin'], -t + 1))
         solid('post ' + ref, 'post', z_bp, -t, circle=(x, y, po['od'] / 2))
         features['posts'].append({'ref': ref, 'x': round(x, 2), 'y': round(y, 2)})
-    fz0, fz1 = z_bp, z_bp + fn['thickness']
     fcx, fcy = (fx0 + fx1) / 2, (fy0 + fy1) / 2
     hs = fn['hole_spacing'] / 2
-    solid('fan', 'fan', fz0, fz1, rect=(fx0, fy0, fx1, fy1), loose=True)
-    for dx in (-hs, hs):
+    if fan_wall:  # standing on the panel in the left wall, which rises to the front plate over it
+        fz0, fz1 = z_bp, z_bp + s
+        fcz = (fz0 + fz1) / 2
+        rn = fn['nut_af'] / math.sqrt(3)
+        solid('fan', 'fan', fz0, fz1, rect=(fx0, fy0, fx1, fy1), loose=True)
+        tw = fn['tower']
+        ty0, ty1 = fy0 - tw['margin'], fy1 + tw['margin']
+        z_tt = z_pb - tw['gap']
+        gap_rect = (ox0 - 1, ty0 - tw['clearance'], ix0 + 0.01, ty1 + tw['clearance'])  # the gap in the Front's left wall
+        bj.append(dict(box(ox0, ty0, z_j - 0.2, ix0, ty1, z_tt), what='tower'))
+        fcut.append(box(gap_rect[0], gap_rect[1], z_j - 1, gap_rect[2], gap_rect[3], z_pb))
         for dy in (-hs, hs):
-            bcut.append(cyl(fcx + dx, fcy + dy, fn['hole'], z_back - 1, z_bp + 1))
-            solid('fan\'s nut', 'fan', fz1, fz1 + fn['screw_below'], circle=(fcx + dx, fcy + dy, fn['nut_af'] / math.sqrt(3)), loose=True)
-    bcut += grille(fcx, fcy, fn['grille_d'], fn['slot'], fn['rib'], z_back - 1, z_bp + 0.01, fn.get('slots_along', 'y'))
-    features['fan'] = {'x0': round(fx0, 2), 'y0': round(fy0, 2), 'x1': round(fx1, 2), 'y1': round(fy1, 2),
-                       'z0': round(fz0, 2), 'z1': round(fz1, 2)}
-    report.append('Fan %gx%gx%g under the back panel beside the board, %.1f mm from its left edge, blowing in; its face %.1f mm '
-                  'over the board\'s parts side. Its plug goes round the board\'s edge onto J402' % (
-                      s, s, fn['thickness'], -fx1, fz1))
+            for dz in (-hs, hs):
+                bcut.append(dict(cylx(fcy + dy, fcz + dz, fn['hole'], ox0 - 1, ix0 + 1), what='fan screw'))
+                solid('fan\'s nut', 'fan', fcz + dz - rn, fcz + dz + rn,
+                      rect=(fx1, fcy + dy - rn, fx1 + fn['screw_below'], fcy + dy + rn), loose=True)
+        bcut += [dict(q, what='grille') for q in wall_grille(fcy, fcz, fn['grille_d'], fn['slot'], fn['rib'], ox0 - 1, ix0 + 1)]
+        for cx, cy in features['columns']:
+            if circle_hits_rect(cx, cy, rc + gap, gap_rect):
+                problems.append('The fan\'s tower comes within %.1f mm of the corner column at (%.1f, %.1f)' % (gap, cx, cy))
+        if fcz + fn['grille_d'] / 2 > z_tt - 1 or fcz - fn['grille_d'] / 2 < z_bp + 1:
+            problems.append('The fan\'s grille leaves under 1 mm of wall above or below it')
+        jr = part['J402']['rect']
+        jc = ((jr[0] + jr[2]) / 2, (jr[1] + jr[3]) / 2, part['J402']['top'])
+        lead = min(math.dist(jc, (fx1, y, zz)) for y in (fy0, fy1) for zz in (fz0, fz1))
+        features['tower'] = {'y0': round(ty0, 2), 'y1': round(ty1, 2), 'z0': z_j, 'z1': round(z_tt, 2),
+                             'clearance': tw['clearance']}
+        features['fan'] = {'x0': round(fx0, 2), 'y0': round(fy0, 2), 'x1': round(fx1, 2), 'y1': round(fy1, 2),
+                           'z0': round(fz0, 2), 'z1': round(fz1, 2), 'wall': fan_wall, 'cy': round(fcy, 2), 'cz': round(fcz, 2),
+                           'holes': [[round(fcy + dy, 2), round(fcz + dz, 2)] for dy in (-hs, hs) for dz in (-hs, hs)]}
+        report.append('Fan %gx%gx%g standing in the left wall, blowing in through a %g mm grille of upright slots; it stands on the '
+                      'panel, its top %.1f mm under the front plate, its inner face %.1f mm from the display\'s edge, room for the '
+                      'nuts. Over it the Back\'s left wall rises to the front plate, %.1f mm wide, through a gap in the Front\'s '
+                      '(%.1f mm clear each side). Its plug goes to J402, about %.0f mm from the fan\'s nearest inner corner' % (
+                          s, s, fn['thickness'], fn['grille_d'], z_pb - fz1, drect[0] - fx1, ty1 - ty0, tw['clearance'], lead))
+    else:
+        fz0, fz1 = z_bp, z_bp + fn['thickness']
+        solid('fan', 'fan', fz0, fz1, rect=(fx0, fy0, fx1, fy1), loose=True)
+        for dx in (-hs, hs):
+            for dy in (-hs, hs):
+                bcut.append(cyl(fcx + dx, fcy + dy, fn['hole'], z_back - 1, z_bp + 1))
+                solid('fan\'s nut', 'fan', fz1, fz1 + fn['screw_below'], circle=(fcx + dx, fcy + dy, fn['nut_af'] / math.sqrt(3)), loose=True)
+        bcut += grille(fcx, fcy, fn['grille_d'], fn['slot'], fn['rib'], z_back - 1, z_bp + 0.01, fn.get('slots_along', 'y'))
+        features['fan'] = {'x0': round(fx0, 2), 'y0': round(fy0, 2), 'x1': round(fx1, 2), 'y1': round(fy1, 2),
+                           'z0': round(fz0, 2), 'z1': round(fz1, 2)}
+        report.append('Fan %gx%gx%g under the back panel beside the board, %.1f mm from its left edge, blowing in; its face %.1f mm '
+                      'over the board\'s parts side. Its plug goes round the board\'s edge onto J402' % (
+                          s, s, fn['thickness'], -fx1, fz1))
 
     # ------------------------------------------------ with another case's Back: the Bracket, its spacers and the catches
     extra = []
@@ -596,6 +746,90 @@ def make_plan(cfg, cfg_dir):
                           len(ys), gap, ', '.join('%g' % y for y in ys), ca['reach'],
                           int((ca['thickness'] + ca['depth'] - 1) // 2 * 2), least[0], least[1]))
 
+    # ------------------------------------------------ the tabletop case: two stands, under the ends of the bottom wall
+    stand_geo = None
+    if st:
+        th = math.radians(st['tilt'])
+        U = (math.cos(th), math.sin(th))  # up from the table, in the case's y and z
+        Tw = (-math.sin(th), math.cos(th))  # along the table, toward the viewer
+
+        def dot(a, b2):
+            return a[0] * b2[0] + a[1] * b2[1]
+
+        P3, P4 = (oy0, z_front), (oy0, z_back)  # the case's bottom edge, at its face and at its back
+        c_t = dot(U, P4) - st['lift']  # the table: dot(U, p) == c_t
+
+        def to_table(p):
+            k = dot(U, p) - c_t
+            return (p[0] - k * U[0], p[1] - k * U[1])
+
+        yb = oy0 + st['back_height']
+        P5, P6 = (yb, z_back), (yb, z_back - st['back_thickness'])
+        p0 = to_table(P4)
+        Bk = (p0[0] - st['foot_back'] * Tw[0], p0[1] - st['foot_back'] * Tw[1])
+        Fr = to_table(P3)
+        pts = [P3, P5, P6, Bk, Fr]
+        if not convex(pts):
+            problems.append('The stands\' outline is not convex: the Fusion script cannot build it')
+        # a window through each stand under its ledge, leaving a frame 'frame' mm wide round it
+        fr, hole = st.get('frame'), []
+        if fr:
+            ey, ez = Bk[0] - P6[0], Bk[1] - P6[1]
+            cy_, cz_ = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+            ns = (-ez, ey) if -ez * (cy_ - P6[0]) + ey * (cz_ - P6[1]) > 0 else (ez, -ey)
+            ns = (ns[0] / math.hypot(*ns), ns[1] / math.hypot(*ns))
+            hole = clip(pts, [((-1.0, 0.0), -(oy0 - fr)), (U, c_t + fr), ((-Tw[0], -Tw[1]), -dot(Tw, P3) + fr),
+                              (ns, dot(ns, P6) + fr)])
+            if not hole or min(max(dot(d, p) for p in hole) - min(dot(d, p) for p in hole) for d in (U, Tw)) < 10:
+                hole = []
+        pg = st['peg']
+        pd, pl, pch = pg['d'], pg['length'], pg['chamfer']
+        if pd > co['counterbore'] - 0.2:
+            problems.append('The stands\' pegs (%.1f mm) do not fit the columns\' counterbores (%.1f mm)' % (pd, co['counterbore']))
+        if pl > z_seat - co['floor'] - z_back - 2:
+            problems.append('The stands\' pegs reach the joint\'s screws')
+        pegs = []
+        for k, (sx0, sx1) in enumerate(stand_x):
+            name = ('Stand left', 'Stand right')[k]
+            body = {'name': name, 'component': 'Stands', 'print': True, 'start': prism(sx0, sx1, pts),
+                    'ops': [{'op': 'cut', 'shape': box(sx0 - 1, oy0, z_back, sx1 + 1, oy1 + 1, z_front + 1)}]}
+            if hole:
+                body['ops'].append({'op': 'cut', 'shape': prism(sx0 - 1, sx1 + 1, hole)})
+            cols = [(cx, cy) for cx, cy in features['columns'] if sx0 + pd / 2 + 1 <= cx <= sx1 - pd / 2 - 1 and cy < yb - pd / 2 - 1]
+            if not cols:
+                problems.append('%s has no corner column over its back support for a peg' % name)
+            for cx, cy in cols:
+                body['ops'].append({'op': 'join', 'shape': cyl(cx, cy, pd, z_back - 0.5, z_back + pl - pch)})
+                body['ops'].append({'op': 'join', 'shape': cone(cx, cy, pd, pd - 2 * pch, z_back + pl - pch, z_back + pl)})
+                pegs.append([round(cx, 2), round(cy, 2)])
+            extra.append(body)
+        # how it stands: heights over the table, and the push at the window's top that would tip it back
+        hgt = lambda p: dot(U, p) - c_t  # noqa: E731
+        along = lambda p: dot(Tw, p) - dot(Tw, Bk)  # noqa: E731  from the back feet toward the viewer
+        com = ((oy0 + oy1) / 2, (z_back + z_front) / 2)
+        q_top = (window[3], z_front)
+        tip = along(com) / (q_top[0] - Bk[0])  # a push square to the screen, over the case's weight
+        z_plug = (0.0 + z_j) / 2
+        stand_geo = {'tilt': st['tilt'], 'pts': [[round(a, 3), round(b, 3)] for a, b in pts], 'x': [list(r) for r in stand_x],
+                     'hole': [[round(a, 3), round(b, 3)] for a, b in hole],
+                     'pegs': pegs, 'peg_d': pd, 'peg_length': pl, 'table': round(c_t, 3), 'back_height': round(yb, 3),
+                     'U': U, 'T': Tw}
+        report.append('Two stands, %.0f mm wide, under the ends of the bottom wall, each with a %.1f mm peg into the corner column\'s '
+                      'counterbore: the case leans back %g degrees, its bottom edge %.1f mm over the table at the back, %.1f at the '
+                      'face. A stand is %.1f mm deep on the table and %.1f tall%s; the case\'s top is %.1f mm over the table' % (
+                          st['width'], pd, st['tilt'], hgt(P4), hgt(P3), along(Fr), max(hgt(p) for p in pts),
+                          ', a frame %g mm wide round a window under its ledge' % fr if hole else '',
+                          max(hgt((oy1, z_front)), hgt((oy1, z_back)))))
+        near_open = min([min(abs(n['from'] - sx1), abs(sx0 - n['to'])) for n in features['notches'] if n['wall'] == 'bottom'
+                         for sx0, sx1 in stand_x] or [99.0])
+        report.append('The bottom wall\'s plugs leave it %.1f mm over the table (at the board\'s parts side) and the Pico\'s USB %.1f '
+                      'mm (at its window\'s middle), between the stands, the nearest %.1f mm from one. The middle of the case is %.1f '
+                      'mm in front of the stands\' back feet: a push square to the screen at the window\'s top edge tips it back only '
+                      'past %.2f of the case\'s weight' % (
+                          hgt((oy0, z_plug)), hgt((oy0, (z_bp - 2.0) / 2)), near_open, along(com), tip))
+        if tip < st.get('least_tip', 0.5):
+            problems.append('The case tips back under a push of %.2f of its weight at the window\'s top; lengthen foot_back' % tip)
+
     # ------------------------------------------------ what is inside, for the checks
     solid('display', 'display', z_db - dp['behind'], z_pb, rect=drect, loose=True)
     glass = (xd0 + dp['glass'][0], yd0 + dp['glass'][1], xd0 + dp['glass'][2], yd0 + dp['glass'][3])
@@ -629,6 +863,8 @@ def make_plan(cfg, cfg_dir):
             x0_in, y0_in, top_in = (ix0, iy0, iy1) if front_side else (bix0, biy0, biy1)
             lim = fc.get('wall_gap', 0.5) if s2['group'] == 'cable' else 0.5
             for side, near in (('left', q[0] - x0_in), ('right', ix1 - q[2]), ('bottom', q[1] - y0_in), ('top', top_in - q[3])):
+                if fan_wall and s2['name'] == 'fan' and side == fan_wall:
+                    continue  # it stands against that wall
                 if near < lim - 1e-6:
                     problems.append('The %s is %.1f mm from the inside of the %s wall' % (s2['name'], near, side))
     for p in parts:  # nor may a part reach the columns or the lip
@@ -672,6 +908,11 @@ def make_plan(cfg, cfg_dir):
     reference.append({'name': 'Display glass', 'shape': box(glass[0], glass[1], z_pf, glass[2], glass[3], z_glass)})
     reference.append({'name': 'Display back parts (room for)', 'shape': box(drect[0], drect[1], z_db - dp['behind'], drect[2],
                                                                              drect[3], z_db)})
+    if stand_geo:  # the table, under the stands
+        Bk2 = (Bk[0] - 15 * Tw[0], Bk[1] - 15 * Tw[1])
+        Fr2 = (Fr[0] + 15 * Tw[0], Fr[1] + 15 * Tw[1])
+        reference.append({'name': 'Table', 'shape': prism(ox0 - 15, ox1 + 15, [Bk2, Fr2, (Fr2[0] - 2 * U[0], Fr2[1] - 2 * U[1]),
+                                                                              (Bk2[0] - 2 * U[0], Bk2[1] - 2 * U[1])])})
     th = 0.3
     reference.append({'name': 'Flat cable to J311', 'shape': box(mJ - ins, band[0] + 0.3, zJ - th / 2, A - r, band[1] - 0.3, zJ + th / 2)})
     reference.append({'name': 'Flat cable to CON1', 'shape': box(mC - ins, band[0] + 0.3, zC - th / 2, A - r, band[1] - 0.3, zC + th / 2)})
@@ -693,6 +934,10 @@ def make_plan(cfg, cfg_dir):
            'fan': [fx0, fy0, fx1, fy1, fz0, fz1], 'r_out': r_out, 'r_in': r_in,
            'back_inner': [bix0, biy0, bix1, biy1], 'back_outer': [box0, boy0, box1, boy1], 'joint': z_j,
            'under_display': base['geometry']['under_display'] if base else z_dl}
+    if flush:
+        geo['flush'] = True
+    if stand_geo:
+        geo['stands'] = stand_geo
     plan = {
         'name': cfg['name'], 'title': cfg.get('title', cfg['name']),
         'made': datetime.date.today().isoformat(), 'board': os.path.basename(board_path), 'units': 'mm',
@@ -718,6 +963,8 @@ def svg(plan, parts, below, cfg):
     f = plan['features']
     bi, bo = g['back_inner'], g['back_outer']
     bk = f.get('bracket')  # with another case's Back: the Bracket, its spacers, posts and catches
+    flush, sg, tw = g.get('flush'), g.get('stands'), f.get('tower')  # the tabletop case
+    fan_wall = f['fan'].get('wall')
     teal = '#0a8a8a'
     S = 3.6
     M = 30
@@ -754,9 +1001,11 @@ def svg(plan, parts, below, cfg):
 
     # front
     X, Y, rect, circ = view(M, False)
-    text(M, M + 8, 'From the front: the bezel over the fascia, the case behind it', font_size='12', font_weight='bold')
-    rect(bez, fill='#eef3fb', stroke='#333', rx='%.1f' % (5 * S))
-    rect(cut, fill='none', stroke='#333', stroke_dasharray='6 3')
+    text(M, M + 8, 'From the front: the front plate and its window, the board behind it' if flush else
+         'From the front: the bezel over the fascia, the case behind it', font_size='12', font_weight='bold')
+    rect(bez, fill='#eef3fb', stroke='#333', rx='%.1f' % ((g['r_out'] if flush else 5) * S))
+    if not flush:
+        rect(cut, fill='none', stroke='#333', stroke_dasharray='6 3')
     rect(g['back_outer'], fill='none', stroke='#6a8a3a', stroke_width='1.2', stroke_dasharray='8 3')
     rect((0, 0, W, H), fill='#d9efd9', fill_opacity='0.6', stroke='#2a7a2a', stroke_dasharray='2 2')
     maxh = max(p['top'] for p in parts)
@@ -805,11 +1054,15 @@ def svg(plan, parts, below, cfg):
                  stroke_dasharray='2 2')
         text(X(bk['rect'][0]) + 4, Y(bk['rect'][3]) + 12, 'Bracket, behind', fill=teal, font_size='9')
     text(X(win[0]) + 6, Y(win[3]) + 14, 'window %.1f x %.1f' % (win[2] - win[0], win[3] - win[1]), font_size='10')
-    text(X(fa[0]) + 2, Y(fa[3]) - 3, 'fan, behind', fill='#1f5fbf', font_size='9')
+    if fan_wall:
+        text(X(fa[0]) + 2, Y(fa[3]) - 3, 'fan in the left wall', fill='#1f5fbf', font_size='9')
+    else:
+        text(X(fa[0]) + 2, Y(fa[3]) - 3, 'fan, behind', fill='#1f5fbf', font_size='9')
     text(X(c['mJ']) - 10, Y(c['band'][1]) - 3, 'flat cable', fill='#8a2be2', font_size='9')
     text(X(g['display'][0]) + 4, Y(g['display'][1]) - 4, 'display board', fill='#8a2be2', font_size='9')
     text(X(0) + 4, Y(0) + 12, 'board (parts toward you)', fill='#2a7a2a', font_size='9')
-    text(X(cut[0]), Y(cut[1]) + 12, 'fascia cutout %.1f x %.1f' % (cut[2] - cut[0], cut[3] - cut[1]), font_size='9')
+    if not flush:
+        text(X(cut[0]), Y(cut[1]) + 12, 'fascia cutout %.1f x %.1f' % (cut[2] - cut[0], cut[3] - cut[1]), font_size='9')
     text(X(g['back_outer'][0]) + 4, Y(boy1) + 11, 'the Back\'s walls', fill='#6a8a3a', font_size='9')
 
     # back
@@ -832,7 +1085,16 @@ def svg(plan, parts, below, cfg):
         elif op['op'] == 'cut' and sh['type'] == 'box' and sh['z0'] < z['back']:
             rect((sh['x0'], sh['y0'], sh['x1'], sh['y1']), fill='#6aa0e0', stroke='none')
     rect(fa[:4], fill='none', stroke='#1f5fbf', stroke_dasharray='5 3', stroke_width='1.5')
-    text(X(fa[2]) + 2, Y(fa[3]) - 3, 'fan under the panel, blowing in', fill='#1f5fbf', font_size='9')
+    if fan_wall:
+        text(X(fa[2]) - 4, Y(fa[3]) - 3, 'fan in the left wall, blowing in', fill='#1f5fbf', font_size='9', text_anchor='end')
+    else:
+        text(X(fa[2]) + 2, Y(fa[3]) - 3, 'fan under the panel, blowing in', fill='#1f5fbf', font_size='9')
+    if sg:  # the stands' back supports, on the panel, and their pegs in the columns' counterbores
+        for sx0, sx1 in sg['x']:
+            rect((sx0, bo[1], sx1, sg['back_height']), fill=teal, fill_opacity='0.35', stroke=teal)
+            text((X(sx0) + X(sx1)) / 2, Y(sg['back_height']) + 12, 'stand', fill=teal, font_size='9', text_anchor='middle')
+        for cx, cy in sg['pegs']:
+            circ(cx, cy, sg['peg_d'], fill=teal, stroke=teal)
     if not bk:
         text(X(g['outer'][0]) - 4, Y(g['outer'][3]) + 11, 'the Front (dashed): its top wall follows the display', fill='#777',
              font_size='9', text_anchor='end')
@@ -867,14 +1129,18 @@ def svg(plan, parts, below, cfg):
         out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" %s/>' % (SX(x0), SZ(z1), (x1 - x0) * sS, (z1 - z0) * sS, a))
 
     text(M, yy + 10, 'The side, through the flat cable (seen from below, the display\'s face up)', font_size='12', font_weight='bold')
-    fas = cfg.get('fascia_drawn', 6.0)
-    srect(bez[0], z['pb'] - fas, cut[0], z['pb'], fill='#e8dcc8', stroke='#a08060', stroke_dasharray='3 2')
-    srect(cut[2], z['pb'] - fas, bez[2], z['pb'], fill='#e8dcc8', stroke='#a08060', stroke_dasharray='3 2')
-    text(SX(bez[0]) + 2, SZ(z['pb'] - fas) + 12, 'fascia (%g mm drawn)' % fas, font_size='9', fill='#806040')
+    if not flush:
+        fas = cfg.get('fascia_drawn', 6.0)
+        srect(bez[0], z['pb'] - fas, cut[0], z['pb'], fill='#e8dcc8', stroke='#a08060', stroke_dasharray='3 2')
+        srect(cut[2], z['pb'] - fas, bez[2], z['pb'], fill='#e8dcc8', stroke='#a08060', stroke_dasharray='3 2')
+        text(SX(bez[0]) + 2, SZ(z['pb'] - fas) + 12, 'fascia (%g mm drawn)' % fas, font_size='9', fill='#806040')
     srect(bez[0], z['pb'], bez[2], z['front'], fill='#b8c8e0', stroke='#333')
     srect(win[0], z['pb'] - 0.01, win[2], z['front'] + 0.01, fill='white', stroke='none')
     zj = g['joint']
-    srect(ox0, zj, ix0, z['pb'], fill='#b8c8e0', stroke='#333')
+    if tw and tw['y0'] <= sum(g['cable']['band']) / 2 <= tw['y1']:  # the section is through the fan's tower
+        srect(ox0, zj, ix0, tw['z1'], fill='#d4e2b8', stroke='#333')
+    else:
+        srect(ox0, zj, ix0, z['pb'], fill='#b8c8e0', stroke='#333')
     srect(ix1, zj, ox1, z['pb'], fill='#b8c8e0', stroke='#333')
     srect(bo[0], z['back'], bi[0], zj, fill='#d4e2b8', stroke='#333')
     srect(bi[2], z['back'], bo[2], zj, fill='#d4e2b8', stroke='#333')
@@ -928,6 +1194,92 @@ def svg(plan, parts, below, cfg):
         text(SX(bez[2]) + 16, SZ(zz) + 3, '%s %.1f' % (name, zz), font_size='9')
     yy = SZ(z['back'] - 2) + 30
 
+    # ---- the tabletop case on its stands, seen from its left side
+    if sg:
+        U, Tw = sg['U'], sg['T']
+        foot = sg['pts'][3]
+        pS = 3.0
+
+        def hv(p):  # along the table from the back feet, and height over it
+            return (Tw[0] * (p[0] - foot[0]) + Tw[1] * (p[1] - foot[1]), U[0] * p[0] + U[1] * p[1] - sg['table'])
+
+        oy0_, oy1_, boy1 = oy0, oy1, bo[3]
+        corners = [(oy0_, z['back']), (oy1_, z['back']), (oy1_, z['front']), (oy0_, z['front'])] + [tuple(q) for q in sg['pts']]
+        hs_ = [hv(p)[0] for p in corners]
+        vs_ = [hv(p)[1] for p in corners]
+        h0, vtop = min(hs_ + [0.0]) - 10, max(vs_) + 8
+        px0, py0 = M, yy + 30
+
+        def P_(p):
+            h, v = hv(p)
+            return px0 + (h - h0) * pS, py0 + (vtop - v) * pS
+
+        def poly(pts, **kw):
+            a = ' '.join('%s="%s"' % (k.replace('_', '-'), v) for k, v in kw.items())
+            out.append('<polygon points="%s" %s/>' % (' '.join('%.1f,%.1f' % P_(p) for p in pts), a))
+
+        def yz_rect(y0, z0, y1, z1, **kw):
+            poly([(y0, z0), (y1, z0), (y1, z1), (y0, z1)], **kw)
+
+        text(M, yy + 10, 'On its stands, seen from the left: it leans back %g degrees, its face to the right' % sg['tilt'],
+             font_size='12', font_weight='bold')
+        hmax = max(hs_) + 10
+        out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#806040" stroke-width="2"/>' % (
+            px0, py0 + vtop * pS, px0 + (hmax - h0) * pS, py0 + vtop * pS))
+        text(px0 + (hmax - h0) * pS + 6, py0 + vtop * pS + 4, 'table', fill='#806040', font_size='9')
+        poly([tuple(q) for q in sg['pts']], fill=teal, fill_opacity='0.45', stroke=teal)
+        if sg['hole']:
+            poly([tuple(q) for q in sg['hole']], fill='white', stroke=teal)
+        yz_rect(oy0_, z['back'], boy1, zj, fill='#d4e2b8', stroke='#333')
+        yz_rect(oy0_, zj, oy1_, z['front'], fill='#b8c8e0', stroke='#333')
+        if tw:
+            yz_rect(tw['y0'], zj, tw['y1'], tw['z1'], fill='#d4e2b8', stroke='#333')
+        for op in plan['bodies'][1]['ops']:
+            sh = op['shape']
+            if op['op'] == 'cut' and sh.get('what') == 'grille':
+                yz_rect(sh['y0'], sh['z0'], sh['y1'], sh['z1'], fill='#6aa0e0', stroke='none')
+            elif op['op'] == 'cut' and sh.get('what') == 'fan screw':
+                hx, hy = P_((sh['y'], sh['z']))
+                out.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#6aa0e0" stroke="#1f5fbf" stroke-width="0.5"/>' % (
+                    hx, hy, sh['d'] / 2 * pS))
+        fa = g['fan']
+        yz_rect(fa[1], fa[4], fa[3], fa[5], fill='none', stroke='#1f5fbf', stroke_width='1.2', stroke_dasharray='5 3')
+        for cx, cy in sg['pegs'][:1]:
+            yz_rect(cy - sg['peg_d'] / 2, z['back'], cy + sg['peg_d'] / 2, z['back'] + sg['peg_length'], fill='none', stroke=teal,
+                    stroke_dasharray='2 2')
+        # the screen, and the openings in the bottom wall, where the plugs hang down
+        a, b2 = P_((win[1], z['front'])), P_((win[3], z['front']))
+        out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#111" stroke-width="3"/>' % (a + b2))
+        text((a[0] + b2[0]) / 2 + 10, (a[1] + b2[1]) / 2, 'the screen', font_size='9')
+        seen = set()
+        for n in f['notches']:
+            if n['wall'] != 'bottom':
+                continue
+            z0n, z1n = n['bottom'], min(n['top'], zj)
+            a, b2 = P_((oy0_, z0n)), P_((oy0_, z1n))
+            out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#e04040" stroke-width="4"/>' % (a + b2))
+            key = (round(z0n, 1), round(z1n, 1))
+            if key not in seen:
+                seen.add(key)
+                names = ', '.join(r for m in f['notches'] if m['wall'] == 'bottom' and (round(m['bottom'], 1), round(min(m['top'], zj), 1)) == key
+                                  for r in m['refs']).replace('RPiPico301', 'the Pico\'s USB')
+                corner = P_((oy0_, z['front']))
+                text(corner[0] + 8, corner[1] + 12 + 11 * (len(seen) - 1), names + ' (red, in the bottom wall)', fill='#e04040',
+                     font_size='9')
+        strip = P_((oy1_, (z['back'] + zj) / 2))  # the open strip at the top, under the display
+        text(strip[0] - 8, strip[1], 'LCC and J2 plugs go in here,', font_size='9', text_anchor='end')
+        text(strip[0] - 8, strip[1] + 11, 'from behind, under the display', font_size='9', text_anchor='end')
+        for p, right in (((oy0_, z['back']), False), ((oy1_, z['front']), True)):
+            q = P_(p)
+            out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#bbb" stroke-width="0.5" stroke-dasharray="2 2"/>' % (
+                q[0], q[1], q[0], py0 + vtop * pS))
+            text(q[0] + (4 if right else -4), q[1] - 3, '%.0f mm up' % hv(p)[1], font_size='8', fill='#777',
+                 text_anchor='start' if right else 'end')
+        dep = hv(tuple(sg['pts'][4]))[0]
+        text(px0 + (0 - h0) * pS, py0 + vtop * pS + 14, 'a stand: %.0f mm along the table, %.0f tall, %.0f wide' % (
+            dep, max(hv(tuple(q))[1] for q in sg['pts']), sg['x'][0][1] - sg['x'][0][0]), fill=teal, font_size='9')
+        yy = py0 + vtop * pS + 34
+
     # ---- the walls, each seen from outside
     wS = 3.0
     for side in ('top', 'right', 'bottom', 'left'):
@@ -943,7 +1295,11 @@ def svg(plan, parts, below, cfg):
 
         title = '%s wall, seen from outside' % side.capitalize()
         further = {'left': bo[0] - ox0, 'right': ox1 - bo[2], 'bottom': bo[1] - oy0, 'top': oy1 - bo[3]}[side]
-        if side == 'top':
+        if tw and side == fan_wall:
+            title += ': the fan\'s grille in the Back\'s wall (green), which rises to the front plate through a gap in the Front\'s (blue)'
+        elif sg and side == 'bottom':
+            title += ': the stands\' ledges (teal) under its ends'
+        elif side == 'top':
             title += ': the Front\'s (blue) follows the display, the Back\'s (green) the board, %.1f mm further in' % further
         elif bk and further > 0.05:
             title += ': the Front\'s (blue) round the display, the Back\'s (green) %.1f mm further in' % further
@@ -976,18 +1332,25 @@ def svg(plan, parts, below, cfg):
                 min(A_(a0), A_(a1)), Z(p['top']), abs(A_(a1) - A_(a0)), p['top'] * wS))
             text(min(A_(a0), A_(a1)) + 1, Z(p['top']) - 2, p['ref'], font_size='8')
         bo = g['back_outer']
+        if tw and side == fan_wall:  # the Back's wall over the fan, up to the front plate
+            band((tw['y0'], tw['y1']), zj, tw['z1'], '#d4e2b8')
         for op in plan['bodies'][1]['ops']:
             sh = op['shape']
             what = sh.get('what')
             if op['op'] != 'cut' or not what:
+                continue
+            if sh['type'] == 'cylx':
+                if side == 'left' and sh['x0'] < bo[0] + 0.1:
+                    out.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#6aa0e0" stroke="#1f5fbf" stroke-width="0.5"/>' % (
+                        A_(sh['y']), Z(sh['z']), sh['d'] / 2 * wS))
                 continue
             spans = {'bottom': sh['y0'] < bo[1] + 0.1, 'top': sh['y1'] > bo[3] - 0.1,
                      'left': sh['x0'] < bo[0] + 0.1, 'right': sh['x1'] > bo[2] - 0.1}[side]
             if not spans:
                 continue
             a0, a1 = (sh['x0'], sh['x1']) if along_x else (sh['y0'], sh['y1'])
-            z0, z1 = max(sh['z0'], z['back']), min(sh['z1'], zj)
-            col = {'opening': '#e04040', 'vent': '#40a040'}.get(what, '#ffffff')
+            z0, z1 = max(sh['z0'], z['back']), (sh['z1'] if what == 'grille' else min(sh['z1'], zj))
+            col = {'opening': '#e04040', 'vent': '#40a040', 'grille': '#6aa0e0'}.get(what, '#ffffff')
             out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" fill-opacity="0.6" stroke="%s" stroke-width="0.5"/>' % (
                 min(A_(a0), A_(a1)), Z(z1), abs(A_(a1) - A_(a0)), (z1 - z0) * wS, col, '#888' if col == '#ffffff' else col))
         if bk and side == 'left':  # under the Front's left wall: the Bracket's posts, and the catches behind the Back's panel
@@ -998,6 +1361,10 @@ def svg(plan, parts, below, cfg):
                     out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" fill-opacity="0.6" stroke="%s" '
                                'stroke-width="0.5"/>' % (min(A_(y - pd / 2), A_(y + pd / 2)), Z(z1), pd * wS, (z1 - z0) * wS,
                                                          teal, teal))
+        if sg and side == 'bottom':  # the stands' ledges against it
+            for sx0, sx1 in sg['x']:
+                out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" fill-opacity="0.45" stroke="%s"/>' % (
+                    min(A_(sx0), A_(sx1)), Z(z['front']), abs(A_(sx1) - A_(sx0)), (z['front'] - z['back']) * wS, teal, teal))
         out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#333" stroke-width="1.2" stroke-dasharray="4 2"/>' % (
             min(A_(oa[0]), A_(oa[1])), Z(zj), max(A_(oa[0]), A_(oa[1])), Z(zj)))
         yy = Z(z['back'] - (cfg['catches']['thickness'] if bk and side == 'left' else 0.0)) + 16
@@ -1016,6 +1383,9 @@ def svg(plan, parts, below, cfg):
     if bk:
         yy += 13
         text(M, yy, 'Teal the Bracket, its spacers, posts and catches; a dashed corner column takes no screw.', font_size='10')
+    if sg:
+        yy += 13
+        text(M, yy, 'Teal the stands and their pegs; blue in the left wall the fan\'s grille and screw holes.', font_size='10')
     yy += 18
     for line in lines:
         text(M, yy, line, font_size='10')

@@ -822,6 +822,26 @@ The walls round the board are now on the Back, the walls round the display on th
 - **Still to do:** checked by script only. Not yet built in Fusion, printed or fitted
   (`enclosure/CASE_10IN.md`).
 
+**2026-12-07: a tabletop case for the 7-inch display (the user asked),** for the bench or travel, in
+`enclosure/`: `case_settings_7in_tabletop.json`, the Fusion script `CS_int_v2_Case_7in_Tabletop/` and
+`CASE_7IN_TABLETOP.md`.
+- **From the fascia case:** its settings give everything the new file doesn't (`settings_from`): the
+  board, the display, the cable, the joint, the columns, the posts and the openings.
+- **No wings:** the front plate is the walls' outline, 210.8 x 118.0 mm.
+- **The fan in the left wall,** beside the display's edge, blowing in. Over it the Back's wall rises to
+  the front plate through a gap in the Front's, so its grille is all in the Back. The Back is 5.2 mm
+  deeper for it: the case is 45.4 mm deep.
+- **Two separate wedge stands** (the user's choice), one under each end of the bottom wall:
+  - the case leans back 20°, its bottom edge 40 mm over the table;
+  - the bottom wall's plugs hang down between the stands;
+  - a peg on each goes into a corner column's counterbore;
+  - lift the case off them to travel.
+- **The generator:** `make_case.py` now also builds a front without wings, a fan in a side wall and the
+  stands. The Fusion script has two more shapes, a cylinder along x and a convex prism. The fascia and
+  10.1-inch outputs are unchanged.
+- **Still to do:** checked by script only. Not yet built in Fusion, printed or fitted
+  (`enclosure/CASE_7IN_TABLETOP.md`).
+
 ## Planned for v2
 
 - Whatever int_v1's bring-up finds.
