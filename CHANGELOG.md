@@ -842,6 +842,16 @@ The walls round the board are now on the Back, the walls round the display on th
 - **Still to do:** checked by script only. Not yet built in Fusion, printed or fitted
   (`enclosure/CASE_7IN_TABLETOP.md`).
 
+**2026-12-16: int_v2 built, and tagged.** JLCPCB built and assembled the board from the production files
+of 2026-12-04, and it arrived 2026-12-16. The user fitted the hand-mounted parts and the jumpers.
+- **The tag** `int_v2` is at dfc23f1, the commit those files came from. The commits since change only
+  the enclosure and the documents: the schematic, the board, `project.db` and the production files are
+  identical.
+- **The bring-up** is the firmware's `int_v2_bringup.md` (2026-12-16). It found one risk while being
+  written, before the bench. While U201 sleeps, nothing holds KIN and KOUT near GND, and R603/R606 may
+  lift U601's inputs past the LM393B's range. RC_DIR on gp15 is then undefined at boot, and a low one
+  would make Blue alone a factory reset. Its A4 measures this before any firmware runs.
+
 ## Planned for v2
 
 - Whatever int_v1's bring-up finds.

@@ -18,14 +18,16 @@ project is `RPiPico_CS_int_v2`. The board is 150 × 100 mm, four layers, and has
 The booster board, built on the same power stage and fed from this board's repeater, is
 [`LCC_RPiPico_Booster_Board`](https://github.com/bocabob/LCC_RPiPico_Booster_Board).
 
-## Status (2026-12-04)
+## Status (2026-12-16)
 
-- **int_v2** (`master`): the schematic and the layout are done and checked, and the JLCPCB files are
-  made. Not ordered or built yet.
+- **int_v2** (tag `int_v2`, at dfc23f1): ordered from JLCPCB with the production files of 2026-12-04,
+  assembled there, and arrived 2026-12-16. The designer fitted the hand-mounted parts and the jumpers.
+  Its bring-up starts: the firmware's `int_v2_bringup.md`. `master` is the same board: the later commits
+  change only the enclosure and the documents.
 - **int_v1** (tag `int_v1`): built 2026-11-22. Its bring-up passed 2026-11-24 with a run on the layout,
   and it has run with the Booster's int_v1 since (the firmware's `int_v1_bringup.md`).
-- **The firmware** builds for int_v1 today. Its int_v2 build is written (2026-11-13) but not tried on
-  hardware ("Firmware", below).
+- **The firmware** builds for int_v1 today. Its int_v2 build compiles (2026-12-16, core 6.5.0), but has
+  not run on the board yet: `int_v2_bringup.md` B0 switches the selection ("Firmware", below).
 
 What changed from int_v1, why, and how each change was checked is in [CHANGELOG.md](CHANGELOG.md). In
 short:
@@ -44,8 +46,11 @@ tag.
   now archived. It has int_v1's gerbers, production files, schematic PDF and parts-order notes, the
   display adapter and standalone node projects, the alt v2 BOM, and the scripts that built int_v1.
 - `int_v1-as-ordered` (also `as-ordered-2026-11-02`): the board as ordered on 2026-11-02 (7aea94e).
+- `int_v2`: the board as ordered from JLCPCB (dfc23f1, 2026-12-04): the schematic, the board, and the
+  production files in `jlcpcb/production_files/` that the order was made from. Built by JLCPCB, arrived
+  2026-12-16.
 
-int_v2 gets its tag at the commit that is ordered. Until 2026-12-04 the repository was named
+Until 2026-12-04 the repository was named
 `RPiPico_CS_int_v2`; the local folder and the KiCad project keep that name.
 
 ## What is in this repository
@@ -133,7 +138,7 @@ are fitted by hand:
 The firmware is [`LCC_RPiPico_CommandStation`](https://github.com/bocabob/LCC_RPiPico_CommandStation), an
 Arduino sketch for the Pico 2 W. Its README covers building it. For this board:
 - In `BoardSettings.h`, select `CS_BOARD_INT_V2` and `CS_TRACK_HW_ALT_V2`. The repository selects
-  `CS_BOARD_INT_V1` today.
+  `CS_BOARD_INT_V1` until `int_v2_bringup.md` B0.
 - The SNIP hardware version follows the board ("int_v2"), but `CDI.xml`'s `<hardwareVersion>` holds one
   value. Change it to match, then run `py tools/check_cdi.py --fix-array`.
 - Build for a Pico 2 W only, with Tools > Flash Size "4MB (Sketch: 2MB, FS: 2MB)".
@@ -148,7 +153,8 @@ The firmware's documents that go with this board:
 | Document | What it has for this board |
 |---|---|
 | `README.md` | Building the firmware, and Safety |
-| `int_v1_bringup.md` | The bring-up checklist int_v2's will follow: the board without firmware, then with it, then what only the integrated board can check. Its findings shaped int_v2 |
+| `int_v2_bringup.md` | This board's bring-up checklist (2026-12-16): int_v1's order, with the ground-level detector, RC_DIR's West and East, F1/F2 against a held short, the fan, and where to probe in place of the removed test points |
+| `int_v1_bringup.md` | int_v1's bring-up: the board without firmware, then with it, then what only the integrated board can check. Its findings shaped int_v2, and its measurements are what int_v2's checklist expects |
 | `command_station_design.md` | The circuits and their values: the track drivers, the RailCom detector ("Next spin: read R4 at ground level in the cutout") and the LCC-cable repeater |
 | `pin_map_and_interfaces.md` | The pin map, and why |
 | `alt_v2_bringup.md` | The bench of the alt v2 card (this board's track driver on its own), with its probe safety |
@@ -183,14 +189,19 @@ README's Safety section has the full list; for the board:
 
 ## Open items
 
-- **For int_v2's bring-up**, beyond int_v1's checklist:
-  - the ground-level detector's scope check, `int_v1_bringup.md` B6 step 4 (KIN at GND in the cutout,
-    and a reply's size across R4). It was optional on int_v1 and not run;
-  - RC_DIR: which way is West;
-  - D5/D6's heat at 8 A (B8), on the new copper;
-  - the derailment check with VM watched, now that C210 is an electrolytic;
+- **int_v2's bring-up**, in the firmware's `int_v2_bringup.md`. What int_v1's checklist did not have:
+  - the detector with the main track asleep (A4). While U201 sleeps, nothing holds KIN near GND, and the
+    detector's bias may lift the LM393B's inputs past their range. If RC_DIR then reads low at boot, Blue
+    alone would be a factory reset. A meter checks it before any firmware runs;
+  - the ground-level detector static, an AA cell through R4 with the bridge braked (A6b), and on the
+    scope: KIN at GND in the cutout, and a reply's size across R4 (B6 check 4). That check was optional on
+    int_v1 and not run;
+  - RC_DIR: which way is West (B6 check 7);
+  - D5/D6's heat at 8 A, on the new copper (B8);
+  - the derailment checks with VM watched, now that C210 is an electrolytic (B9 checks 3-4);
+  - F1/F2 tripping on a short held at the LCC jack (C1 check 4);
   - the fan: on only with the main track, off at a trip, and the programming track's ACKs with it
-    running.
+    running (B2, B5, B7).
 - **On the board:**
   - DRC's one `connection_width` warning: a neck in the GND pour, under the board's 0.15 mm minimum;
   - the back's silkscreen note says "libary" (the Booster's is fixed).
