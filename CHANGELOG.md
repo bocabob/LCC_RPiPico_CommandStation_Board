@@ -11,7 +11,8 @@ The Booster board's CHANGELOG (repository `LCC_RPiPico_Booster_Board`, KiCad pro
 
 ## Summary
 
-**State (2026-12-01): the board is redrawn, and every schematic change below is on it.**
+**State (2026-12-20): the board is built (tag `int_v2`), and its bring-up passed.** Every schematic
+change below is on it.
 - **The start, 2026-11-13:** a copy of `RPiPico_CS_int_v1` as ordered, from the repo
   `bocabob/RPiPico_CS_int_v1` at commit 780be43, with only the project renamed. The netlist was
   identical to int_v1's (220 parts, 170 nets), and ERC and DRC gave the same results ("Checks as
@@ -37,9 +38,11 @@ The Booster board's CHANGELOG (repository `LCC_RPiPico_Booster_Board`, KiCad pro
   (`LCC_RPiPico_CommandStation/int_v1_bringup.md`). It ran with the Booster's int_v1 on the layout
   2026-11-26 and 2026-11-28. What it found for this board is in "Planned for v2", below: the
   repeater's label, D5/D6's heat, and the loaded edge at 24 V.
-- **Not confirmed yet:** the ground-level detector's idea. Its scope check, `int_v1_bringup.md` B6
-  step 4 (KIN at GND in the cutout, and a reply's size across R4), was optional on int_v1 and not
-  run. Alt v2 can run it too ("Before the layout is settled", under the detector).
+- **int_v2's bring-up** passed 2026-12-20, the layout run with the Booster's int_v1 last
+  (`LCC_RPiPico_CommandStation/int_v2_bringup.md`; "2026-12-20", below).
+- **The ground-level detector's idea**, not confirmed when the schematic was drawn (its scope check,
+  `int_v1_bringup.md` B6 step 4, was optional on int_v1 and not run), is confirmed on int_v2 itself
+  (its B6, 2026-12-19; "2026-12-20", below).
 
 The reasoning and the dated history behind every part of this design are in three places: int_v1's
 README in its own repo, and the command station repo's `command_station_design.md` and
@@ -851,6 +854,41 @@ of 2026-12-04, and it arrived 2026-12-16. The user fitted the hand-mounted parts
   written, before the bench. While U201 sleeps, nothing holds KIN and KOUT near GND, and R603/R606 may
   lift U601's inputs past the LM393B's range. RC_DIR on gp15 is then undefined at boot, and a low one
   would make Blue alone a factory reset. Its A4 measures this before any firmware runs.
+
+**2026-12-20: int_v2's bring-up passed.** The firmware's `int_v2_bringup.md`, from A1 (2026-12-17) to C5
+(2026-12-20), the layout run with the Booster's int_v1. What it found for this design:
+- **The ground-level detector works** (B6, 2026-12-19).
+  - In the cutout the bridge brakes and KIN sits at GND.
+  - A reply steps 48 mV across R4 (26.9 mA), 4.6 times the comparators' 10.6 mV threshold.
+  - RC_DIR tells West from East; the firmware's rule for now is J1 pin 2 (KOUT) on the rail to your
+    right as you look West.
+  - No framing error in 5736 frames.
+  - It stretches every low bit by about 1.4 µs: about 0.6 µs in the 22 kΩ × 22 pF input filters and
+    0.8 µs in the LM393B. The bench decoder did not mind. If one ever does, C601/C602 at 10 pF in place
+    of 22 pF, or a faster comparator, are where to look.
+- **The risk found while the checklist was written did not show** (A4, 2026-12-17). With U201 asleep,
+  KIN read 0.49 V and both comparator outputs were high, and Blue alone boots normally (B1).
+- **Short circuits** (B7). Derailments trip on U201's chop count (139-173 chops in 5 ms), and a dead
+  short at J1 trips on the fault line. SP went no lower than about −68 mV.
+- **D5/D6's heat** (B8). At 8 A without a fan both reached about 83 °C. The board was on standoffs with
+  foam under the bridge, since the Pico on the back keeps it off a mat, so int_v1's 80 °C and 77 °C
+  (flat on a mat) do not compare directly. A 40 mm fan 13 mm above D5/D6 held them at 50-52 °C, with the
+  FETs at 30-33 °C: the fan is what helps.
+- **24 V** (B9). Edges are 0.40-0.50 µs. A loaded edge rings as on int_v1, 5-7 crossings at 2.4-3 MHz,
+  so the snubbers stay unfitted. VM stayed under 27 V through derailments with the electrolytic C210.
+- **F1/F2** (C1). A short held at the LCC jack trips one in about a second at 12 V, and in 0.36 s at
+  24 V. R7 reached only 30 °C, and DCC returns once the PTC cools.
+  - Into 100 Ω the repeater gives about ±11.4 V at 12 V. S-9.1.2's ±8.5 V needs VM of 9.5 V or more.
+  - The bleed reads 9.98 kΩ, and the label is legible.
+- **JLC's parts:**
+  - Y301 (3225, 18 pF) runs the CAN bus, at 8 A too (C2);
+  - J311 takes both the 7" and the 10.1" panel (C3);
+  - the new U402 gives 12.15 V at its 12 V setting, and 14.6 V at its 14.5 V one (C2).
+- **WiFi with the Pico on the back** (C4). About one ping in a hundred was lost, with the track off
+  too, so the losses are the network's rather than the power stage's.
+- **U402 burned** on 2026-12-18, when the bare tip of a scope's ground clip touched it with VM on. That
+  was handling, not the design; a new U402 was fitted 2026-12-19.
+- **Nothing it found calls for a change to the board.**
 
 ## Planned for v2
 
